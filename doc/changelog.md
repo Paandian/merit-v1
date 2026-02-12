@@ -1,5 +1,27 @@
 # Changelog - Merit Skills Academy
 
+## [2026-02-12] - Navigation Redesign & Font Licensing Fix
+
+### Added
+- **Design Variants Page:** Created `app/pages/design-variants.vue` with 6 font + hover-effect combinations (Variants A–F) for side-by-side comparison in light and dark modes.
+- **Google Fonts Extended:** Added Montserrat, Lora, and Inter to the Google Fonts stylesheet in `nuxt.config.ts`.
+- **Tailwind Font Families:** Added `font-nav-d` (Montserrat), `font-nav-e` (Lora), `font-nav-f` (Inter) to theme config.
+
+### Changed
+- **Navigation Structure:** Consolidated top-level nav from 7 items to 4: About Us (dropdown), Programs (dropdown), Services (dropdown), Contact (no dropdown).
+  - About Us dropdown: Accreditation, Events, Facilities, Resources.
+  - Programs dropdown: SLaPB, Short Courses, PPT Guidance.
+  - Services dropdown: Consultation, Career Path, Job Opportunity, Alumni.
+  - "Contact Us" shortened to "Contact".
+- **Navigation Font & Hover (Variant F):** Applied Inter font with background slide-up fill hover effect (highlighter-style) to `AppHeader.vue`.
+- **Dark Mode Hover:** Adjusted hover background to `rgba(240, 88, 34, 0.2)` for visibility on dark slate backgrounds.
+- **Hover Height:** Reduced slide-up hover background from 100% to 75% for a more refined effect.
+- **Brand Font Replacement:** Replaced `Bernard MT Condensed` (commercial, unlicensed) with `Playfair Display` (Google Fonts, SIL Open Font License) across the entire site via the `font-brand` Tailwind mapping in `nuxt.config.ts`.
+- **SVG Logo Resource:** Updated `resources/MSA Logo - simplified.svg` font references from Bernard MT Condensed to Playfair Display.
+
+### Fixed
+- **Font Licensing:** Removed dependency on unlicensed Bernard MT Condensed font. All fonts used in the browser are now free/open-source (Google Fonts). The existing logo PNG is unaffected as it's a rasterized image.
+
 ## [2026-02-12] - SEO, Backend Infrastructure & Multi-page Routing
 
 ### Added

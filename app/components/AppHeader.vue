@@ -4,8 +4,16 @@ const isMobileMenuOpen = ref(false)
 const openDropdown = ref(null)
 
 const navLinks = [
-  { name: 'about', href: '/about' },
-  { name: 'accreditation', href: '/accreditation' },
+  { 
+    name: 'about', 
+    href: '/about',
+    dropdown: [
+      { name: 'accreditation', href: '/accreditation' },
+      { name: 'events', href: '/events' },
+      { name: 'facilities', href: '/infrastructure/facilities' },
+      { name: 'resources', href: '/infrastructure/resources' },
+    ]
+  },
   { 
     name: 'programs', 
     href: '#', 
@@ -25,15 +33,6 @@ const navLinks = [
       { name: 'alumni', href: '/services/alumni' },
     ]
   },
-  {
-    name: 'infrastructure',
-    href: '#',
-    dropdown: [
-      { name: 'facilities', href: '/infrastructure/facilities' },
-      { name: 'resources', href: '/infrastructure/resources' },
-    ]
-  },
-  { name: 'events', href: '/events' },
   { name: 'contact', href: '/contact' },
 ]
 
@@ -68,15 +67,15 @@ const closeMenu = () => {
       </NuxtLink>
 
       <!-- Desktop Navigation -->
-      <div class="hidden xl:flex items-center gap-6 text-[13px] font-bold text-merit-blue dark:text-gray-300 uppercase tracking-wider">
+      <div class="hidden xl:flex items-center gap-8 font-nav-f text-[13px] font-semibold text-merit-blue dark:text-gray-300 uppercase tracking-wider">
         <div v-for="link in navLinks" :key="link.name" class="relative group">
           <template v-if="link.dropdown">
             <button 
               @click="toggleDropdown(link.name)"
-              class="flex items-center gap-1 hover:text-merit-orange transition-colors py-4"
+              class="nav-link nav-link-light dark:nav-link-dark flex items-center gap-1 py-4"
             >
-              {{ t(link.name) }}
-              <svg class="w-4 h-4 transition-transform duration-200" :class="{ 'rotate-180': openDropdown === link.name }" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+              <span class="nav-link-text">{{ t(link.name) }}</span>
+              <svg class="w-3.5 h-3.5 transition-transform duration-200 relative z-10" :class="{ 'rotate-180': openDropdown === link.name }" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M19 9l-7 7-7-7"></path></svg>
             </button>
             <!-- Dropdown Menu -->
             <div 
@@ -87,7 +86,7 @@ const closeMenu = () => {
                 v-for="sub in link.dropdown" 
                 :key="sub.name" 
                 :to="sub.href"
-                class="block px-6 py-3 hover:bg-gray-50 dark:hover:bg-slate-800 hover:text-merit-orange transition-colors capitalize text-sm"
+                class="block px-6 py-3 font-nav-f text-sm text-gray-600 dark:text-gray-400 hover:bg-gray-50 dark:hover:bg-slate-800 hover:text-merit-orange transition-colors capitalize"
                 @click="openDropdown = null"
               >
                 {{ t(sub.name) }}
@@ -97,12 +96,12 @@ const closeMenu = () => {
           <NuxtLink 
             v-else 
             :to="link.href" 
-            class="hover:text-merit-orange transition-colors py-4 inline-block"
+            class="nav-link nav-link-light dark:nav-link-dark py-4 inline-flex"
           >
-            {{ t(link.name) }}
+            <span class="nav-link-text">{{ t(link.name) }}</span>
           </NuxtLink>
         </div>
-        <NuxtLink to="/#consultation" class="ml-4 px-6 py-3 bg-merit-orange text-white rounded-lg hover:bg-orange-600 dark:hover:bg-orange-500 hover:shadow-lg hover:-translate-y-0.5 transition-all shadow-md shadow-orange-500/20">
+        <NuxtLink to="/#consultation" class="ml-4 px-6 py-3 bg-merit-orange text-white rounded-lg font-nav-f font-bold uppercase tracking-wider hover:bg-orange-600 hover:shadow-lg hover:-translate-y-0.5 transition-all shadow-md shadow-orange-500/20">
           {{ t('enroll') }}
         </NuxtLink>
       </div>
@@ -142,7 +141,7 @@ const closeMenu = () => {
                 <template v-if="link.dropdown">
                   <button 
                     @click="toggleDropdown(link.name)"
-                    class="flex items-center justify-between py-4 text-lg font-bold text-merit-blue dark:text-white uppercase tracking-wider border-b border-gray-50 dark:border-slate-900"
+                    class="flex items-center justify-between py-4 text-lg font-nav-f font-semibold text-merit-blue dark:text-white uppercase tracking-wider border-b border-gray-50 dark:border-slate-900"
                   >
                     {{ t(link.name) }}
                     <svg class="w-5 h-5 transition-transform" :class="{ 'rotate-180': openDropdown === link.name }" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
@@ -152,7 +151,7 @@ const closeMenu = () => {
                       v-for="sub in link.dropdown" 
                       :key="sub.name" 
                       :to="sub.href"
-                      class="px-6 py-4 text-gray-600 dark:text-gray-400 font-semibold border-b border-gray-100 dark:border-slate-800 last:border-0"
+                      class="px-6 py-4 font-nav-f text-gray-600 dark:text-gray-400 font-semibold border-b border-gray-100 dark:border-slate-800 last:border-0"
                       @click="closeMenu"
                     >
                       {{ t(sub.name) }}
@@ -163,14 +162,14 @@ const closeMenu = () => {
                   v-else 
                   :to="link.href" 
                   @click="closeMenu" 
-                  class="py-4 text-lg font-bold text-merit-blue dark:text-white uppercase tracking-wider border-b border-gray-50 dark:border-slate-900"
+                  class="py-4 text-lg font-nav-f font-semibold text-merit-blue dark:text-white uppercase tracking-wider border-b border-gray-50 dark:border-slate-900"
                 >
                   {{ t(link.name) }}
                 </NuxtLink>
               </div>
             </div>
             
-            <NuxtLink to="/#consultation" @click="closeMenu" class="mt-8 block w-full bg-merit-orange text-white px-6 py-5 rounded-2xl text-center font-bold text-lg shadow-xl shadow-orange-500/20 active:scale-95 transition-transform">
+            <NuxtLink to="/#consultation" @click="closeMenu" class="mt-8 block w-full bg-merit-orange text-white px-6 py-5 rounded-2xl text-center font-nav-f font-bold text-lg shadow-xl shadow-orange-500/20 active:scale-95 transition-transform">
               {{ t('enroll') }}
             </NuxtLink>
           </div>
@@ -185,3 +184,47 @@ const closeMenu = () => {
   </nav>
 </template>
 
+<style scoped>
+/* Variant F: Background slide-up fill */
+.nav-link {
+  position: relative;
+  overflow: hidden;
+  padding-left: 8px;
+  padding-right: 8px;
+  cursor: pointer;
+}
+.nav-link-text {
+  position: relative;
+  z-index: 10;
+  transition: color 0.3s ease;
+}
+.nav-link::before {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 0;
+  border-radius: 4px;
+  transition: height 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+  z-index: 0;
+}
+
+/* Light mode hover background */
+.nav-link-light::before {
+  background-color: rgba(240, 88, 34, 0.1);
+}
+
+/* Dark mode hover background — lighter shade for visibility */
+:deep(.dark) .nav-link::before,
+.dark .nav-link::before {
+  background-color: rgba(240, 88, 34, 0.2);
+}
+
+.nav-link:hover::before {
+  height: 75%;
+}
+.nav-link:hover .nav-link-text {
+  color: #F05822;
+}
+</style>

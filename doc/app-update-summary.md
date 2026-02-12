@@ -14,6 +14,9 @@ Developing a high-fidelity, professional multi-page application for **Merit Skil
     - Dual-language (ENG/BM) support across all pages.
     - Premium Dark Mode with consistent hover states and glowing accents.
     - Solid-background mobile navigation with slide-in animation.
+    - **Navigation redesigned**: Consolidated from 7 to 4 top-level items (About Us, Programs, Services, Contact) with dropdown submenus.
+    - **Variant F applied**: Inter font with slide-up background hover effect (75% height, highlighter-style) on desktop nav.
+    - **Design Variants page** (`/design-variants`) created for comparing 6 font/hover combinations (A–F).
 4.  **Backend Integration**:
     - Consultation form is linked to a Nitro API endpoint (`/api/consultation`).
     - API includes validation and is ready for MySQL database connection.
@@ -26,6 +29,10 @@ Developing a high-fidelity, professional multi-page application for **Merit Skil
     - `Infrastructure`: Facilities (Kitchens, Gardens) and Technical Resources (TEM).
     - `Events`: Professional timeline of academy milestones.
     - `Accreditation`: JPK and Chefs Association certification showcase.
+7.  **Font Licensing**:
+    - Replaced unlicensed `Bernard MT Condensed` with **Playfair Display** (Google Fonts, SIL Open Font License) for `font-brand` class.
+    - All browser-rendered fonts are now legally free/open-source.
+    - Logo PNG is unaffected (rasterized image).
 
 ## Tech Stack
 - **Framework**: Nuxt 4 (Vue 3)
@@ -37,7 +44,6 @@ Developing a high-fidelity, professional multi-page application for **Merit Skil
 ## Next Steps for New Session
 - **Database**: Install `mysql2` and configure `.env` to connect the inquiry form to the database.
 - **Assets**: Upload actual images to replace placeholders like `[Facility_Kitchen_01]` and `[Certificate_JPK_L02145]`.
-- **Fonts**: Integrate `Bernard MT Condensed` webfonts for consistent cross-platform branding.
 - **Deployment**: Prepare for hosting at `merit.edu.my`.
 
 ---
