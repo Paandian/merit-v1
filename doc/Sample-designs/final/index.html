@@ -1,0 +1,680 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Merit Skills Academy | Excellence in TVET & RPEL</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Open+Sans:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              merit: {
+                orange: "#F05822",
+                blue: "#1E3A8A",
+                light: "#EFF6FF",
+                accent: "#3B82F6",
+              },
+            },
+            fontFamily: {
+              sans: ['"Open Sans"', "sans-serif"],
+              heading: ["Poppins", "sans-serif"],
+            },
+          },
+        },
+      };
+    </script>
+    <style>
+      .merit-gradient-text {
+        background: linear-gradient(135deg, #1e3a8a 0%, #f05822 100%);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+      }
+      .hero-pattern {
+        background-color: #ffffff;
+        background-image: radial-gradient(#1e3a8a 0.5px, #ffffff 0.5px);
+        background-size: 20px 20px;
+        background-opacity: 0.1;
+      }
+    </style>
+  </head>
+  <body class="bg-white font-sans text-gray-800">
+    <!-- Top Bar -->
+    <div class="bg-merit-blue text-white py-2 px-4 text-xs font-medium">
+      <div class="max-w-7xl mx-auto flex justify-between items-center">
+        <div class="flex gap-4">
+          <span>📍 Cyberjaya, Malaysia</span>
+          <span>📞 +60 3-8888 7777</span>
+        </div>
+        <div class="hidden md:block">
+          <span>Official Portal: www.merit.edu.my</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Header -->
+    <nav
+      class="sticky top-0 z-50 bg-white/90 backdrop-blur-md border-b border-gray-100"
+    >
+      <div
+        class="max-w-7xl mx-auto px-4 h-20 flex items-center justify-between"
+      >
+        <div class="flex items-center gap-4">
+          <img
+            src="../resources/Merit-Logo-01.png"
+            alt="Merit Skills Academy Logo"
+            class="h-16 w-auto"
+          />
+          <div class="flex flex-col border-l border-gray-100 pl-4">
+            <span
+              class="font-heading font-bold text-xl leading-tight text-merit-blue"
+              >MERIT SKILLS</span
+            >
+            <span
+              class="text-[10px] uppercase tracking-[0.2em] font-bold text-merit-orange"
+              >Academy Sdn Bhd</span
+            >
+          </div>
+        </div>
+
+        <div
+          class="hidden md:flex items-center gap-8 text-sm font-semibold text-merit-blue uppercase tracking-wider"
+        >
+          <a href="#about" class="hover:text-merit-orange transition-colors"
+            >About</a
+          >
+          <a href="#courses" class="hover:text-merit-orange transition-colors"
+            >Courses</a
+          >
+          <a href="#ppt" class="hover:text-merit-orange transition-colors"
+            >PPT / RPEL</a
+          >
+          <a
+            href="#consultation"
+            class="px-5 py-2.5 bg-merit-orange text-white rounded-md hover:shadow-lg hover:-translate-y-0.5 transition-all"
+            >Enroll Now</a
+          >
+        </div>
+      </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header
+      class="relative overflow-hidden pt-16 pb-24 lg:pt-32 lg:pb-48 hero-pattern"
+    >
+      <div class="max-w-7xl mx-auto px-4 relative z-10">
+        <div class="lg:w-2/3">
+          <h1
+            class="font-heading text-5xl lg:text-7xl font-bold text-merit-blue leading-tight mb-8"
+          >
+            Your Skills, <br />
+            <span class="text-merit-orange underline decoration-merit-blue/10"
+              >Nationally Certified.</span
+            >
+          </h1>
+          <p
+            class="text-lg lg:text-xl text-gray-600 mb-10 max-w-xl leading-relaxed"
+          >
+            Transform your years of professional experience into a recognized
+            **Sijil Kemahiran Malaysia (SKM)**. Merit Skills Academy is your
+            premier destination for TVET excellence and RPEL recognition.
+          </p>
+          <div class="flex flex-col sm:flex-row gap-4">
+            <a
+              href="#consultation"
+              class="bg-merit-blue text-white px-10 py-5 rounded-lg font-bold text-lg hover:bg-merit-orange transition-all shadow-xl shadow-blue-900/10 flex items-center justify-center gap-2"
+            >
+              Start PPT Certification
+              <svg
+                class="w-5 h-5"
+                fill="none"
+                stroke="currentColor"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="2"
+                  d="M17 8l4 4m0 0l-4 4m4-4H3"
+                ></path>
+              </svg>
+            </a>
+            <a
+              href="#courses"
+              class="bg-white border-2 border-gray-100 text-merit-blue px-10 py-5 rounded-lg font-bold text-lg hover:border-merit-orange transition-all flex items-center justify-center"
+            >
+              SLaPB Full-time Courses
+            </a>
+          </div>
+
+          <div
+            class="mt-16 flex items-center gap-8 border-t border-gray-100 pt-8"
+          >
+            <div class="flex flex-col">
+              <span class="text-3xl font-bold text-merit-blue">15+</span>
+              <span
+                class="text-xs uppercase font-bold tracking-widest text-gray-400"
+                >Years Excellence</span
+              >
+            </div>
+            <div class="flex flex-col">
+              <span class="text-3xl font-bold text-merit-blue">JPK</span>
+              <span
+                class="text-xs uppercase font-bold tracking-widest text-gray-400"
+                >Accredited Center</span
+              >
+            </div>
+            <div class="flex flex-col">
+              <span class="text-3xl font-bold text-merit-blue">100%</span>
+              <span
+                class="text-xs uppercase font-bold tracking-widest text-gray-400"
+                >Passing Rate</span
+              >
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Abstract Decorative Element -->
+      <div class="absolute right-0 top-0 w-1/3 h-full hidden lg:block">
+        <div
+          class="w-full h-full bg-merit-orange skew-x-[-15deg] origin-top translate-x-1/4 opacity-10"
+        ></div>
+        <div class="absolute inset-0 flex items-center justify-center">
+          <div
+            class="w-96 h-96 border-4 border-merit-orange/20 rounded-full animate-ping"
+          ></div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Services Grid -->
+    <section id="courses" class="py-24 bg-white">
+      <div class="max-w-7xl mx-auto px-4">
+        <div class="mb-16">
+          <span
+            class="text-merit-orange font-bold text-sm tracking-widest uppercase mb-2 block"
+            >Our Expertise</span
+          >
+          <h2 class="font-heading text-4xl font-bold text-merit-blue">
+            Comprehensive Training & Certification
+          </h2>
+        </div>
+
+        <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
+          <!-- Card 1 -->
+          <div
+            class="p-8 rounded-2xl bg-white border border-gray-100 hover:border-merit-orange/30 hover:shadow-2xl transition-all group"
+          >
+            <div
+              class="w-14 h-14 bg-merit-light rounded-xl flex items-center justify-center text-merit-blue mb-6 group-hover:bg-merit-orange group-hover:text-white transition-all"
+            >
+              <svg
+                class="w-8 h-8"
+                fill="none"
+                stroke="currentColor"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="2"
+                  d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"
+                ></path>
+              </svg>
+            </div>
+            <h3
+              class="font-heading text-xl font-bold text-merit-blue mb-4 leading-tight"
+            >
+              SLaPB Full-time Courses
+            </h3>
+            <p class="text-gray-500 text-sm leading-relaxed mb-6">
+              Structured training programs designed for students to master
+              technical skills through hands-on learning.
+            </p>
+            <ul
+              class="space-y-2 text-xs font-bold text-merit-blue/60 uppercase tracking-wide"
+            >
+              <li>• SKM Level 1, 2 & 3</li>
+              <li>• Industry Placements</li>
+            </ul>
+          </div>
+
+          <!-- Card 2 -->
+          <div
+            class="p-8 rounded-2xl bg-white border border-gray-100 hover:border-merit-orange/30 hover:shadow-2xl transition-all group"
+          >
+            <div
+              class="w-14 h-14 bg-merit-light rounded-xl flex items-center justify-center text-merit-blue mb-6 group-hover:bg-merit-orange group-hover:text-white transition-all"
+            >
+              <svg
+                class="w-8 h-8"
+                fill="none"
+                stroke="currentColor"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="2"
+                  d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-3 7h3m-3 4h3m-6-4h.01M9 16h.01"
+                ></path>
+              </svg>
+            </div>
+            <h3
+              class="font-heading text-xl font-bold text-merit-blue mb-4 leading-tight"
+            >
+              PPT Short Courses
+            </h3>
+            <p class="text-gray-500 text-sm leading-relaxed mb-6">
+              Intensive guidance for experienced workers to prepare their
+              portfolios for PPT certification.
+            </p>
+            <ul
+              class="space-y-2 text-xs font-bold text-merit-blue/60 uppercase tracking-wide"
+            >
+              <li>• Portfolio Coaching</li>
+              <li>• NOSS Mapping</li>
+            </ul>
+          </div>
+
+          <!-- Card 3 -->
+          <div
+            class="p-8 rounded-2xl bg-white border border-gray-100 hover:border-merit-orange/30 hover:shadow-2xl transition-all group"
+          >
+            <div
+              class="w-14 h-14 bg-merit-light rounded-xl flex items-center justify-center text-merit-blue mb-6 group-hover:bg-merit-orange group-hover:text-white transition-all"
+            >
+              <svg
+                class="w-8 h-8"
+                fill="none"
+                stroke="currentColor"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="2"
+                  d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"
+                ></path>
+              </svg>
+            </div>
+            <h3
+              class="font-heading text-xl font-bold text-merit-blue mb-4 leading-tight"
+            >
+              PPA-PPT Assessment
+            </h3>
+            <p class="text-gray-500 text-sm leading-relaxed mb-6">
+              Authorized Practical Assessment Center for candidates pursuing SKM
+              via the PPT route.
+            </p>
+            <ul
+              class="space-y-2 text-xs font-bold text-merit-blue/60 uppercase tracking-wide"
+            >
+              <li>• Certified Assessors</li>
+              <li>• Standardized Venue</li>
+            </ul>
+          </div>
+
+          <!-- Card 4 -->
+          <div
+            class="p-8 rounded-2xl bg-white border border-gray-100 hover:border-merit-orange/30 hover:shadow-2xl transition-all group"
+          >
+            <div
+              class="w-14 h-14 bg-merit-light rounded-xl flex items-center justify-center text-merit-blue mb-6 group-hover:bg-merit-orange group-hover:text-white transition-all"
+            >
+              <svg
+                class="w-8 h-8"
+                fill="none"
+                stroke="currentColor"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="2"
+                  d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"
+                ></path>
+              </svg>
+            </div>
+            <h3
+              class="font-heading text-xl font-bold text-merit-blue mb-4 leading-tight"
+            >
+              Expert Consultation
+            </h3>
+            <p class="text-gray-500 text-sm leading-relaxed mb-6">
+              One-on-one sessions to map your career path and verify your
+              eligibility for recognition.
+            </p>
+            <ul
+              class="space-y-2 text-xs font-bold text-merit-blue/60 uppercase tracking-wide"
+            >
+              <li>• Eligibility Checks</li>
+              <li>• Career Mapping</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Detailed About Section (Content from merit-profile) -->
+    <section id="about" class="py-24 bg-merit-light/50">
+      <div class="max-w-7xl mx-auto px-4">
+        <div class="grid lg:grid-cols-2 gap-16 items-center">
+          <div class="bg-white p-2 rounded-3xl shadow-2xl relative">
+            <img
+              src="https://images.unsplash.com/photo-1544531585-9847b68c8c86?auto=format&fit=crop&q=80&w=800"
+              class="rounded-2xl"
+              alt="Training Center"
+            />
+            <div
+              class="absolute -bottom-8 -right-8 bg-merit-blue p-8 rounded-2xl text-white shadow-xl hidden md:block"
+            >
+              <div class="text-sm font-bold opacity-60 uppercase mb-2">
+                Established Since
+              </div>
+              <div class="text-3xl font-heading font-bold">2009</div>
+            </div>
+          </div>
+
+          <div>
+            <span
+              class="text-merit-orange font-bold text-sm tracking-widest uppercase mb-4 block"
+              >Merit Skills Academy Sdn Bhd</span
+            >
+            <h2
+              class="font-heading text-4xl lg:text-5xl font-bold text-merit-blue mb-8 leading-tight"
+            >
+              Transforming Skills into Recognized Credentials
+            </h2>
+            <p class="text-gray-600 mb-6 leading-relaxed">
+              As a pioneer in Malaysia's TVET landscape, we bridge the gap
+              between working experience and formal education. Our academy is
+              fully accredited by the **Jabatan Pembangunan Kemahiran (JPK)**
+              under the Ministry of Human Resources.
+            </p>
+            <div class="grid sm:grid-cols-2 gap-6 mb-10">
+              <div class="flex gap-3">
+                <div
+                  class="w-6 h-6 bg-merit-orange/10 rounded-full flex items-center justify-center flex-shrink-0"
+                >
+                  <svg
+                    class="w-4 h-4 text-merit-orange"
+                    fill="currentColor"
+                    viewBox="0 0 20 20"
+                  >
+                    <path
+                      fill-rule="evenodd"
+                      d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"
+                      clip-rule="evenodd"
+                    ></path>
+                  </svg>
+                </div>
+                <span class="text-sm font-semibold text-merit-blue"
+                  >Authorized PPA-PPT</span
+                >
+              </div>
+              <div class="flex gap-3">
+                <div
+                  class="w-6 h-6 bg-merit-orange/10 rounded-full flex items-center justify-center flex-shrink-0"
+                >
+                  <svg
+                    class="w-4 h-4 text-merit-orange"
+                    fill="currentColor"
+                    viewBox="0 0 20 20"
+                  >
+                    <path
+                      fill-rule="evenodd"
+                      d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"
+                      clip-rule="evenodd"
+                    ></path>
+                  </svg>
+                </div>
+                <span class="text-sm font-semibold text-merit-blue"
+                  >Industry Expert Trainers</span
+                >
+              </div>
+              <div class="flex gap-3">
+                <div
+                  class="w-6 h-6 bg-merit-orange/10 rounded-full flex items-center justify-center flex-shrink-0"
+                >
+                  <svg
+                    class="w-4 h-4 text-merit-orange"
+                    fill="currentColor"
+                    viewBox="0 0 20 20"
+                  >
+                    <path
+                      fill-rule="evenodd"
+                      d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"
+                      clip-rule="evenodd"
+                    ></path>
+                  </svg>
+                </div>
+                <span class="text-sm font-semibold text-merit-blue"
+                  >HRD Corp Claimable</span
+                >
+              </div>
+              <div class="flex gap-3">
+                <div
+                  class="w-6 h-6 bg-merit-orange/10 rounded-full flex items-center justify-center flex-shrink-0"
+                >
+                  <svg
+                    class="w-4 h-4 text-merit-orange"
+                    fill="currentColor"
+                    viewBox="0 0 20 20"
+                  >
+                    <path
+                      fill-rule="evenodd"
+                      d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"
+                      clip-rule="evenodd"
+                    ></path>
+                  </svg>
+                </div>
+                <span class="text-sm font-semibold text-merit-blue"
+                  >98% Career Placement</span
+                >
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section id="consultation" class="py-24">
+      <div class="max-w-7xl mx-auto px-4">
+        <div
+          class="bg-merit-blue rounded-[2.5rem] p-12 lg:p-24 relative overflow-hidden shadow-3xl shadow-blue-900/40"
+        >
+          <div class="absolute inset-0 opacity-10">
+            <svg
+              width="100%"
+              height="100%"
+              viewBox="0 0 100 100"
+              preserveAspectRatio="none"
+            >
+              <path d="M0 100 L100 0 L100 100 Z" fill="white" />
+            </svg>
+          </div>
+
+          <div class="relative z-10 grid lg:grid-cols-2 gap-16 items-center">
+            <div>
+              <h2
+                class="font-heading text-4xl lg:text-5xl font-bold text-white mb-6"
+              >
+                Start Your Professional Recognition Today.
+              </h2>
+              <p class="text-blue-200 text-lg mb-8 leading-relaxed">
+                Don't let your years of hard work go uncertified. Book a free
+                consultation with our PPT specialists.
+              </p>
+              <div class="flex items-center gap-6">
+                <div
+                  class="w-16 h-16 bg-white/10 rounded-full flex items-center justify-center"
+                >
+                  <svg
+                    class="w-8 h-8 text-merit-orange"
+                    fill="none"
+                    stroke="currentColor"
+                    viewBox="0 0 24 24"
+                  >
+                    <path
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      stroke-width="2"
+                      d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"
+                    ></path>
+                  </svg>
+                </div>
+                <div>
+                  <div
+                    class="text-blue-200 text-sm font-bold uppercase tracking-widest"
+                  >
+                    Speak to an Expert
+                  </div>
+                  <div class="text-white text-2xl font-bold">
+                    +60 3-8888 7777
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="bg-white p-10 rounded-3xl shadow-2xl">
+              <form class="space-y-4">
+                <div class="grid sm:grid-cols-2 gap-4">
+                  <input
+                    type="text"
+                    placeholder="Full Name"
+                    class="w-full px-4 py-3 bg-gray-50 border border-gray-100 rounded-lg focus:ring-2 focus:ring-merit-orange outline-none"
+                  />
+                  <input
+                    type="tel"
+                    placeholder="WhatsApp Number"
+                    class="w-full px-4 py-3 bg-gray-50 border border-gray-100 rounded-lg focus:ring-2 focus:ring-merit-orange outline-none"
+                  />
+                </div>
+                <select
+                  class="w-full px-4 py-3 bg-gray-50 border border-gray-100 rounded-lg focus:ring-2 focus:ring-merit-orange outline-none text-gray-400"
+                >
+                  <option>Select Your Industry</option>
+                  <option>Automotive</option>
+                  <option>Electrical</option>
+                  <option>Administration</option>
+                </select>
+                <textarea
+                  placeholder="Tell us about your work experience..."
+                  class="w-full px-4 py-3 bg-gray-50 border border-gray-100 rounded-lg focus:ring-2 focus:ring-merit-orange outline-none h-32"
+                ></textarea>
+                <button
+                  class="w-full py-4 bg-merit-orange text-white font-bold rounded-lg shadow-lg hover:shadow-orange-500/20 transition-all uppercase tracking-widest"
+                >
+                  Submit Inquiry
+                </button>
+              </form>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-50 border-t border-gray-100 pt-24 pb-12">
+      <div class="max-w-7xl mx-auto px-4">
+        <div class="grid lg:grid-cols-4 gap-12 mb-16">
+          <div class="col-span-2">
+            <div class="flex items-center gap-4 mb-8">
+              <img
+                src="../resources/Merit-Logo-01.png"
+                alt="Merit Skills Academy"
+                class="h-12 w-auto"
+              />
+              <span class="font-heading font-bold text-2xl text-merit-blue"
+                >MERIT SKILLS ACADEMY</span
+              >
+            </div>
+            <p class="text-gray-500 max-w-sm mb-8 leading-relaxed">
+              Authorized JPK Training and Assessment Center. Dedicated to
+              raising the national standard of technical competency in Malaysia.
+            </p>
+            <div class="flex gap-4">
+              <a
+                href="#"
+                class="w-10 h-10 bg-white border border-gray-100 rounded-full flex items-center justify-center text-merit-blue hover:bg-merit-orange hover:text-white transition-all shadow-sm"
+              >
+                <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                  <path
+                    d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"
+                  />
+                </svg>
+              </a>
+              <!-- More social icons -->
+            </div>
+          </div>
+
+          <div>
+            <h4 class="font-heading font-bold text-merit-blue mb-8">
+              Navigation
+            </h4>
+            <ul class="space-y-4 text-gray-500 text-sm">
+              <li>
+                <a href="#" class="hover:text-merit-orange transition-colors"
+                  >Corporate Profile</a
+                >
+              </li>
+              <li>
+                <a href="#" class="hover:text-merit-orange transition-colors"
+                  >SLaPB Programs</a
+                >
+              </li>
+              <li>
+                <a href="#" class="hover:text-merit-orange transition-colors"
+                  >PPT Eligibility</a
+                >
+              </li>
+              <li>
+                <a href="#" class="hover:text-merit-orange transition-colors"
+                  >Contact Us</a
+                >
+              </li>
+            </ul>
+          </div>
+
+          <div>
+            <h4 class="font-heading font-bold text-merit-blue mb-8">Legal</h4>
+            <ul class="space-y-4 text-gray-500 text-sm">
+              <li>
+                <a href="#" class="hover:text-merit-orange transition-colors"
+                  >Privacy Policy</a
+                >
+              </li>
+              <li>
+                <a href="#" class="hover:text-merit-orange transition-colors"
+                  >Terms of Service</a
+                >
+              </li>
+              <li>
+                <a href="#" class="hover:text-merit-orange transition-colors"
+                  >JPK Compliance</a
+                >
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <div
+          class="pt-12 border-t border-gray-100 flex flex-col md:row justify-between items-center gap-4 text-gray-400 text-xs font-bold uppercase tracking-widest"
+        >
+          <span>&copy; 2024 Merit Skills Academy Sdn Bhd. (123456-X)</span>
+          <span>Portal: www.merit.edu.my</span>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

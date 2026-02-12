@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Merit TVET v3 | The Essence of Mastery</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,wght@0,400;0,700;1,400&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#164E63',
+                        secondary: '#0891B2',
+                        accent: '#22C55E',
+                        background: '#F8FAFC',
+                    },
+                    fontFamily: {
+                        heading: ['"Bodoni Moda"', 'serif'],
+                        body: ['Jost', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .liquid-bg {
+            position: fixed;
+            top: 0; left: 0; right: 0; bottom: 0;
+            z-index: -1;
+            background: radial-gradient(circle at 50% 50%, #ECFEFF 0%, #F8FAFC 100%);
+            overflow: hidden;
+        }
+        .blob {
+            position: absolute;
+            width: 600px; height: 600px;
+            background: rgba(34, 211, 238, 0.1);
+            filter: blur(80px);
+            border-radius: 50%;
+            animation: move 20s infinite alternate;
+        }
+        @keyframes move {
+            from { transform: translate(-10%, -10%) rotate(0deg); }
+            to { transform: translate(20%, 20%) rotate(360deg); }
+        }
+        .nav-link {
+            position: relative;
+            padding-bottom: 4px;
+        }
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: 0; left: 0; width: 0; height: 1px;
+            background: #164E63;
+            transition: width 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .nav-link:hover::after { width: 100%; }
+    </style>
+</head>
+<body class="bg-background font-body text-primary/80 antialiased selection:bg-secondary/20">
+    <div class="liquid-bg">
+        <div class="blob" style="top: -10%; left: -10%;"></div>
+        <div class="blob" style="bottom: -10%; right: -10%; animation-delay: -5s; background: rgba(34, 197, 94, 0.05);"></div>
+    </div>
+
+    <!-- Minimal Nav -->
+    <nav class="py-12 px-12 flex justify-between items-center">
+        <div class="font-heading text-3xl font-bold italic tracking-tighter text-primary">Merit.</div>
+        <div class="hidden md:flex gap-16 text-sm font-medium tracking-widest uppercase text-primary/60">
+            <a href="#" class="nav-link text-primary">Mastery</a>
+            <a href="#" class="nav-link">The Process</a>
+            <a href="#" class="nav-link">Assessments</a>
+            <a href="#" class="nav-link">Contact</a>
+        </div>
+    </nav>
+
+    <!-- Zen Hero -->
+    <main class="max-w-5xl mx-auto px-6 pt-20 pb-40 text-center">
+        <h1 class="font-heading text-7xl md:text-9xl font-bold text-primary mb-12 tracking-tighter leading-none">
+            Mastery is <br> <span class="italic font-normal">Remembered.</span>
+        </h1>
+        <p class="text-2xl font-light text-primary/60 mb-20 max-w-2xl mx-auto leading-relaxed">
+            A refined approach to TVET certification. We recognize the silent mastery in your experience through the PPT/RPEL framework.
+        </p>
+        <div class="flex flex-col items-center gap-12">
+            <button class="px-16 py-6 bg-primary text-white text-lg tracking-widest uppercase hover:bg-primary/90 transition-all shadow-2xl shadow-primary/20">
+                Begin Your Recognition
+            </button>
+            <div class="w-px h-32 bg-primary/10"></div>
+        </div>
+    </main>
+
+    <!-- Services Section (Minimal) -->
+    <section class="max-w-7xl mx-auto px-6 py-40 grid md:grid-cols-3 gap-24">
+        <div class="space-y-8">
+            <span class="text-xs font-bold tracking-[0.3em] uppercase text-secondary">01 / Full Time</span>
+            <h3 class="font-heading text-4xl text-primary italic">The SLaPB Academy</h3>
+            <p class="font-light leading-relaxed">Dedicated full-time paths for the next generation of masters. Immersive, structured, and profoundly practical.</p>
+        </div>
+        <div class="space-y-8">
+            <span class="text-xs font-bold tracking-[0.3em] uppercase text-secondary">02 / Recognition</span>
+            <h3 class="font-heading text-4xl text-primary italic">The PPT Journey</h3>
+            <p class="font-light leading-relaxed">Your prior experience is your greatest asset. We help you translate years of work into national certificates.</p>
+        </div>
+        <div class="space-y-8">
+            <span class="text-xs font-bold tracking-[0.3em] uppercase text-secondary">03 / Assessment</span>
+            <h3 class="font-heading text-4xl text-primary italic">Authorized PPA</h3>
+            <p class="font-light leading-relaxed">A sanctuary for skill demonstration. Certified practical assessment conducted with precision and dignity.</p>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="py-24 text-center border-t border-primary/5">
+        <div class="font-heading text-2xl italic mb-8">Merit TVET Center</div>
+        <div class="flex justify-center gap-12 text-xs tracking-widest uppercase text-primary/40">
+            <a href="#">Instagram</a>
+            <a href="#">Vimeo</a>
+            <a href="#">Journal</a>
+        </div>
+    </footer>
+</body>
+</html>

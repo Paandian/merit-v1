@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Merit Skills | The Future of TVET</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Work+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            blue: '#2563EB',
+                            orange: '#F05822',
+                            dark: '#0F172A',
+                            surface: '#F8FAFC'
+                        }
+                    },
+                    fontFamily: {
+                        heading: ['Outfit', 'sans-serif'],
+                        body: ['"Work Sans"', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .bento-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            grid-template-rows: repeat(2, minmax(240px, auto));
+            gap: 1.5rem;
+        }
+        @media (max-width: 1024px) {
+            .bento-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+        @media (max-width: 640px) {
+            .bento-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+        .bento-card {
+            background: #ffffff;
+            border: 1px solid rgba(0, 0, 0, 0.05);
+            border-radius: 2rem;
+            padding: 2.5rem;
+            transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+            position: relative;
+            overflow: hidden;
+        }
+        .bento-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.08);
+            border-color: #2563EB;
+        }
+        .text-glow {
+            text-shadow: 0 0 20px rgba(37, 99, 235, 0.2);
+        }
+    </style>
+</head>
+<body class="bg-brand-surface font-body text-brand-dark antialiased">
+
+    <!-- Minimal Header -->
+    <nav class="max-w-7xl mx-auto px-6 py-10 flex justify-between items-center">
+        <div class="flex items-center gap-3">
+            <div class="w-12 h-12 bg-brand-orange rounded-2xl rotate-3 shadow-lg flex items-center justify-center text-white font-heading font-bold text-2xl">M</div>
+            <span class="font-heading font-bold text-2xl tracking-tight">Merit Skills</span>
+        </div>
+        <div class="hidden md:flex gap-10 font-medium text-sm items-center">
+            <a href="#" class="hover:text-brand-orange transition-colors">Academy</a>
+            <a href="#" class="hover:text-brand-orange transition-colors">PPT Portal</a>
+            <a href="#" class="hover:text-brand-orange transition-colors">Short Courses</a>
+            <a href="#" class="bg-brand-dark text-white px-6 py-3 rounded-full hover:bg-brand-orange transition-all">Get Started</a>
+        </div>
+    </nav>
+
+    <!-- Hero Content -->
+    <main class="max-w-7xl mx-auto px-6 pt-12 pb-24">
+        <div class="max-w-3xl mb-24">
+            <span class="bg-blue-100 text-blue-600 px-4 py-1 rounded-full text-xs font-bold uppercase tracking-widest mb-6 inline-block">Authorized PPA-PPT Center</span>
+            <h1 class="font-heading text-6xl md:text-8xl font-bold leading-[0.9] tracking-tighter mb-10">
+                Skills deserve <br> <span class="text-brand-orange">recognition.</span>
+            </h1>
+            <p class="text-xl text-slate-500 leading-relaxed max-w-xl">
+                The most direct path from working experience to professional certification. Merit Skills Academy empowers Malaysia's workforce with national standards.
+            </p>
+        </div>
+
+        <!-- Bento Grid Structure -->
+        <div class="bento-grid">
+            <!-- Large Card: SLaPB -->
+            <div class="lg:col-span-2 lg:row-span-2 bento-card bg-brand-blue text-white group">
+                <div class="h-full flex flex-col justify-between relative z-10">
+                    <div>
+                        <div class="w-16 h-16 bg-white/10 rounded-2xl flex items-center justify-center mb-8">
+                            <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z"></path></svg>
+                        </div>
+                        <h2 class="font-heading text-4xl font-bold mb-4">SLaPB <br>Academy</h2>
+                        <p class="text-blue-100 max-w-xs">Full-time immersion into technical mastery. Certified Level 1-3 training infrastructure.</p>
+                    </div>
+                    <div class="pt-12">
+                        <button class="bg-white text-brand-blue font-bold px-8 py-3 rounded-full group-hover:bg-brand-orange group-hover:text-white transition-all">Explore Courses</button>
+                    </div>
+                </div>
+                <!-- Decorative Circle -->
+                <div class="absolute -right-20 -bottom-20 w-80 h-80 bg-white/5 rounded-full blur-3xl group-hover:bg-brand-orange/20 transition-all duration-700"></div>
+            </div>
+
+            <!-- PPT Recognition -->
+            <div class="lg:col-span-2 bento-card">
+                <div class="flex flex-col md:flex-row gap-8 items-start">
+                    <div class="flex-1">
+                        <div class="text-brand-orange font-bold text-sm mb-4 uppercase tracking-widest">Experience recognition</div>
+                        <h3 class="font-heading text-3xl font-bold mb-4">The PPT Journey</h3>
+                        <p class="text-slate-500 mb-6">Convert your professional history into an official SKM certificate without the classroom.</p>
+                        <a href="#" class="text-brand-blue font-bold flex items-center gap-2 group">
+                            Check Eligibility
+                            <svg class="w-4 h-4 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path></svg>
+                        </a>
+                    </div>
+                    <div class="hidden md:block w-32 h-32 bg-slate-100 rounded-3xl p-6">
+                        <svg class="w-full h-full text-brand-orange" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"></path></svg>
+                    </div>
+                </div>
+            </div>
+
+            <!-- PPA Assessment -->
+            <div class="bento-card">
+                <div class="h-full flex flex-col justify-between">
+                    <h3 class="font-heading text-2xl font-bold mb-4">Authorized <br>PPA Center</h3>
+                    <div class="w-12 h-12 bg-emerald-100 text-emerald-600 rounded-xl flex items-center justify-center">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"></path></svg>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Consultation -->
+            <div class="bento-card bg-slate-900 text-white">
+                <div class="h-full flex flex-col justify-between">
+                    <h3 class="font-heading text-2xl font-bold">Free <br>Consultation</h3>
+                    <div class="flex items-center gap-2 text-brand-orange">
+                        <span class="text-sm font-bold uppercase">Book Now</span>
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"></path></svg>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mission -->
+        <div class="mt-32 border-t border-slate-200 pt-16 flex flex-col md:row justify-between gap-12">
+            <div class="max-w-md">
+                <h4 class="font-heading text-xl font-bold mb-4">The Merit Mission</h4>
+                <p class="text-slate-500 leading-relaxed">
+                    Merit Skills Academy Sdn Bhd is dedicated to the enhancement of technical competencies through professional training and recognition frameworks (PPT/RPEL).
+                </p>
+            </div>
+            <div class="flex gap-12">
+                <div>
+                    <div class="text-4xl font-heading font-bold mb-1">5k+</div>
+                    <div class="text-sm text-slate-400 font-medium">Graduates</div>
+                </div>
+                <div>
+                    <div class="text-4xl font-heading font-bold mb-1">15y</div>
+                    <div class="text-sm text-slate-400 font-medium">Experience</div>
+                </div>
+                <div>
+                    <div class="text-4xl font-heading font-bold mb-1">JPK</div>
+                    <div class="text-sm text-slate-400 font-medium">Accredited</div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Simple Footer -->
+    <footer class="max-w-7xl mx-auto px-6 py-20 border-t border-slate-200 flex flex-col md:row justify-between items-center gap-8">
+        <div class="flex items-center gap-2">
+            <span class="font-heading font-bold">Merit Skills Academy</span>
+            <span class="text-slate-300">|</span>
+            <span class="text-sm text-slate-500">www.merit.edu.my</span>
+        </div>
+        <div class="flex gap-8 text-xs font-bold uppercase tracking-widest text-slate-400">
+            <a href="#" class="hover:text-brand-orange">Privacy</a>
+            <a href="#" class="hover:text-brand-orange">Terms</a>
+            <a href="#" class="hover:text-brand-orange">Compliance</a>
+        </div>
+    </footer>
+
+</body>
+</html>

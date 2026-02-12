@@ -1,0 +1,56 @@
+# Changelog - Merit Skills Academy
+
+## [2026-02-12] - SEO, Backend Infrastructure & Multi-page Routing
+
+### Added
+- **Multi-page Architecture:** Refactored project into `app/pages/` structure with `NuxtPage` routing.
+- **Dynamic Content Scraping:** Extracted and integrated academic data from `MSA - Profile - Compiled.docx` focusing on F&B and Hospitality.
+- **Comprehensive Menu System:** Added dropdowns for Programs (SLaPB, Short Courses, PPT) and Infrastructure (Facilities, Resources).
+- **Events Timeline:** Replaced "Updates" with a professional historical events timeline page.
+- **Backend API:** Created `/server/api/consultation.post.ts` for handling form submissions with basic validation.
+- **Enhanced SEO:** Added comprehensive Meta tags, OpenGraph, and Twitter cards to `nuxt.config.ts`.
+- **Infrastructure Pages:** Created dedicated pages for Facilities and Resources with image placeholders.
+
+### Changed
+- **Content Shift:** Pivoted site focus from general TVET to specialized **Food & Beverage, Culinary Arts, and Hospitality**.
+- **Mobile UX:** Solidified mobile menu background and increased contrast for better readability.
+- **Header/Footer:** Updated logo links to use `<NuxtLink>` for SPA navigation and refreshed footer quick links.
+- **i18n:** Updated all English and BM keys to reflect official F&B terminology (e.g., Center Code L02145).
+
+### Fixed
+- **DevTools Overlay:** Disabled Nuxt DevTools to clean up the UI and resolve extraneous prop warnings in the console.
+- **Navigation logic:** Fixed mobile menu slide-in background transparency and backdrop blur.
+
+## [2026-02-12] - Componentization & Form Enhancement
+
+### Added
+- Created `app/components/` directory for modular UI.
+- Extracted sections into `AppTopBar`, `AppHeader`, `AppHero`, `AppServices`, `AppAbout`, `AppConsultation`, and `AppFooter`.
+- Implemented `provide/inject` pattern for centralized i18n and theme logic in `app.vue`.
+- Added reactive form state and submission feedback in `AppConsultation`.
+- Expanded i18n coverage for the "Our Expertise" section.
+
+### Changed
+- Migrated project to Nuxt 4 architecture (using `app/` directory).
+- Cleaned up `nuxt.config.ts` by removing duplicate module declarations.
+- Refined dark mode transitions and accessibility.
+
+## [2026-02-12] - Project Initialization & Framework Setup
+
+### Added
+- Initialized Nuxt 3 project structure.
+- Integrated Tailwind CSS module.
+- Configured brand theme in `tailwind.config.js` (via `nuxt.config.ts`).
+- Added official brand logo to `public/images/`.
+- Created `/sample-designs` to archive v1-v5 HTML iterations.
+- Created `/final` for the pure HTML version of v4.
+- Established `/doc` for project tracking.
+
+### Changed
+- Migrated v4 HTML/CSS logic into `app.vue`.
+- Updated color palette to match official Merit Skills Academy branding.
+- Optimized font loading for better performance.
+
+### Fixed
+- Resolved build errors related to missing public assets.
+- Corrected Tailwind color mapping in the configuration.

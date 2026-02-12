@@ -1,0 +1,1029 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Merit TVET Center | Pusat Penilaian Amali PPA-PPT & SLaPB</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@400;500;600;700&family=Lato:wght@300;400;700&display=swap"
+      rel="stylesheet"
+    />
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              primary: "#0F172A",
+              secondary: "#334155",
+              cta: "#0369A1",
+              accent: "#0EA5E9",
+              surface: "#F8FAFC",
+            },
+            fontFamily: {
+              heading: ['"EB Garamond"', "serif"],
+              body: ["Lato", "sans-serif"],
+            },
+          },
+        },
+      };
+    </script>
+    <style>
+      .glass-card {
+        background: rgba(255, 255, 255, 0.8);
+        backdrop-filter: blur(12px);
+        border: 1px solid rgba(255, 255, 255, 0.3);
+      }
+      .text-gradient {
+        background: linear-gradient(to right, #0f172a, #0369a1);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+      }
+      .hover-lift {
+        transition:
+          transform 0.2s ease-out,
+          box-shadow 0.2s ease-out;
+      }
+      .hover-lift:hover {
+        transform: translateY(-4px);
+        box-shadow:
+          0 10px 25px -5px rgba(0, 0, 0, 0.1),
+          0 8px 10px -6px rgba(0, 0, 0, 0.1);
+      }
+    </style>
+  </head>
+  <body class="bg-surface font-body text-secondary antialiased">
+    <!-- Navbar -->
+    <nav class="fixed top-0 left-0 right-0 z-50 px-4 py-4 pointer-events-none">
+      <div
+        class="max-w-7xl mx-auto glass-card rounded-2xl shadow-sm px-6 py-4 flex items-center justify-between pointer-events-auto"
+      >
+        <div class="flex items-center gap-2">
+          <div
+            class="w-10 h-10 bg-cta rounded-lg flex items-center justify-center text-white font-bold text-xl shadow-lg"
+          >
+            M
+          </div>
+          <span
+            class="font-heading text-2xl font-bold text-primary tracking-tight"
+            >Merit TVET</span
+          >
+        </div>
+
+        <div
+          class="hidden md:flex items-center gap-8 text-sm font-semibold uppercase tracking-wider"
+        >
+          <a
+            href="#courses"
+            class="hover:text-cta transition-colors cursor-pointer"
+            >Courses</a
+          >
+          <a
+            href="#ppt-rpel"
+            class="hover:text-cta transition-colors cursor-pointer"
+            >PPT / RPEL</a
+          >
+          <a
+            href="#consultation"
+            class="hover:text-cta transition-colors cursor-pointer"
+            >Consultation</a
+          >
+          <a
+            href="#contact"
+            class="px-5 py-2.5 bg-primary text-white rounded-xl hover:bg-cta transition-all shadow-md cursor-pointer"
+            >Enroll Now</a
+          >
+        </div>
+
+        <button class="md:hidden text-primary">
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            fill="none"
+            viewBox="0 0 24 24"
+            stroke-width="1.5"
+            stroke="currentColor"
+            class="w-6 h-6"
+          >
+            <path
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5"
+            />
+          </svg>
+        </button>
+      </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header class="relative pt-32 pb-20 px-6 overflow-hidden">
+      <div class="max-w-7xl mx-auto grid lg:grid-cols-2 gap-12 items-center">
+        <div class="relative z-10">
+          <div
+            class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-cta/10 text-cta text-sm font-bold mb-6 border border-cta/20"
+          >
+            <span class="flex h-2 w-2 rounded-full bg-cta animate-pulse"></span>
+            Authorized PPA-PPT Center
+          </div>
+          <h1
+            class="font-heading text-5xl md:text-7xl font-bold text-primary leading-[1.1] mb-6"
+          >
+            Elevate Your Career with
+            <span class="text-gradient">Professional Certification</span>
+          </h1>
+          <p class="text-xl text-secondary/80 leading-relaxed mb-10 max-w-xl">
+            Malaysia's leading TVET Training Center specializing in SLaPB
+            full-time courses and PPT/RPEL recognition. Turn your years of
+            experience into a recognized national certificate.
+          </p>
+          <div class="flex flex-col sm:flex-row gap-4">
+            <a
+              href="#ppt-rpel"
+              class="px-8 py-4 bg-cta text-white rounded-2xl font-bold text-lg hover:bg-cta/90 transition-all shadow-xl shadow-cta/20 text-center cursor-pointer"
+            >
+              Get PPT/RPEL Certified
+            </a>
+            <a
+              href="#courses"
+              class="px-8 py-4 bg-white text-primary border-2 border-primary/10 rounded-2xl font-bold text-lg hover:bg-surface transition-all text-center cursor-pointer"
+            >
+              View SLaPB Courses
+            </a>
+          </div>
+
+          <div class="mt-12 flex items-center gap-6">
+            <div class="flex -space-x-4">
+              <img
+                src="https://i.pravatar.cc/100?u=1"
+                class="w-12 h-12 rounded-full border-4 border-surface shadow-sm"
+                alt="Student"
+              />
+              <img
+                src="https://i.pravatar.cc/100?u=2"
+                class="w-12 h-12 rounded-full border-4 border-surface shadow-sm"
+                alt="Student"
+              />
+              <img
+                src="https://i.pravatar.cc/100?u=3"
+                class="w-12 h-12 rounded-full border-4 border-surface shadow-sm"
+                alt="Student"
+              />
+            </div>
+            <div>
+              <div class="font-bold text-primary">
+                5,000+ Students Graduated
+              </div>
+              <div class="text-sm text-secondary/60">
+                Across Malaysia Since 2015
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="relative">
+          <div
+            class="absolute -top-20 -right-20 w-96 h-96 bg-cta/10 rounded-full blur-3xl"
+          ></div>
+          <div
+            class="absolute -bottom-20 -left-20 w-96 h-96 bg-accent/10 rounded-full blur-3xl"
+          ></div>
+
+          <div
+            class="relative rounded-[2.5rem] overflow-hidden shadow-2xl border-8 border-white"
+          >
+            <img
+              src="../v1/assets/hero.png"
+              class="w-full h-full object-cover"
+              alt="TVET Training"
+            />
+            <div
+              class="absolute inset-0 bg-gradient-to-t from-primary/60 to-transparent"
+            ></div>
+            <div class="absolute bottom-8 left-8 right-8">
+              <div class="glass-card p-6 rounded-2xl flex items-center gap-4">
+                <div class="p-3 bg-cta/10 rounded-xl">
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    fill="none"
+                    viewBox="0 0 24 24"
+                    stroke-width="1.5"
+                    stroke="currentColor"
+                    class="w-8 h-8 text-cta"
+                  >
+                    <path
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      d="M4.26 10.174c.852-.356 1.733-.585 2.622-.688a2.629 2.629 0 0 1 2.451 1.487l.383.84a2.625 2.625 0 0 0 3.012 1.455l1.018-.184c1.107-.199 2.113.56 2.183 1.683a4.11 4.11 0 0 1-.95 3.125l-.26.295a1.875 1.875 0 0 0-.521 1.256V21h-7.5V17.37c0-.28-.067-.557-.194-.808l-.353-.707a2.125 2.125 0 0 0-1.878-1.255H4.26a1.125 1.125 0 0 1-1.125-1.125V11.25a1.125 1.125 0 0 1 1.125-1.125Z"
+                    />
+                    <path
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      d="M15.147 11.13c-.22-.32-.486-.593-.787-.808a10.456 10.456 0 0 1 1.857-4.423 1.125 1.125 0 0 1 1.666-.076l.127.127a1.125 1.125 0 0 1 .076 1.666 8.243 8.243 0 0 0-1.424 2.176 1.125 1.125 0 0 0 1.236 1.448h.716c.13 0 .255.056.342.154l1.107 1.246c.796.896 1.257 2.053 1.257 3.24V16.5"
+                    />
+                  </svg>
+                </div>
+                <div>
+                  <div
+                    class="text-sm font-bold text-primary uppercase tracking-wider"
+                  >
+                    National Accreditation
+                  </div>
+                  <div class="text-xs text-secondary/70">
+                    Jabatan Pembangunan Kemahiran (JPK)
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Services Section -->
+    <section id="courses" class="py-24 bg-white relative overflow-hidden">
+      <div class="max-w-7xl mx-auto px-6">
+        <div class="text-center mb-20">
+          <h2
+            class="font-heading text-4xl md:text-5xl font-bold text-primary mb-4 tracking-tight"
+          >
+            Our Core Services
+          </h2>
+          <p class="text-xl text-secondary/70 max-w-2xl mx-auto">
+            Providing end-to-end solutions for TVET training and prior learning
+            recognition.
+          </p>
+        </div>
+
+        <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
+          <!-- SLaPB -->
+          <div
+            class="group p-8 rounded-[2rem] bg-surface border border-primary/5 hover-lift"
+          >
+            <div
+              class="w-14 h-14 bg-white rounded-2xl shadow-sm flex items-center justify-center mb-8 group-hover:scale-110 transition-transform"
+            >
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                fill="none"
+                viewBox="0 0 24 24"
+                stroke-width="1.5"
+                stroke="currentColor"
+                class="w-8 h-8 text-cta"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  d="M4.26 10.174c.852-.356 1.733-.585 2.622-.688a2.629 2.629 0 0 1 2.451 1.487l.383.84a2.625 2.625 0 0 0 3.012 1.455l1.018-.184c1.107-.199 2.113.56 2.183 1.683a4.11 4.11 0 0 1-.95 3.125l-.26.295a1.875 1.875 0 0 0-.521 1.256V21h-7.5V17.37c0-.28-.067-.557-.194-.808l-.353-.707a2.125 2.125 0 0 0-1.878-1.255H4.26a1.125 1.125 0 0 1-1.125-1.125V11.25a1.125 1.125 0 0 1 1.125-1.125Z"
+                />
+              </svg>
+            </div>
+            <h3
+              class="font-heading text-2xl font-bold text-primary mb-4 tracking-tight"
+            >
+              Full-time SLaPB
+            </h3>
+            <p class="text-secondary/70 mb-6">
+              Structured competency-based training for school leavers and youth
+              entering the workforce.
+            </p>
+            <ul class="space-y-3 mb-8 text-sm font-medium">
+              <li class="flex items-center gap-2">
+                <svg
+                  class="w-5 h-5 text-accent"
+                  fill="currentColor"
+                  viewBox="0 0 20 20"
+                >
+                  <path
+                    fill-rule="evenodd"
+                    d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z"
+                    clip-rule="evenodd"
+                  ></path>
+                </svg>
+                SKM Level 1-3
+              </li>
+              <li class="flex items-center gap-2">
+                <svg
+                  class="w-5 h-5 text-accent"
+                  fill="currentColor"
+                  viewBox="0 0 20 20"
+                >
+                  <path
+                    fill-rule="evenodd"
+                    d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z"
+                    clip-rule="evenodd"
+                  ></path>
+                </svg>
+                Hostel Provided
+              </li>
+            </ul>
+          </div>
+
+          <!-- Short Courses -->
+          <div
+            class="group p-8 rounded-[2rem] bg-surface border border-primary/5 hover-lift"
+          >
+            <div
+              class="w-14 h-14 bg-white rounded-2xl shadow-sm flex items-center justify-center mb-8 group-hover:scale-110 transition-transform"
+            >
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                fill="none"
+                viewBox="0 0 24 24"
+                stroke-width="1.5"
+                stroke="currentColor"
+                class="w-8 h-8 text-cta"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  d="M12 6.042A8.967 8.967 0 0 0 6 3.75c-1.052 0-2.062.18-3 .512v14.25A8.987 8.987 0 0 1 6 18c2.305 0 4.408.867 6 2.292m0-14.25a8.966 8.966 0 0 1 6-2.292c1.052 0 2.062.18 3 .512v14.25A8.987 8.987 0 0 0 18 18a8.967 8.967 0 0 0-6 2.292m0-14.25v14.25"
+                />
+              </svg>
+            </div>
+            <h3
+              class="font-heading text-2xl font-bold text-primary mb-4 tracking-tight"
+            >
+              PPT Short Courses
+            </h3>
+            <p class="text-secondary/70 mb-6">
+              Weekend or intensive workshops designed to guide candidates
+              through their portfolio preparation.
+            </p>
+            <ul class="space-y-3 mb-8 text-sm font-medium">
+              <li class="flex items-center gap-2">
+                <svg
+                  class="w-5 h-5 text-accent"
+                  fill="currentColor"
+                  viewBox="0 0 20 20"
+                >
+                  <path
+                    fill-rule="evenodd"
+                    d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z"
+                    clip-rule="evenodd"
+                  ></path>
+                </svg>
+                Portfolio Guidance
+              </li>
+              <li class="flex items-center gap-2">
+                <svg
+                  class="w-5 h-5 text-accent"
+                  fill="currentColor"
+                  viewBox="0 0 20 20"
+                >
+                  <path
+                    fill-rule="evenodd"
+                    d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z"
+                    clip-rule="evenodd"
+                  ></path>
+                </svg>
+                CU Mapping Skills
+              </li>
+            </ul>
+          </div>
+
+          <!-- Examinations -->
+          <div
+            class="group p-8 rounded-[2rem] bg-surface border border-primary/5 hover-lift"
+          >
+            <div
+              class="w-14 h-14 bg-white rounded-2xl shadow-sm flex items-center justify-center mb-8 group-hover:scale-110 transition-transform"
+            >
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                fill="none"
+                viewBox="0 0 24 24"
+                stroke-width="1.5"
+                stroke="currentColor"
+                class="w-8 h-8 text-cta"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  d="M9 12.75 11.25 15 15 9.75M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z"
+                />
+              </svg>
+            </div>
+            <h3
+              class="font-heading text-2xl font-bold text-primary mb-4 tracking-tight"
+            >
+              PPA-PPT Center
+            </h3>
+            <p class="text-secondary/70 mb-6">
+              Certified practical assessment center for candidates taking the
+              PPT route to SKM/DKM.
+            </p>
+            <ul class="space-y-3 mb-8 text-sm font-medium">
+              <li class="flex items-center gap-2">
+                <svg
+                  class="w-5 h-5 text-accent"
+                  fill="currentColor"
+                  viewBox="0 0 20 20"
+                >
+                  <path
+                    fill-rule="evenodd"
+                    d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z"
+                    clip-rule="evenodd"
+                  ></path>
+                </svg>
+                Certified Assessors
+              </li>
+              <li class="flex items-center gap-2">
+                <svg
+                  class="w-5 h-5 text-accent"
+                  fill="currentColor"
+                  viewBox="0 0 20 20"
+                >
+                  <path
+                    fill-rule="evenodd"
+                    d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z"
+                    clip-rule="evenodd"
+                  ></path>
+                </svg>
+                Standardized Venue
+              </li>
+            </ul>
+          </div>
+
+          <!-- Consultation -->
+          <div
+            class="group p-8 rounded-[2rem] bg-surface border border-primary/5 hover-lift"
+          >
+            <div
+              class="w-14 h-14 bg-white rounded-2xl shadow-sm flex items-center justify-center mb-8 group-hover:scale-110 transition-transform"
+            >
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                fill="none"
+                viewBox="0 0 24 24"
+                stroke-width="1.5"
+                stroke="currentColor"
+                class="w-8 h-8 text-cta"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  d="M20.25 8.511c.884.284 1.5 1.128 1.5 2.097v4.286c0 1.136-.847 2.1-1.98 2.193-.303.025-.607.045-.911.059m-16.5-8.648c-.884.284-1.5 1.128-1.5 2.097v4.286c0 1.136.847 2.1 1.98 2.193.303.025.607.045.911.059m16.5-8.648c-.14-.03-.281-.059-.422-.087a48.567 48.567 0 0 0-3.3-.348m-12.78 0a48.567 48.567 0 0 1 3.3-.348m0 0a48.504 48.504 0 0 1 6.18 0m-6.18 0v-1.12c0-1.306 1.059-2.365 2.365-2.365h1.45c1.306 0 2.365 1.059 2.365 2.365v1.12"
+                />
+              </svg>
+            </div>
+            <h3
+              class="font-heading text-2xl font-bold text-primary mb-4 tracking-tight"
+            >
+              Expert Consultation
+            </h3>
+            <p class="text-secondary/70 mb-6">
+              Personalized guidance for workers to identify the best
+              certification route based on their experience.
+            </p>
+            <ul class="space-y-3 mb-8 text-sm font-medium">
+              <li class="flex items-center gap-2">
+                <svg
+                  class="w-5 h-5 text-accent"
+                  fill="currentColor"
+                  viewBox="0 0 20 20"
+                >
+                  <path
+                    fill-rule="evenodd"
+                    d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z"
+                    clip-rule="evenodd"
+                  ></path>
+                </svg>
+                Eligibility Check
+              </li>
+              <li class="flex items-center gap-2">
+                <svg
+                  class="w-5 h-5 text-accent"
+                  fill="currentColor"
+                  viewBox="0 0 20 20"
+                >
+                  <path
+                    fill-rule="evenodd"
+                    d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z"
+                    clip-rule="evenodd"
+                  ></path>
+                </svg>
+                Career Pathing
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PPT/RPEL Explanation -->
+    <section id="ppt-rpel" class="py-24 bg-surface">
+      <div class="max-w-7xl mx-auto px-6">
+        <div class="grid lg:grid-cols-2 gap-16 items-center">
+          <div class="order-2 lg:order-1">
+            <div class="grid grid-cols-2 gap-4">
+              <div class="space-y-4">
+                <div
+                  class="bg-white p-6 rounded-3xl shadow-sm border border-primary/5"
+                >
+                  <div class="text-3xl font-bold text-cta mb-2">10+</div>
+                  <div
+                    class="text-sm font-bold uppercase tracking-widest text-secondary/60"
+                  >
+                    Years Exp
+                  </div>
+                </div>
+                <img
+                  src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&q=80&w=400"
+                  class="w-full rounded-3xl h-64 object-cover shadow-lg"
+                  alt="Class"
+                />
+              </div>
+              <div class="space-y-4 pt-8">
+                <img
+                  src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&q=80&w=400"
+                  class="w-full rounded-3xl h-64 object-cover shadow-lg"
+                  alt="Team"
+                />
+                <div class="bg-primary p-6 rounded-3xl shadow-sm">
+                  <div class="text-3xl font-bold text-white mb-2">100%</div>
+                  <div
+                    class="text-sm font-bold uppercase tracking-widest text-white/60"
+                  >
+                    Passing Rate
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="order-1 lg:order-2">
+            <h2
+              class="font-heading text-4xl md:text-5xl font-bold text-primary mb-6 tracking-tight"
+            >
+              What is PPT/RPEL?
+            </h2>
+            <p class="text-lg text-secondary/80 mb-8 leading-relaxed">
+              <span class="font-bold text-primary"
+                >Pengiktirafan Pencapaian Terdahulu (PPT)</span
+              >
+              is the Recognition of Prior Experiential Learning (RPEL). It
+              allows individuals to obtain the
+              <span class="font-bold">Sijil Kemahiran Malaysia (SKM)</span>
+              based on their working experience and skills without having to
+              attend full-time classes.
+            </p>
+
+            <div class="space-y-6">
+              <div class="flex gap-4">
+                <div
+                  class="flex-shrink-0 w-12 h-12 bg-white rounded-xl shadow-sm flex items-center justify-center font-bold text-cta border border-primary/5"
+                >
+                  1
+                </div>
+                <div>
+                  <h4 class="font-bold text-primary mb-1">
+                    Analyze Your Experience
+                  </h4>
+                  <p class="text-secondary/70">
+                    We help you map your daily work tasks to the National
+                    Occupational Skills Standard (NOSS).
+                  </p>
+                </div>
+              </div>
+              <div class="flex gap-4">
+                <div
+                  class="flex-shrink-0 w-12 h-12 bg-white rounded-xl shadow-sm flex items-center justify-center font-bold text-cta border border-primary/5"
+                >
+                  2
+                </div>
+                <div>
+                  <h4 class="font-bold text-primary mb-1">
+                    Portfolio Compilation
+                  </h4>
+                  <p class="text-secondary/70">
+                    Gather evidence of your skills through photos, testimonials,
+                    and work samples with our guidance.
+                  </p>
+                </div>
+              </div>
+              <div class="flex gap-4">
+                <div
+                  class="flex-shrink-0 w-12 h-12 bg-white rounded-xl shadow-sm flex items-center justify-center font-bold text-cta border border-primary/5"
+                >
+                  3
+                </div>
+                <div>
+                  <h4 class="font-bold text-primary mb-1">
+                    Practical Assessment
+                  </h4>
+                  <p class="text-secondary/70">
+                    Demonstrate your skills at our authorized PPA-PPT center
+                    before a certified assessor.
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <button
+              class="mt-10 px-8 py-4 bg-primary text-white rounded-2xl font-bold hover:bg-cta transition-all shadow-xl"
+            >
+              Start Your Application
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Consultation CTA -->
+    <section id="consultation" class="py-24">
+      <div class="max-w-7xl mx-auto px-6">
+        <div
+          class="bg-cta rounded-[3rem] p-12 md:p-20 relative overflow-hidden shadow-2xl shadow-cta/30"
+        >
+          <div
+            class="absolute top-0 right-0 w-1/2 h-full bg-white/5 skew-x-[-20deg] translate-x-1/2"
+          ></div>
+
+          <div
+            class="relative z-10 grid lg:grid-cols-2 gap-12 items-center text-white"
+          >
+            <div>
+              <h2 class="font-heading text-4xl md:text-5xl font-bold mb-6">
+                Unsure if you qualify for PPT?
+              </h2>
+              <p class="text-xl text-white/80 mb-8 leading-relaxed">
+                Book a free consultation session with our experts. We'll review
+                your CV and experience to determine your eligibility for SKM,
+                DKM, or DLKM levels.
+              </p>
+              <ul class="space-y-4 mb-10">
+                <li class="flex items-center gap-3">
+                  <div class="p-1 bg-white/20 rounded-full">
+                    <svg
+                      class="w-4 h-4 text-white"
+                      fill="none"
+                      stroke="currentColor"
+                      viewBox="0 0 24 24"
+                    >
+                      <path
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        stroke-width="3"
+                        d="M5 13l4 4L19 7"
+                      ></path>
+                    </svg>
+                  </div>
+                  Free Profile Review
+                </li>
+                <li class="flex items-center gap-3">
+                  <div class="p-1 bg-white/20 rounded-full">
+                    <svg
+                      class="w-4 h-4 text-white"
+                      fill="none"
+                      stroke="currentColor"
+                      viewBox="0 0 24 24"
+                    >
+                      <path
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        stroke-width="3"
+                        d="M5 13l4 4L19 7"
+                      ></path>
+                    </svg>
+                  </div>
+                  Career Advancement Mapping
+                </li>
+                <li class="flex items-center gap-3">
+                  <div class="p-1 bg-white/20 rounded-full">
+                    <svg
+                      class="w-4 h-4 text-white"
+                      fill="none"
+                      stroke="currentColor"
+                      viewBox="0 0 24 24"
+                    >
+                      <path
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        stroke-width="3"
+                        d="M5 13l4 4L19 7"
+                      ></path>
+                    </svg>
+                  </div>
+                  Fast-track Certification Info
+                </li>
+              </ul>
+            </div>
+
+            <div class="bg-white p-10 rounded-[2.5rem] shadow-xl text-primary">
+              <h3 class="font-heading text-2xl font-bold mb-6">
+                Book Free Consultation
+              </h3>
+              <form class="space-y-4">
+                <div>
+                  <label
+                    class="text-xs font-bold uppercase tracking-widest text-secondary/50 mb-1 block"
+                    >Full Name</label
+                  >
+                  <input
+                    type="text"
+                    class="w-full px-4 py-3 rounded-xl bg-surface border border-primary/5 focus:border-cta focus:ring-2 focus:ring-cta/20 outline-none transition-all"
+                    placeholder="Enter your name"
+                  />
+                </div>
+                <div>
+                  <label
+                    class="text-xs font-bold uppercase tracking-widest text-secondary/50 mb-1 block"
+                    >Phone Number (WhatsApp)</label
+                  >
+                  <input
+                    type="tel"
+                    class="w-full px-4 py-3 rounded-xl bg-surface border border-primary/5 focus:border-cta focus:ring-2 focus:ring-cta/20 outline-none transition-all"
+                    placeholder="e.g. 012-3456789"
+                  />
+                </div>
+                <div>
+                  <label
+                    class="text-xs font-bold uppercase tracking-widest text-secondary/50 mb-1 block"
+                    >Current Field of Work</label
+                  >
+                  <select
+                    class="w-full px-4 py-3 rounded-xl bg-surface border border-primary/5 focus:border-cta focus:ring-2 focus:ring-cta/20 outline-none transition-all"
+                  >
+                    <option>Select field...</option>
+                    <option>Automotive</option>
+                    <option>Electrical</option>
+                    <option>Information Technology</option>
+                    <option>Manufacturing</option>
+                    <option>Other</option>
+                  </select>
+                </div>
+                <button
+                  class="w-full py-4 bg-cta text-white rounded-xl font-bold text-lg hover:bg-cta/90 transition-all shadow-lg shadow-cta/20 mt-4"
+                >
+                  Book Appointment
+                </button>
+              </form>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section class="py-24 bg-white">
+      <div class="max-w-7xl mx-auto px-6">
+        <div class="text-center mb-20">
+          <h2
+            class="font-heading text-4xl md:text-5xl font-bold text-primary mb-4"
+          >
+            Candidate Success Stories
+          </h2>
+          <p class="text-xl text-secondary/70">
+            Hear from those who upgraded their careers through our center.
+          </p>
+        </div>
+
+        <div class="grid md:grid-cols-3 gap-8">
+          <div
+            class="p-8 rounded-[2rem] bg-surface border border-primary/5 italic text-secondary/80 relative"
+          >
+            <svg
+              class="absolute top-8 left-8 w-12 h-12 text-cta/5"
+              fill="currentColor"
+              viewBox="0 0 24 24"
+            >
+              <path
+                d="M14.017 21v-7.391c0-5.704 3.731-9.57 8.983-10.609l.995 2.151c-2.432.917-3.995 3.638-3.995 5.849h4v10h-9.983zm-14.017 0v-7.391c0-5.704 3.748-9.57 9-10.609l.996 2.151c-2.433.917-3.996 3.638-3.996 5.849h3.983v10h-9.983z"
+              />
+            </svg>
+            <p class="relative z-10 mb-8 leading-relaxed">
+              "I had 15 years of experience in automotive repair but no formal
+              certificate. Merit TVET guided me through the PPT process
+              flawlessly. I now hold an SKM Level 3."
+            </p>
+            <div class="flex items-center gap-4 not-italic">
+              <img
+                src="https://i.pravatar.cc/100?u=10"
+                class="w-12 h-12 rounded-full"
+                alt="User"
+              />
+              <div>
+                <div class="font-bold text-primary">Ahmad Fauzi</div>
+                <div class="text-sm text-cta font-medium">
+                  SKM Level 3 Graduate
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div
+            class="p-8 rounded-[2rem] bg-surface border border-primary/5 italic text-secondary/80 relative"
+          >
+            <svg
+              class="absolute top-8 left-8 w-12 h-12 text-cta/5"
+              fill="currentColor"
+              viewBox="0 0 24 24"
+            >
+              <path
+                d="M14.017 21v-7.391c0-5.704 3.731-9.57 8.983-10.609l.995 2.151c-2.432.917-3.995 3.638-3.995 5.849h4v10h-9.983zm-14.017 0v-7.391c0-5.704 3.748-9.57 9-10.609l.996 2.151c-2.433.917-3.996 3.638-3.996 5.849h3.983v10h-9.983z"
+              />
+            </svg>
+            <p class="relative z-10 mb-8 leading-relaxed">
+              "The short courses for portfolio preparation were a lifesaver.
+              Mapping my experience to NOSS seemed impossible until the
+              instructors explained it clearly."
+            </p>
+            <div class="flex items-center gap-4 not-italic">
+              <img
+                src="https://i.pravatar.cc/100?u=11"
+                class="w-12 h-12 rounded-full"
+                alt="User"
+              />
+              <div>
+                <div class="font-bold text-primary">Siti Aminah</div>
+                <div class="text-sm text-cta font-medium">
+                  Admin & HR Executive
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div
+            class="p-8 rounded-[2rem] bg-surface border border-primary/5 italic text-secondary/80 relative"
+          >
+            <svg
+              class="absolute top-8 left-8 w-12 h-12 text-cta/5"
+              fill="currentColor"
+              viewBox="0 0 24 24"
+            >
+              <path
+                d="M14.017 21v-7.391c0-5.704 3.731-9.57 8.983-10.609l.995 2.151c-2.432.917-3.995 3.638-3.995 5.849h4v10h-9.983zm-14.017 0v-7.391c0-5.704 3.748-9.57 9-10.609l.996 2.151c-2.433.917-3.996 3.638-3.996 5.849h3.983v10h-9.983z"
+              />
+            </svg>
+            <p class="relative z-10 mb-8 leading-relaxed">
+              "As a PPA-PPT center, their assessment process is very
+              professional. The environment is comfortable and the assessors are
+              very encouraging."
+            </p>
+            <div class="flex items-center gap-4 not-italic">
+              <img
+                src="https://i.pravatar.cc/100?u=12"
+                class="w-12 h-12 rounded-full"
+                alt="User"
+              />
+              <div>
+                <div class="font-bold text-primary">Lim Wee Kiat</div>
+                <div class="text-sm text-cta font-medium">
+                  Electrical Technician
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer id="contact" class="bg-primary text-white pt-24 pb-12">
+      <div class="max-w-7xl mx-auto px-6">
+        <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-12 mb-16">
+          <div class="col-span-1 lg:col-span-1">
+            <div class="flex items-center gap-2 mb-8">
+              <div
+                class="w-10 h-10 bg-cta rounded-lg flex items-center justify-center text-white font-bold text-xl"
+              >
+                M
+              </div>
+              <span class="font-heading text-2xl font-bold tracking-tight"
+                >Merit TVET</span
+              >
+            </div>
+            <p class="text-white/60 leading-relaxed">
+              Empowering Malaysia's workforce through quality TVET education and
+              prior learning recognition.
+            </p>
+          </div>
+
+          <div>
+            <h4
+              class="font-bold text-lg mb-8 uppercase tracking-widest text-white/40 text-sm"
+            >
+              Services
+            </h4>
+            <ul class="space-y-4 text-white/70">
+              <li>
+                <a href="#" class="hover:text-cta transition-colors"
+                  >SLaPB Full-time</a
+                >
+              </li>
+              <li>
+                <a href="#" class="hover:text-cta transition-colors"
+                  >PPT Portfolio Guidance</a
+                >
+              </li>
+              <li>
+                <a href="#" class="hover:text-cta transition-colors"
+                  >Practical Assessment</a
+                >
+              </li>
+              <li>
+                <a href="#" class="hover:text-cta transition-colors"
+                  >Corporate Training</a
+                >
+              </li>
+            </ul>
+          </div>
+
+          <div>
+            <h4
+              class="font-bold text-lg mb-8 uppercase tracking-widest text-white/40 text-sm"
+            >
+              Links
+            </h4>
+            <ul class="space-y-4 text-white/70">
+              <li>
+                <a href="#" class="hover:text-cta transition-colors"
+                  >About JPK</a
+                >
+              </li>
+              <li>
+                <a href="#" class="hover:text-cta transition-colors"
+                  >SKM Levels</a
+                >
+              </li>
+              <li>
+                <a href="#" class="hover:text-cta transition-colors"
+                  >NOSS Directory</a
+                >
+              </li>
+              <li>
+                <a href="#" class="hover:text-cta transition-colors"
+                  >Apply Now</a
+                >
+              </li>
+            </ul>
+          </div>
+
+          <div>
+            <h4
+              class="font-bold text-lg mb-8 uppercase tracking-widest text-white/40 text-sm"
+            >
+              Contact Us
+            </h4>
+            <ul class="space-y-4 text-white/70">
+              <li class="flex items-start gap-3">
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  fill="none"
+                  viewBox="0 0 24 24"
+                  stroke-width="1.5"
+                  stroke="currentColor"
+                  class="w-6 h-6 text-cta"
+                >
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    d="M15 10.5a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z"
+                  />
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1 1 15 0Z"
+                  />
+                </svg>
+                <span>123, Jalan Teknokrat, Cyberjaya, Selangor, Malaysia</span>
+              </li>
+              <li class="flex items-center gap-3">
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  fill="none"
+                  viewBox="0 0 24 24"
+                  stroke-width="1.5"
+                  stroke="currentColor"
+                  class="w-6 h-6 text-cta"
+                >
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    d="M2.25 6.75c0 8.284 6.716 15 15 15h2.25a2.25 2.25 0 0 0 2.25-2.25v-1.372c0-.516-.351-.966-.852-1.091l-4.423-1.106c-.44-.11-.902.055-1.173.417l-.97 1.293c-.282.376-.769.542-1.21.38a12.035 12.035 0 0 1-7.143-7.143c-.162-.441.004-.928.38-1.21l1.293-.97c.363-.271.527-.734.417-1.173L6.963 3.102a1.125 1.125 0 0 0-1.091-.852H4.5A2.25 2.25 0 0 0 2.25 4.5v2.25Z"
+                  />
+                </svg>
+                <span>+60 3-8888 7777</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <div
+          class="pt-8 border-t border-white/5 flex flex-col md:row justify-between items-center gap-4 text-white/40 text-sm"
+        >
+          <p>&copy; 2024 Merit TVET Center. All rights reserved.</p>
+          <div class="flex gap-8">
+            <a href="#" class="hover:text-white transition-colors"
+              >Privacy Policy</a
+            >
+            <a href="#" class="hover:text-white transition-colors"
+              >Terms of Service</a
+            >
+          </div>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>
