@@ -33,6 +33,12 @@ Developing a high-fidelity, professional multi-page application for **Merit Skil
     - Replaced unlicensed `Bernard MT Condensed` with **Playfair Display** (Google Fonts, SIL Open Font License) for `font-brand` class.
     - All browser-rendered fonts are now legally free/open-source.
     - Logo PNG is unaffected (rasterized image).
+8.  **Gateway Splash Screen** (`splash/`):
+    - 3 original design variants (V1 corporate, V2 OLED glass, V3 Bento Grid).
+    - 4 Stitch-based variants (V1 original, V2 fixed contrast, V3 with images, V4 glossy glass).
+    - Abstract background images generated for hero and pathway cards.
+    - All variants support light/dark mode toggle.
+    - Hosting architecture: standalone HTML at `merit.edu.my/`, TVET Nuxt site at `merit.edu.my/tvet/`.
 
 ## Tech Stack
 - **Framework**: Nuxt 4 (Vue 3)
@@ -44,7 +50,8 @@ Developing a high-fidelity, professional multi-page application for **Merit Skil
 ## Next Steps for New Session
 - **Database**: Install `mysql2` and configure `.env` to connect the inquiry form to the database.
 - **Assets**: Upload actual images to replace placeholders like `[Facility_Kitchen_01]` and `[Certificate_JPK_L02145]`.
-- **Deployment**: Prepare for hosting at `merit.edu.my`.
+- **Deployment**: Prepare for hosting at `merit.edu.my` with `app.baseURL: '/tvet/'` for the Nuxt site.
+- **Splash screen**: Select final variant and polish for production deployment.
 
 ---
-*Last Updated: February 12, 2026*
+*Last Updated: February 13, 2026*

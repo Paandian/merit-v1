@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html class="scroll-smooth" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Merit Skills Academy | Visionary Impact Report</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            deep: '#020617', // Very dark navy blue
+                            tvet: '#22D3EE', // Original electric blue
+                            mantap: '#7DD3FC', // Desaturated aqua (Sky 300)
+                            tech: '#2DD4BF', // Deeper teal (Teal 400)
+                            journal: '#BAE6FD', // Soft sky blue (Sky 200)
+                            muted: '#94A3B8', // Clearer slate for base muted
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    letterSpacing: {
+                        'refined': '0.15em',
+                        'ultra-wide': '0.3em',
+                    }
+                }
+            }
+        }
+    </script>
+<style type="text/tailwindcss">
+        @layer base {
+            body {
+                @apply bg-brand-deep text-slate-100 selection:bg-brand-tvet selection:text-brand-deep;
+            }
+        }
+        .hero-gradient-overlay {
+            background: radial-gradient(circle at 50% 50%, rgba(2, 6, 23, 0.4) 0%, rgba(2, 6, 23, 0.98) 100%);
+        }
+        .pathway-link::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            width: 0;
+            height: 1px;
+            background-color: currentColor;
+            transition: width 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .pathway-card:hover .pathway-link::after {
+            width: 100%;
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 24;
+            @apply align-middle;
+        }
+        .pathway-card {
+            transition: all 0.5s ease;
+        }
+        .main-container:hover .pathway-card:not(:hover) {
+            opacity: 0.3;
+            filter: blur(1px);
+        }
+        .blueprint-grid {
+            background-image: radial-gradient(circle, rgba(14, 165, 233, 0.03) 1px, transparent 1px);
+            background-size: 50px 50px;
+        }
+    </style>
+</head>
+<body class="antialiased overflow-hidden blueprint-grid font-sans">
+<div class="fixed top-8 right-8 z-50">
+<div class="group flex items-center space-x-2 text-[10px] tracking-ultra-wide uppercase text-slate-400">
+<span>Operational Mode</span>
+<span class="material-symbols-outlined !text-sm text-brand-tvet">verified_user</span>
+</div>
+</div>
+<main class="relative h-screen w-screen flex flex-col justify-center items-center p-8 md:p-12 main-container">
+<div class="absolute inset-0 z-0 overflow-hidden">
+<img alt="Hospitality and Excellence Background" class="w-full h-full object-cover opacity-10 scale-105" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDipaddlhSYtUgtsCfFPcJxtcM4fcUazpLEVbe94RZDdzzBkQ9zwCAj2KDAI-E8eIUIO1wiGAXyEz5LHWzo0aGn3SUUQNqXgRb4dyIHjUspJQ0CcKEjEx4Lnw8xK3jkTquna--Q1LeUhOff07pWwAGzAYNRbpIqGSo_cTuZYR2jL_bVCc03f4vRiO9COGgx4QyGN9C60vAtrfdOBwUIPqhkxfTlANl4VOazcn7mk88y_-JF6rJE1TXOXCpWR157xuVD-_q-fSb4VQND"/>
+<div class="absolute inset-0 hero-gradient-overlay"></div>
+</div>
+<header class="absolute top-12 left-12 z-20 flex flex-col space-y-1">
+<div class="text-[10px] tracking-ultra-wide font-medium text-brand-tvet uppercase">
+                JPK Center L02145
+            </div>
+<h1 class="text-xl font-light tracking-tight text-white">
+                Merit Skills Academy <span class="italic text-brand-tvet">Sdn Bhd</span>
+</h1>
+</header>
+<div class="relative z-10 w-full max-w-4xl text-center flex flex-col items-center">
+<a class="group pathway-card flex flex-col items-center text-center space-y-8 cursor-pointer" href="/tvet">
+<div class="flex items-center space-x-6 opacity-80 group-hover:opacity-100 transition-opacity">
+<span class="h-[1px] w-16 bg-brand-tvet"></span>
+<span class="text-[11px] tracking-ultra-wide font-medium text-brand-tvet uppercase">Flagship Pathway</span>
+<span class="h-[1px] w-16 bg-brand-tvet"></span>
+</div>
+<div class="space-y-6">
+<h2 class="text-7xl md:text-9xl font-light tracking-tighter text-white group-hover:text-brand-tvet transition-colors duration-500">
+                        TVET Training
+                    </h2>
+<p class="max-w-2xl mx-auto text-slate-200 text-base md:text-lg leading-relaxed font-normal">
+                        Empowering careers in culinary arts and hospitality through professional SKM certification and industry-recognized skill recognition pathways.
+                    </p>
+</div>
+<div class="relative pathway-link text-brand-tvet text-xs tracking-refined font-medium uppercase pt-4">
+                    Explore Accredited Programs
+                </div>
+</a>
+</div>
+<div class="absolute top-1/4 right-12 md:right-24 z-20">
+<a class="group pathway-card flex flex-col items-end text-right space-y-3 max-w-[280px]" href="https://www.mantap.work">
+<span class="material-symbols-outlined text-brand-mantap group-hover:scale-110 transition-transform">school</span>
+<h3 class="text-2xl font-light tracking-wide text-white">mantap.work</h3>
+<p class="text-xs text-slate-200 leading-relaxed font-normal">
+                    A digital ecosystem providing free tools and directory services for modern tutors and students.
+                </p>
+<div class="relative pathway-link text-[10px] tracking-refined font-semibold text-brand-mantap uppercase">
+                    Launch Portal
+                </div>
+</a>
+</div>
+<div class="absolute bottom-1/4 left-12 md:left-24 z-20">
+<a class="group pathway-card flex flex-col items-start text-left space-y-3 max-w-[280px]" href="/technovation">
+<span class="material-symbols-outlined text-brand-tech group-hover:rotate-90 transition-transform">terminal</span>
+<h3 class="text-2xl font-light tracking-wide text-white">Technovation</h3>
+<p class="text-xs text-slate-200 leading-relaxed font-normal">
+                    Delivering robust web development, digital infrastructure, and advanced security solutions for businesses.
+                </p>
+<div class="relative pathway-link text-[10px] tracking-refined font-semibold text-brand-tech uppercase">
+                    Digital Solutions
+                </div>
+</a>
+</div>
+<div class="absolute bottom-1/4 right-12 md:right-24 z-20">
+<a class="group pathway-card flex flex-col items-end text-right space-y-3 max-w-[280px]" href="/journal">
+<span class="material-symbols-outlined text-brand-journal group-hover:opacity-70 transition-opacity">auto_stories</span>
+<h3 class="text-2xl font-light tracking-wide text-white">Journals</h3>
+<p class="text-xs text-slate-200 leading-relaxed font-normal">
+                    Advancing global knowledge through open-access research in multidisciplinary skills development.
+                </p>
+<div class="relative pathway-link text-[10px] tracking-refined font-semibold text-brand-journal uppercase">
+                    Browse Research
+                </div>
+</a>
+</div>
+<footer class="absolute bottom-12 left-0 w-full z-20 px-12">
+<div class="flex flex-col md:flex-row justify-between items-end md:items-center w-full border-t border-slate-800 pt-8 text-[10px] tracking-ultra-wide font-medium text-slate-500 uppercase">
+<div class="flex space-x-12">
+<span class="hover:text-brand-tvet transition-colors cursor-default">© 2026 Merit Skills Academy</span>
+<span class="hidden md:block">Skudai, Johor</span>
+</div>
+<div class="mt-4 md:mt-0 text-slate-600">
+                    Institutional Gateway — Annual Impact Report
+                </div>
+</div>
+</footer>
+</main>
+
+</body></html>

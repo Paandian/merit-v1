@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en" class="h-full dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Merit Skills Academy | Gateway</title>
+  <meta name="description" content="Merit Skills Academy Sdn Bhd - Your gateway to TVET, Technology, Education, and Research.">
+  <link rel="icon" type="image/png" href="../public/images/logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant:wght@400;500;600;700&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            gold: { 400: '#FACC15', 500: '#CA8A04', 600: '#A16207' },
+            surface: { dark: '#0A0A0B', card: 'rgba(255,255,255,0.05)' }
+          },
+          fontFamily: {
+            heading: ['Cormorant', 'serif'],
+            body: ['Montserrat', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body {
+      background: #0A0A0B;
+      overflow-x: hidden;
+    }
+
+    /* Animated gradient orbs */
+    .orb {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(100px);
+      opacity: 0.3;
+      animation: float 20s ease-in-out infinite;
+    }
+    .orb-1 {
+      width: 500px; height: 500px;
+      background: radial-gradient(circle, #1E3A8A 0%, transparent 70%);
+      top: -10%; left: -10%;
+      animation-delay: 0s;
+    }
+    .orb-2 {
+      width: 400px; height: 400px;
+      background: radial-gradient(circle, #CA8A04 0%, transparent 70%);
+      bottom: -10%; right: -10%;
+      animation-delay: -7s;
+    }
+    .orb-3 {
+      width: 300px; height: 300px;
+      background: radial-gradient(circle, #F05822 0%, transparent 70%);
+      top: 50%; left: 60%;
+      transform: translate(-50%, -50%);
+      animation-delay: -14s;
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translate(0, 0) scale(1); }
+      25% { transform: translate(30px, -40px) scale(1.05); }
+      50% { transform: translate(-20px, 20px) scale(0.95); }
+      75% { transform: translate(40px, 30px) scale(1.02); }
+    }
+
+    /* Glass card */
+    .glass-card {
+      background: rgba(255, 255, 255, 0.04);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      transition: all 0.3s ease-out;
+    }
+    .glass-card:hover {
+      background: rgba(255, 255, 255, 0.08);
+      border-color: rgba(255, 255, 255, 0.15);
+      transform: translateY(-4px);
+      box-shadow: 0 24px 48px rgba(0, 0, 0, 0.4);
+    }
+
+    /* Entrance animations */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+    .animate-fade-up {
+      opacity: 0;
+      animation: fadeUp 0.8s ease-out forwards;
+    }
+    .animate-fade-in {
+      opacity: 0;
+      animation: fadeIn 1.2s ease-out forwards;
+    }
+    .delay-1 { animation-delay: 0.15s; }
+    .delay-2 { animation-delay: 0.3s; }
+    .delay-3 { animation-delay: 0.45s; }
+    .delay-4 { animation-delay: 0.6s; }
+    .delay-5 { animation-delay: 0.75s; }
+    .delay-6 { animation-delay: 0.9s; }
+    .delay-7 { animation-delay: 1.05s; }
+
+    /* Gold shimmer line */
+    .gold-line {
+      background: linear-gradient(90deg, transparent, #CA8A04, transparent);
+      height: 1px;
+    }
+
+    /* Subtle glow on icon hover */
+    .icon-glow {
+      transition: box-shadow 0.3s ease-out, background 0.3s ease-out;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .animate-fade-up, .animate-fade-in { opacity: 1; animation: none; }
+      .orb { animation: none; }
+      .glass-card:hover { transform: none; }
+    }
+  </style>
+</head>
+<body class="h-full font-body text-white antialiased">
+
+  <!-- Background orbs -->
+  <div class="fixed inset-0 pointer-events-none">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+  </div>
+
+  <!-- Grain texture overlay -->
+  <div class="fixed inset-0 pointer-events-none opacity-[0.03]" style="background-image: url('data:image/svg+xml,%3Csvg viewBox=%220 0 256 256%22 xmlns=%22http://www.w3.org/2000/svg%22%3E%3Cfilter id=%22noise%22%3E%3CfeTurbulence type=%22fractalNoise%22 baseFrequency=%220.9%22 numOctaves=%224%22 stitchTiles=%22stitch%22/%3E%3C/filter%3E%3Crect width=%22100%25%22 height=%22100%25%22 filter=%22url(%23noise)%22/%3E%3C/svg%3E'); background-size: 128px 128px;"></div>
+
+  <div class="relative z-10 min-h-full flex flex-col items-center justify-center px-4 py-12 sm:py-16">
+
+    <!-- Logo & Branding -->
+    <div class="animate-fade-up delay-1 flex flex-col items-center mb-12 sm:mb-16">
+      <div class="animate-fade-in delay-1 mb-6">
+        <img src="../public/images/logo.png" alt="Merit Skills Academy" class="h-20 sm:h-24 w-auto drop-shadow-2xl">
+      </div>
+      <h1 class="font-heading text-4xl sm:text-5xl lg:text-6xl font-bold text-white text-center tracking-tight leading-none">
+        MERIT SKILLS
+      </h1>
+      <p class="font-heading text-lg sm:text-xl text-gold-500 tracking-[0.25em] mt-2 font-medium">ACADEMY</p>
+      <div class="gold-line w-24 mt-6"></div>
+      <p class="text-gray-500 text-sm sm:text-base mt-5 text-center tracking-wide font-light">
+        Choose your pathway
+      </p>
+    </div>
+
+    <!-- Pathway Cards -->
+    <div class="animate-fade-up delay-3 grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-5 w-full max-w-3xl">
+
+      <!-- 1. TVET -->
+      <a href="/tvet" class="glass-card group cursor-pointer block rounded-2xl p-6 sm:p-8">
+        <div class="flex items-start gap-4">
+          <div class="icon-glow w-11 h-11 rounded-lg bg-blue-500/10 border border-blue-500/20 flex items-center justify-center flex-shrink-0 group-hover:bg-blue-500/20 group-hover:shadow-[0_0_20px_rgba(59,130,246,0.15)]">
+            <svg class="w-5 h-5 text-blue-400" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="1.5">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4.26 10.147a60.438 60.438 0 0 0-.491 6.347A48.62 48.62 0 0 1 12 20.904a48.62 48.62 0 0 1 8.232-4.41 60.46 60.46 0 0 0-.491-6.347m-15.482 0a50.636 50.636 0 0 0-2.658-.813A59.906 59.906 0 0 1 12 3.493a59.903 59.903 0 0 1 10.399 5.84c-.896.248-1.783.52-2.658.814m-15.482 0A50.717 50.717 0 0 1 12 13.489a50.702 50.702 0 0 1 7.74-3.342M6.75 15a.75.75 0 1 0 0-1.5.75.75 0 0 0 0 1.5Zm0 0v-3.675A55.378 55.378 0 0 1 12 8.443m-7.007 11.55A5.981 5.981 0 0 0 6.75 15.75v-1.5" />
+            </svg>
+          </div>
+          <div class="flex-1">
+            <h2 class="font-heading text-xl font-bold text-white mb-1 group-hover:text-blue-300 transition-colors duration-200">TVET Training</h2>
+            <p class="text-[11px] font-body font-medium text-gold-500/80 uppercase tracking-widest mb-3">JPK Accredited Center</p>
+            <p class="text-sm text-gray-400 leading-relaxed font-light">
+              Culinary Arts, F&amp;B Management, and Hospitality programs with SKM certification pathways.
+            </p>
+          </div>
+        </div>
+        <div class="mt-5 pt-4 border-t border-white/5 flex items-center justify-end gap-2 text-xs font-medium text-gray-500 group-hover:text-blue-400 transition-colors duration-200">
+          <span class="tracking-wider uppercase">Enter</span>
+          <svg class="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform duration-200" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3" /></svg>
+        </div>
+      </a>
+
+      <!-- 2. mantap.work -->
+      <a href="https://www.mantap.work" class="glass-card group cursor-pointer block rounded-2xl p-6 sm:p-8">
+        <div class="flex items-start gap-4">
+          <div class="icon-glow w-11 h-11 rounded-lg bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-center flex-shrink-0 group-hover:bg-emerald-500/20 group-hover:shadow-[0_0_20px_rgba(16,185,129,0.15)]">
+            <svg class="w-5 h-5 text-emerald-400" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="1.5">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M18 18.72a9.094 9.094 0 0 0 3.741-.479 3 3 0 0 0-4.682-2.72m.94 3.198.001.031c0 .225-.012.447-.037.666A11.944 11.944 0 0 1 12 21c-2.17 0-4.207-.576-5.963-1.584A6.062 6.062 0 0 1 6 18.719m12 0a5.971 5.971 0 0 0-.941-3.197m0 0A5.995 5.995 0 0 0 12 12.75a5.995 5.995 0 0 0-5.058 2.772m0 0a3 3 0 0 0-4.681 2.72 8.986 8.986 0 0 0 3.74.477m.94-3.197a5.971 5.971 0 0 0-.94 3.197M15 6.75a3 3 0 1 1-6 0 3 3 0 0 1 6 0Zm6 3a2.25 2.25 0 1 1-4.5 0 2.25 2.25 0 0 1 4.5 0Zm-13.5 0a2.25 2.25 0 1 1-4.5 0 2.25 2.25 0 0 1 4.5 0Z" />
+            </svg>
+          </div>
+          <div class="flex-1">
+            <h2 class="font-heading text-xl font-bold text-white mb-1 group-hover:text-emerald-300 transition-colors duration-200">mantap.work</h2>
+            <p class="text-[11px] font-body font-medium text-gold-500/80 uppercase tracking-widest mb-3">SaaS Platform</p>
+            <p class="text-sm text-gray-400 leading-relaxed font-light">
+              Online tuition tutor directory with free educational tools for students and educators.
+            </p>
+          </div>
+        </div>
+        <div class="mt-5 pt-4 border-t border-white/5 flex items-center justify-end gap-2 text-xs font-medium text-gray-500 group-hover:text-emerald-400 transition-colors duration-200">
+          <span class="tracking-wider uppercase">Visit</span>
+          <svg class="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform duration-200" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3" /></svg>
+        </div>
+      </a>
+
+      <!-- 3. Technovation -->
+      <a href="/technovation" class="glass-card group cursor-pointer block rounded-2xl p-6 sm:p-8">
+        <div class="flex items-start gap-4">
+          <div class="icon-glow w-11 h-11 rounded-lg bg-violet-500/10 border border-violet-500/20 flex items-center justify-center flex-shrink-0 group-hover:bg-violet-500/20 group-hover:shadow-[0_0_20px_rgba(139,92,246,0.15)]">
+            <svg class="w-5 h-5 text-violet-400" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="1.5">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9.813 15.904 9 18.75l-.813-2.846a4.5 4.5 0 0 0-3.09-3.09L2.25 12l2.846-.813a4.5 4.5 0 0 0 3.09-3.09L9 5.25l.813 2.846a4.5 4.5 0 0 0 3.09 3.09L15.75 12l-2.846.813a4.5 4.5 0 0 0-3.09 3.09ZM18.259 8.715 18 9.75l-.259-1.035a3.375 3.375 0 0 0-2.455-2.456L14.25 6l1.036-.259a3.375 3.375 0 0 0 2.455-2.456L18 2.25l.259 1.035a3.375 3.375 0 0 0 2.455 2.456L21.75 6l-1.036.259a3.375 3.375 0 0 0-2.455 2.456ZM16.894 20.567 16.5 21.75l-.394-1.183a2.25 2.25 0 0 0-1.423-1.423L13.5 18.75l1.183-.394a2.25 2.25 0 0 0 1.423-1.423l.394-1.183.394 1.183a2.25 2.25 0 0 0 1.423 1.423l1.183.394-1.183.394a2.25 2.25 0 0 0-1.423 1.423Z" />
+            </svg>
+          </div>
+          <div class="flex-1">
+            <h2 class="font-heading text-xl font-bold text-white mb-1 group-hover:text-violet-300 transition-colors duration-200">Technovation</h2>
+            <p class="text-[11px] font-body font-medium text-gold-500/80 uppercase tracking-widest mb-3">Technology Solutions</p>
+            <p class="text-sm text-gray-400 leading-relaxed font-light">
+              Web development, hosting, networking, server infrastructure, and CCTV deployment.
+            </p>
+          </div>
+        </div>
+        <div class="mt-5 pt-4 border-t border-white/5 flex items-center justify-end gap-2 text-xs font-medium text-gray-500 group-hover:text-violet-400 transition-colors duration-200">
+          <span class="tracking-wider uppercase">Explore</span>
+          <svg class="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform duration-200" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3" /></svg>
+        </div>
+      </a>
+
+      <!-- 4. Academic Journals -->
+      <a href="/journal" class="glass-card group cursor-pointer block rounded-2xl p-6 sm:p-8">
+        <div class="flex items-start gap-4">
+          <div class="icon-glow w-11 h-11 rounded-lg bg-amber-500/10 border border-amber-500/20 flex items-center justify-center flex-shrink-0 group-hover:bg-amber-500/20 group-hover:shadow-[0_0_20px_rgba(202,138,4,0.15)]">
+            <svg class="w-5 h-5 text-amber-400" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="1.5">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.042A8.967 8.967 0 0 0 6 3.75c-1.052 0-2.062.18-3 .512v14.25A8.987 8.987 0 0 1 6 18c2.305 0 4.408.867 6 2.292m0-14.25a8.966 8.966 0 0 1 6-2.292c1.052 0 2.062.18 3 .512v14.25A8.987 8.987 0 0 0 18 18a8.967 8.967 0 0 0-6 2.292m0-14.25v14.25" />
+            </svg>
+          </div>
+          <div class="flex-1">
+            <h2 class="font-heading text-xl font-bold text-white mb-1 group-hover:text-amber-300 transition-colors duration-200">Academic Journals</h2>
+            <p class="text-[11px] font-body font-medium text-gold-500/80 uppercase tracking-widest mb-3">OJS Publishing</p>
+            <p class="text-sm text-gray-400 leading-relaxed font-light">
+              Peer-reviewed open-access journals in TVET, multidisciplinary research, and skills development.
+            </p>
+          </div>
+        </div>
+        <div class="mt-5 pt-4 border-t border-white/5 flex items-center justify-end gap-2 text-xs font-medium text-gray-500 group-hover:text-amber-400 transition-colors duration-200">
+          <span class="tracking-wider uppercase">Read</span>
+          <svg class="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform duration-200" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3" /></svg>
+        </div>
+      </a>
+
+    </div>
+
+    <!-- Footer -->
+    <div class="animate-fade-up delay-7 mt-14 sm:mt-20 text-center">
+      <div class="gold-line w-16 mx-auto mb-5"></div>
+      <p class="text-[10px] sm:text-xs text-gray-600 uppercase tracking-[0.2em] font-medium">
+        &copy; 2026 Merit Skills Academy Sdn Bhd
+      </p>
+      <p class="text-[10px] text-gray-700 mt-1 tracking-wider">Skudai, Johor &middot; JPK Center L02145</p>
+    </div>
+
+  </div>
+
+</body>
+</html>

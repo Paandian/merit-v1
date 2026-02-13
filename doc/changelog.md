@@ -1,5 +1,22 @@
 # Changelog - Merit Skills Academy
 
+## [2026-02-13] - Gateway Splash Screen Development
+
+### Added
+- **Splash V1** (`splash/index.html`): Clean corporate card layout with light/dark mode, Merit brand colors, Playfair Display + Inter typography.
+- **Splash V2** (`splash/v2.html`): Dark OLED glassmorphism with animated gradient orbs, gold accents, Cormorant + Montserrat typography.
+- **Splash V3** (`splash/v3.html`): Apple-style Bento Grid, light airy aesthetic, Bodoni Moda + Jost typography.
+- **Stitch V1** (`splash/stitch/v1.html`): Original Google Stitch-generated design (user-placed, untouched).
+- **Stitch V2** (`splash/stitch/v2.html`): Fixed light mode contrast, replaced Material Symbols with inline SVGs, responsive grid, dark/light toggle, corrected "Impact Report" wording.
+- **Stitch V3** (`splash/stitch/v3.html`): Extended V2 with abstract background images behind hero and cards (CSS background-image with overlay divs for readability).
+- **Stitch V4** (`splash/stitch/v4.html`): Glossy glass effect redesign with full-page background image, frosted glass hero panel and cards with shine stripes, `backdrop-filter: blur(24px) saturate(180%)`.
+- **Image assets** (`splash/stitch/assets/`): Generated abstract images for hero background and 3 pathway cards.
+- **Hosting architecture documented**: Splash screen at `merit.edu.my/`, TVET Nuxt site at `merit.edu.my/tvet/`, each pathway independently deployed.
+
+### Fixed
+- **Broken image placeholders in V3/V4**: Replaced `<img>` tags with CSS `background-image` so missing images gracefully show fallback colors instead of browser broken-image icons.
+- **V4 spotlight hover jerkiness**: Ported smooth `opacity` and `filter` transition properties from V3's `.pathway-card` into V4's `.glass-card` class for fluid spotlight blur effect.
+
 ## [2026-02-12] - Navigation Redesign & Font Licensing Fix
 
 ### Added

@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="en" class="h-full">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Merit Skills Academy | Gateway</title>
+  <meta name="description" content="Merit Skills Academy Sdn Bhd - Your gateway to TVET, Technology, Education, and Research.">
+  <link rel="icon" type="image/png" href="../public/images/logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:wght@400;500;600;700&family=Jost:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            surface: '#F5F5F7',
+            card: '#FFFFFF',
+            accent: {
+              blue: '#0071E3',
+              orange: '#F05822',
+              emerald: '#30D158',
+              violet: '#BF5AF2',
+              amber: '#FF9F0A',
+            },
+            merit: {
+              blue: '#1E3A8A',
+              orange: '#F05822',
+            }
+          },
+          fontFamily: {
+            heading: ['"Bodoni Moda"', 'serif'],
+            body: ['Jost', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body {
+      background: #F5F5F7;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    /* Staggered entrance */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(24px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+    .animate-fade-up {
+      opacity: 0;
+      animation: fadeUp 0.7s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
+    }
+    .animate-fade-in {
+      opacity: 0;
+      animation: fadeIn 0.8s ease-out forwards;
+    }
+    .delay-1 { animation-delay: 0.1s; }
+    .delay-2 { animation-delay: 0.2s; }
+    .delay-3 { animation-delay: 0.35s; }
+    .delay-4 { animation-delay: 0.5s; }
+    .delay-5 { animation-delay: 0.65s; }
+    .delay-6 { animation-delay: 0.8s; }
+    .delay-7 { animation-delay: 0.95s; }
+
+    /* Bento card base */
+    .bento-card {
+      background: #FFFFFF;
+      border-radius: 20px;
+      transition: transform 0.35s cubic-bezier(0.25, 0.46, 0.45, 0.94),
+                  box-shadow 0.35s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+    }
+    .bento-card:hover {
+      transform: scale(1.02);
+      box-shadow: 0 12px 40px rgba(0, 0, 0, 0.08);
+    }
+
+    /* Dark mode */
+    .dark body,
+    .dark { background: #1D1D1F; }
+    .dark .bento-card {
+      background: #2D2D2F;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
+    }
+    .dark .bento-card:hover {
+      box-shadow: 0 12px 40px rgba(0, 0, 0, 0.3);
+    }
+
+    /* Icon containers */
+    .icon-ring {
+      width: 48px;
+      height: 48px;
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    /* Arrow animation */
+    .arrow-icon {
+      transition: transform 0.25s ease;
+    }
+    .bento-card:hover .arrow-icon {
+      transform: translateX(4px);
+    }
+
+    /* Reduced motion */
+    @media (prefers-reduced-motion: reduce) {
+      .animate-fade-up, .animate-fade-in { opacity: 1; animation: none; }
+      .bento-card:hover { transform: none; }
+      .bento-card:hover .arrow-icon { transform: none; }
+    }
+
+    /* Theme toggle */
+    .theme-toggle {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.2s ease;
+      cursor: pointer;
+      border: none;
+      background: transparent;
+    }
+    .theme-toggle:hover {
+      background: rgba(0, 0, 0, 0.06);
+    }
+    .dark .theme-toggle:hover {
+      background: rgba(255, 255, 255, 0.1);
+    }
+  </style>
+  <script>
+    // Dark mode: system preference + toggle
+    const prefersDark = window.matchMedia('(prefers-color-scheme: dark)');
+    const stored = localStorage.getItem('merit-v3-theme');
+
+    function applyTheme(dark) {
+      document.documentElement.classList.toggle('dark', dark);
+      document.body.style.background = dark ? '#1D1D1F' : '#F5F5F7';
+    }
+
+    if (stored === 'dark') applyTheme(true);
+    else if (stored === 'light') applyTheme(false);
+    else applyTheme(prefersDark.matches);
+
+    prefersDark.addEventListener('change', e => {
+      if (!localStorage.getItem('merit-v3-theme')) applyTheme(e.matches);
+    });
+  </script>
+</head>
+<body class="min-h-full font-body text-gray-900 dark:text-gray-100 antialiased">
+
+  <div class="min-h-screen flex flex-col px-4 sm:px-6 lg:px-8 py-8 sm:py-12 max-w-5xl mx-auto">
+
+    <!-- Top bar: Logo + Theme toggle -->
+    <header class="animate-fade-in delay-1 flex items-center justify-between mb-12 sm:mb-16">
+      <div class="flex items-center gap-3">
+        <img src="../public/images/logo.png" alt="Merit Skills Academy" class="h-10 sm:h-12 w-auto">
+        <div>
+          <p class="font-heading text-lg sm:text-xl font-bold text-gray-900 dark:text-white leading-none tracking-tight">Merit Skills</p>
+          <p class="font-body text-[10px] sm:text-xs text-gray-400 dark:text-gray-500 uppercase tracking-[0.2em] font-medium">Academy</p>
+        </div>
+      </div>
+      <button onclick="toggleTheme()" class="theme-toggle" aria-label="Toggle theme">
+        <!-- Sun (shown in dark mode) -->
+        <svg class="hidden dark:block w-5 h-5 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="1.5">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v2.25m6.364.386-1.591 1.591M21 12h-2.25m-.386 6.364-1.591-1.591M12 18.75V21m-4.773-4.227-1.591 1.591M5.25 12H3m4.227-4.773L5.636 5.636M15.75 12a3.75 3.75 0 1 1-7.5 0 3.75 3.75 0 0 1 7.5 0Z" />
+        </svg>
+        <!-- Moon (shown in light mode) -->
+        <svg class="block dark:hidden w-5 h-5 text-gray-500" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="1.5">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M21.752 15.002A9.72 9.72 0 0 1 18 15.75c-5.385 0-9.75-4.365-9.75-9.75 0-1.33.266-2.597.748-3.752A9.753 9.753 0 0 0 3 11.25C3 16.635 7.365 21 12.75 21a9.753 9.753 0 0 0 9.002-5.998Z" />
+        </svg>
+      </button>
+    </header>
+
+    <!-- Hero text -->
+    <div class="animate-fade-up delay-2 mb-10 sm:mb-14">
+      <h1 class="font-heading text-4xl sm:text-5xl lg:text-6xl font-bold text-gray-900 dark:text-white leading-[1.1] tracking-tight">
+        Choose your<br>
+        <span class="text-merit-orange">pathway.</span>
+      </h1>
+      <p class="font-body text-base sm:text-lg text-gray-500 dark:text-gray-400 mt-4 max-w-lg leading-relaxed font-light">
+        Four gateways to education, technology, employment, and research under Merit Skills Academy.
+      </p>
+    </div>
+
+    <!-- Bento Grid -->
+    <div class="animate-fade-up delay-3 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5 flex-1">
+
+      <!-- TVET — Tall card (spans 2 rows on lg) -->
+      <a href="/tvet" class="bento-card cursor-pointer block p-6 sm:p-8 lg:row-span-2 lg:col-span-2 flex flex-col justify-between group">
+        <div>
+          <div class="icon-ring bg-merit-blue/10 dark:bg-merit-blue/20 mb-6 group-hover:bg-merit-blue/20 group-hover:shadow-[0_0_20px_rgba(30,58,138,0.1)]">
+            <svg class="w-5 h-5 text-merit-blue dark:text-blue-400" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="1.5">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4.26 10.147a60.438 60.438 0 0 0-.491 6.347A48.62 48.62 0 0 1 12 20.904a48.62 48.62 0 0 1 8.232-4.41 60.46 60.46 0 0 0-.491-6.347m-15.482 0a50.636 50.636 0 0 0-2.658-.813A59.906 59.906 0 0 1 12 3.493a59.903 59.903 0 0 1 10.399 5.84c-.896.248-1.783.52-2.658.814m-15.482 0A50.717 50.717 0 0 1 12 13.489a50.702 50.702 0 0 1 7.74-3.342M6.75 15a.75.75 0 1 0 0-1.5.75.75 0 0 0 0 1.5Zm0 0v-3.675A55.378 55.378 0 0 1 12 8.443m-7.007 11.55A5.981 5.981 0 0 0 6.75 15.75v-1.5" />
+            </svg>
+          </div>
+          <p class="font-body text-[10px] font-semibold text-merit-orange uppercase tracking-[0.2em] mb-2">JPK Accredited Center</p>
+          <h2 class="font-heading text-2xl sm:text-3xl font-bold text-gray-900 dark:text-white mb-3 leading-tight">TVET Training</h2>
+          <p class="font-body text-sm sm:text-base text-gray-500 dark:text-gray-400 leading-relaxed font-light max-w-sm">
+            Culinary Arts, Food & Beverage, and Hospitality Management programs. SKM certification, SLaPB, Short Courses & PPT/RPEL pathways.
+          </p>
+        </div>
+        <div class="mt-6 flex items-center gap-2 text-sm font-medium text-merit-blue dark:text-blue-400 group-hover:text-merit-orange transition-colors duration-200">
+          <span class="tracking-wide">Enter</span>
+          <svg class="arrow-icon w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3" /></svg>
+        </div>
+      </a>
+
+      <!-- mantap.work — Compact card -->
+      <a href="https://www.mantap.work" class="bento-card cursor-pointer block p-6 sm:p-7 flex flex-col justify-between group">
+        <div>
+          <div class="icon-ring bg-emerald-500/10 dark:bg-emerald-500/20 mb-5 group-hover:bg-emerald-500/20 group-hover:shadow-[0_0_20px_rgba(48,209,88,0.1)]">
+            <svg class="w-5 h-5 text-emerald-600 dark:text-emerald-400" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="1.5">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M18 18.72a9.094 9.094 0 0 0 3.741-.479 3 3 0 0 0-4.682-2.72m.94 3.198.001.031c0 .225-.012.447-.037.666A11.944 11.944 0 0 1 12 21c-2.17 0-4.207-.576-5.963-1.584A6.062 6.062 0 0 1 6 18.719m12 0a5.971 5.971 0 0 0-.941-3.197m0 0A5.995 5.995 0 0 0 12 12.75a5.995 5.995 0 0 0-5.058 2.772m0 0a3 3 0 0 0-4.681 2.72 8.986 8.986 0 0 0 3.74.477m.94-3.197a5.971 5.971 0 0 0-.94 3.197M15 6.75a3 3 0 1 1-6 0 3 3 0 0 1 6 0Zm6 3a2.25 2.25 0 1 1-4.5 0 2.25 2.25 0 0 1 4.5 0Zm-13.5 0a2.25 2.25 0 1 1-4.5 0 2.25 2.25 0 0 1 4.5 0Z" />
+            </svg>
+          </div>
+          <p class="font-body text-[10px] font-semibold text-emerald-600 dark:text-emerald-400 uppercase tracking-[0.2em] mb-2">SaaS Platform</p>
+          <h2 class="font-heading text-xl font-bold text-gray-900 dark:text-white mb-2 leading-tight">mantap.work</h2>
+          <p class="font-body text-sm text-gray-500 dark:text-gray-400 leading-relaxed font-light">
+            Tutor directory with free educational tools.
+          </p>
+        </div>
+        <div class="mt-5 flex items-center gap-2 text-sm font-medium text-emerald-600 dark:text-emerald-400 group-hover:text-merit-orange transition-colors duration-200">
+          <span class="tracking-wide">Visit</span>
+          <svg class="arrow-icon w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3" /></svg>
+        </div>
+      </a>
+
+      <!-- Technovation — Compact card -->
+      <a href="/technovation" class="bento-card cursor-pointer block p-6 sm:p-7 flex flex-col justify-between group">
+        <div>
+          <div class="icon-ring bg-violet-500/10 dark:bg-violet-500/20 mb-5 group-hover:bg-violet-500/20 group-hover:shadow-[0_0_20px_rgba(191,90,242,0.1)]">
+            <svg class="w-5 h-5 text-violet-600 dark:text-violet-400" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="1.5">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9.813 15.904 9 18.75l-.813-2.846a4.5 4.5 0 0 0-3.09-3.09L2.25 12l2.846-.813a4.5 4.5 0 0 0 3.09-3.09L9 5.25l.813 2.846a4.5 4.5 0 0 0 3.09 3.09L15.75 12l-2.846.813a4.5 4.5 0 0 0-3.09 3.09ZM18.259 8.715 18 9.75l-.259-1.035a3.375 3.375 0 0 0-2.455-2.456L14.25 6l1.036-.259a3.375 3.375 0 0 0 2.455-2.456L18 2.25l.259 1.035a3.375 3.375 0 0 0 2.455 2.456L21.75 6l-1.036.259a3.375 3.375 0 0 0-2.455 2.456ZM16.894 20.567 16.5 21.75l-.394-1.183a2.25 2.25 0 0 0-1.423-1.423L13.5 18.75l1.183-.394a2.25 2.25 0 0 0 1.423-1.423l.394-1.183.394 1.183a2.25 2.25 0 0 0 1.423 1.423l1.183.394-1.183.394a2.25 2.25 0 0 0-1.423 1.423Z" />
+            </svg>
+          </div>
+          <p class="font-body text-[10px] font-semibold text-violet-600 dark:text-violet-400 uppercase tracking-[0.2em] mb-2">Technology Solutions</p>
+          <h2 class="font-heading text-xl font-bold text-gray-900 dark:text-white mb-2 leading-tight">Technovation</h2>
+          <p class="font-body text-sm text-gray-500 dark:text-gray-400 leading-relaxed font-light">
+            Web, hosting, networking, and CCTV solutions.
+          </p>
+        </div>
+        <div class="mt-5 flex items-center gap-2 text-sm font-medium text-violet-600 dark:text-violet-400 group-hover:text-merit-orange transition-colors duration-200">
+          <span class="tracking-wide">Explore</span>
+          <svg class="arrow-icon w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3" /></svg>
+        </div>
+      </a>
+
+      <!-- Academic Journals — Wide card (spans 2 cols on lg) -->
+      <a href="/journal" class="bento-card cursor-pointer block p-6 sm:p-7 lg:col-span-2 flex flex-col sm:flex-row sm:items-center sm:gap-8 justify-between group">
+        <div class="flex-1">
+          <div class="icon-ring bg-amber-500/10 dark:bg-amber-500/20 mb-5 sm:mb-4 group-hover:bg-amber-500/20 group-hover:shadow-[0_0_20px_rgba(255,159,10,0.1)]">
+            <svg class="w-5 h-5 text-amber-600 dark:text-amber-400" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="1.5">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.042A8.967 8.967 0 0 0 6 3.75c-1.052 0-2.062.18-3 .512v14.25A8.987 8.987 0 0 1 6 18c2.305 0 4.408.867 6 2.292m0-14.25a8.966 8.966 0 0 1 6-2.292c1.052 0 2.062.18 3 .512v14.25A8.987 8.987 0 0 0 18 18a8.967 8.967 0 0 0-6 2.292m0-14.25v14.25" />
+            </svg>
+          </div>
+          <p class="font-body text-[10px] font-semibold text-amber-600 dark:text-amber-400 uppercase tracking-[0.2em] mb-2">OJS Publishing</p>
+          <h2 class="font-heading text-xl font-bold text-gray-900 dark:text-white mb-2 leading-tight">Academic Journals</h2>
+          <p class="font-body text-sm text-gray-500 dark:text-gray-400 leading-relaxed font-light max-w-sm">
+            Peer-reviewed open-access journals in TVET, multidisciplinary research, and skills development.
+          </p>
+        </div>
+        <div class="mt-5 sm:mt-0 flex items-center gap-2 text-sm font-medium text-amber-600 dark:text-amber-400 group-hover:text-merit-orange transition-colors duration-200 flex-shrink-0">
+          <span class="tracking-wide">Read</span>
+          <svg class="arrow-icon w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3" /></svg>
+        </div>
+      </a>
+
+    </div>
+
+    <!-- Footer -->
+    <footer class="animate-fade-up delay-7 mt-12 sm:mt-16 text-center">
+      <div class="w-12 h-px bg-gray-200 dark:bg-gray-700 mx-auto mb-4"></div>
+      <p class="font-body text-[10px] sm:text-xs text-gray-400 dark:text-gray-500 uppercase tracking-[0.15em] font-medium">
+        &copy; 2026 Merit Skills Academy Sdn Bhd
+      </p>
+      <p class="font-body text-[10px] text-gray-300 dark:text-gray-600 mt-1 tracking-wider">Skudai, Johor &middot; JPK Center L02145</p>
+    </footer>
+
+  </div>
+
+  <script>
+    function toggleTheme() {
+      const isDark = document.documentElement.classList.contains('dark');
+      const newTheme = isDark ? 'light' : 'dark';
+      localStorage.setItem('merit-v3-theme', newTheme);
+      document.documentElement.classList.toggle('dark', !isDark);
+      document.body.style.background = !isDark ? '#1D1D1F' : '#F5F5F7';
+    }
+  </script>
+
+</body>
+</html>
