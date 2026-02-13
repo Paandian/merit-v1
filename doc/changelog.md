@@ -17,6 +17,9 @@
 - **Broken image placeholders in V3/V4**: Replaced `<img>` tags with CSS `background-image` so missing images gracefully show fallback colors instead of browser broken-image icons.
 - **V4 spotlight hover jerkiness**: Ported smooth `opacity` and `filter` transition properties from V3's `.pathway-card` into V4's `.glass-card` class for fluid spotlight blur effect.
 
+### Pending — User Action
+- **Background image regeneration**: Current `hero-bg.png` and 3 card PNGs (`card-mantap.png`, `card-technovation.png`, `card-journal.png`) contain hard geometric box/polygon shapes that look out of place behind frosted glass panels. Image generation prompts provided for all 4 assets — smoother atmospheric textures with soft glowing accents, no hard edges. User to regenerate and replace files in `splash/stitch/assets/`.
+
 ## [2026-02-12] - Navigation Redesign & Font Licensing Fix
 
 ### Added

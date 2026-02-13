@@ -39,6 +39,7 @@ Developing a high-fidelity, professional multi-page application for **Merit Skil
     - Abstract background images generated for hero and pathway cards.
     - All variants support light/dark mode toggle.
     - Hosting architecture: standalone HTML at `merit.edu.my/`, TVET Nuxt site at `merit.edu.my/tvet/`.
+    - **Awaiting**: Regenerated background images (hero + 3 cards) — current PNGs have hard geometric shapes; prompts provided for smoother atmospheric replacements.
 
 ## Tech Stack
 - **Framework**: Nuxt 4 (Vue 3)
