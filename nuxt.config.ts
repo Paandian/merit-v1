@@ -4,6 +4,7 @@ export default defineNuxtConfig({
   devtools: { enabled: false },
   modules: ['@nuxtjs/tailwindcss', '@nuxtjs/color-mode'],
   app: {
+    baseURL: '/v1/',
     head: {
       title: 'Merit Skills Academy | Excellence in TVET & RPEL Malaysia',
       meta: [

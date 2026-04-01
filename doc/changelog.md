@@ -1,5 +1,15 @@
 # Changelog - Merit Skills Academy
 
+## [2026-02-13] - Production Deployment Setup
+
+### Added
+- **`deploy.sh`**: One-command deployment script — pulls latest code, installs dependencies, builds Nuxt, and starts/restarts PM2 process.
+- **`ecosystem.config.cjs`**: PM2 process configuration — runs `.output/server/index.mjs` on port 3000 (localhost only), with auto-restart, memory limits, and log rotation.
+- **`.env.example`**: Template for environment variables (PORT, NODE_ENV, future DB credentials).
+
+### Changed
+- **`nuxt.config.ts`**: Added `app.baseURL: '/v1/'` so all routes, assets, and links are prefixed for deployment at `merit.edu.my/v1/`.
+
 ## [2026-02-13] - Gateway Splash Screen Development
 
 ### Added

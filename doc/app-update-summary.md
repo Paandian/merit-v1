@@ -40,18 +40,24 @@ Developing a high-fidelity, professional multi-page application for **Merit Skil
     - All variants support light/dark mode toggle.
     - Hosting architecture: standalone HTML at `merit.edu.my/`, TVET Nuxt site at `merit.edu.my/tvet/`.
     - **Awaiting**: Regenerated background images (hero + 3 cards) — current PNGs have hard geometric shapes; prompts provided for smoother atmospheric replacements.
+9.  **Deployment Infrastructure**:
+    - `deploy.sh` — one-command deploy (git pull, npm ci, nuxt build, pm2 restart).
+    - `ecosystem.config.cjs` — PM2 config (port 3000, localhost, auto-restart, log files).
+    - `app.baseURL: '/v1/'` set in `nuxt.config.ts` for subdirectory hosting.
+    - `.env.example` — environment variable template.
+    - Nginx reverse-proxy config documented for `merit.edu.my/v1/ -> localhost:3000`.
 
 ## Tech Stack
 - **Framework**: Nuxt 4 (Vue 3)
 - **Styling**: Tailwind CSS
 - **Theming**: @nuxtjs/color-mode
-- **Server**: Nitro (built-in Nuxt server)
+- **Server**: Nitro (built-in Nuxt server) + PM2 process manager
 - **Data Extraction**: Mammoth (for .docx scraping)
 
 ## Next Steps for New Session
 - **Database**: Install `mysql2` and configure `.env` to connect the inquiry form to the database.
 - **Assets**: Upload actual images to replace placeholders like `[Facility_Kitchen_01]` and `[Certificate_JPK_L02145]`.
-- **Deployment**: Prepare for hosting at `merit.edu.my` with `app.baseURL: '/tvet/'` for the Nuxt site.
+- **First deploy**: Clone repo on server, run `deploy.sh`, configure Nginx reverse proxy.
 - **Splash screen**: Select final variant and polish for production deployment.
 
 ---
