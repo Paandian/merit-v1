@@ -1,6 +1,8 @@
+import { sendInquiryEmail } from '../lib/mailer'
+
 export default defineEventHandler(async (event) => {
   const body = await readBody(event)
-  
+
   // Validate basic requirements
   if (!body.name || !body.whatsapp) {
     throw createError({
@@ -9,26 +11,21 @@ export default defineEventHandler(async (event) => {
     })
   }
 
-  // TODO: Implement MySQL connection and insertion
-  // Example using a hypothetical db utility:
-  /*
+  // Attempt to send email to operations
   try {
-    const result = await db.execute(
-      'INSERT INTO inquiries (name, whatsapp, industry, experience, created_at) VALUES (?, ?, ?, ?, NOW())',
-      [body.name, body.whatsapp, body.industry, body.experience]
-    )
-    return { success: true, id: result.insertId }
-  } catch (err) {
-    console.error('Database Error:', err)
-    throw createError({
-      statusCode: 500,
-      statusMessage: 'Internal Server Error',
+    const info = await sendInquiryEmail({
+      name: body.name,
+      whatsapp: body.whatsapp,
+      industry: body.industry,
+      experience: body.experience,
+      locale: body.locale || 'en'
     })
+    console.log('Inquiry email sent:', info && info.messageId)
+  } catch (err) {
+    console.error('Failed to send inquiry email:', err)
+    // Do not expose internal error details to client
+    throw createError({ statusCode: 500, statusMessage: 'Failed to send inquiry. Please try again later.' })
   }
-  */
-
-  // For now, log to console and return success
-  console.log('New Inquiry Received:', body)
 
   return {
     success: true,

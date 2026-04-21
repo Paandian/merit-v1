@@ -3,7 +3,7 @@ const colorMode = useColorMode()
 const locale = ref('en')
 
 const translations = {
-  en: {
+    en: {
     home: 'Home',
     about: 'About Us',
     accreditation: 'Accreditation',
@@ -38,6 +38,10 @@ const translations = {
     aboutText: 'Founded in 1995, Merit Skills Academy (Center Code: L02145) is a premier community college in Johor Bahru. We are a proud accredited center of the Department of Skills Development under the Ministry of Human Resource, committed to bridging the gap between talent and industry demand.',
     consultationTitle: 'Start Your Culinary Journey Today.',
     consultationText: 'Whether you are an aspiring chef or a hospitality professional, our industry-standard training will set you apart. Contact our academic advisors for a free consultation.',
+    visionTitle: 'Vision',
+    visionText: 'To be the leading TVET institution empowering excellence in culinary and hospitality education in Malaysia and the region.',
+    missionTitle: 'Mission',
+    missionText: 'Provide industry-relevant training, certify workforce competencies, and partner with employers to place skilled graduates into the workforce.',
     skudaiOffice: 'Johor Bahru Campus',
     fullName: 'Full Name',
     whatsapp: 'WhatsApp Number',
@@ -92,6 +96,10 @@ const translations = {
     aboutText: 'Ditubuhkan pada tahun 1995, Merit Skills Academy (Kod Pusat: L02145) adalah kolej komuniti terkemuka di Johor Bahru. Kami adalah pusat bertauliah Jabatan Pembangunan Kemahiran di bawah Kementerian Sumber Manusia, komited untuk merapatkan jurang antara bakat dan permintaan industri.',
     consultationTitle: 'Mulakan Kerjaya Kulinari Anda Hari Ini.',
     consultationText: 'Sama ada anda bakal cef atau profesional hospitaliti, latihan standard industri kami akan membezakan anda. Hubungi penasihat akademik kami untuk konsultasi percuma.',
+    visionTitle: 'Visi',
+    visionText: 'Menjadi institusi TVET terkemuka yang memperkasakan kecemerlangan dalam pendidikan kulinari dan hospitaliti di Malaysia dan rantau ini.',
+    missionTitle: 'Misi',
+    missionText: 'Menyediakan latihan relevan industri, mengiktiraf kompetensi tenaga kerja, dan bekerjasama dengan majikan untuk menempatkan graduan berkemahiran.',
     consultationBtn: 'Mula Konsultasi Percuma',
     skudaiOffice: 'Kampus Johor Bahru',
     fullName: 'Nama Penuh',
