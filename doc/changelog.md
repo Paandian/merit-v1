@@ -106,3 +106,16 @@
 ### Fixed
 - Resolved build errors related to missing public assets.
 - Corrected Tailwind color mapping in the configuration.
+
+## [2026-04-21] - Accreditation Page & Asset Updates
+
+### Added
+- Full Accreditation page entries and UI for displaying accreditation thumbnails and summaries.
+
+### Changed
+- Added first-page thumbnails for accreditation documents under public/images/accreditation and applied centered diagonal watermark (MERIT.SKILLS.ACADEMY).
+- PPA-PPT entry uses a dedicated approval-letter thumbnail.
+- Localized accreditation summaries added (English & Bahasa) and Vision & Mission updated to TVET-focused copy.
+
+### Removed
+- Temporary thumbnail generation scripts and helper packages used during asset processing (cleanup to reduce repo size).

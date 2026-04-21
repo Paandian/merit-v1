@@ -28,7 +28,16 @@ Developing a high-fidelity, professional multi-page application for **Merit Skil
     - `Programs`: Full-time (SLaPB) and Short courses.
     - `Infrastructure`: Facilities (Kitchens, Gardens) and Technical Resources (TEM).
     - `Events`: Professional timeline of academy milestones.
-    - `Accreditation`: JPK and Chefs Association certification showcase.
+- `Accreditation`: JPK and Chefs Association certification showcase.
+ - `Accreditation`: JPK and related certification showcase. Accreditation page completed with thumbnails, localized summaries and modal preview.
+  
+### Recent updates (2026-04-21)
+- Accreditation page completed with entries for JPK (SLaPB, PPA-PPT), HRD Corp, PTPK, CompTIA, FeMAC, SME Corp, MSC, and license metadata.
+- First-page thumbnails placed under `public/images/accreditation` and watermarked (MERIT.SKILLS.ACADEMY) to discourage reuse.
+- Preview modal displays watermarked first-page images (no direct PDF download links exposed to users). Right-click is disabled on images.
+- PPA-PPT uses an approval-letter thumbnail; No-Display items (SSM, MBIP, MOF) are labeled as restricted and do not expose previews.
+- Translations updated; Vision & Mission updated to TVET-focused copy.
+- Cleanup: removed temporary scripts and helper packages used during asset prep to reduce repo size.
 7.  **Font Licensing**:
     - Replaced unlicensed `Bernard MT Condensed` with **Playfair Display** (Google Fonts, SIL Open Font License) for `font-brand` class.
     - All browser-rendered fonts are now legally free/open-source.
