@@ -77,11 +77,26 @@ both values. A default build is still `/v1/`; the subdomain build sets `/`.
 
 ---
 
-## 5. Open items
+## 5. Coexisting apps
 
-- [ ] Choose the subdomain name.
-- [ ] Add the DNS record and create the Hestia domain (SSL first).
-- [ ] SMTP credentials for the enquiry form (app password).
+The apex vhost also serves `merit.edu.my/journal/` (OJS, PHP 8.3-FPM) and
+`merit.edu.my/tech`. The new site does not touch either: separate Hestia domain,
+separate vhost, separate port and PM2 process. Verify after deploy:
+
+```bash
+curl -sS -o /dev/null -w '%{http_code}\n' https://merit.edu.my/journal/
+curl -sS -o /dev/null -w '%{http_code}\n' https://merit.edu.my/tech
+curl -sS -o /dev/null -w '%{http_code}\n' https://merit.edu.my/v1/
+```
+
+## 6. Open items
+
+- [x] Choose the subdomain name — `academy.merit.edu.my`.
+- [x] DNS A record → `167.99.71.136` (confirmed by `nslookup`).
+- [ ] Create the Hestia domain with Let's Encrypt.
+- [ ] SMTP credentials for the enquiry form. The old app's `.env` has no
+      `EMAIL_*` values, so it never sent mail; use a Google Workspace app
+      password for the sending account (or an SMTP relay) and set all six keys.
 - [ ] Deploy the app, switch the Hestia template, smoke test.
 - [ ] Decide whether `/v1/` is retired later; if so, add a redirect.
 

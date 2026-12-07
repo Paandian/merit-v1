@@ -138,8 +138,10 @@ cd /home/servai/web/<HOST>/app
 sudo ./deploy/hestia/install-template.sh <HOST> 3001
 ```
 
-Then in Hestia → Web → `<HOST>` → edit → the **NGINX template** dropdown
-(shown as *Backend Template* in this panel) → choose **merit-node** → Save.
+Then in Hestia → Web → `<HOST>` → edit → pick **merit-node** in the NGINX
+template dropdown. On this panel it is the list that currently shows `default`
+next to *Backend Template / PHP-FPM*; if it appears under *Proxy Template*
+instead, use that one. Save.
 
 Hestia rebuilds the vhost. Verify:
 
@@ -150,16 +152,10 @@ sudo systemctl reload nginx
 
 The app should now answer on `https://<HOST>/`.
 
-If `merit-node` does not appear in that dropdown, the installer put it in the
-wrong template directory for this panel. Check both:
-
-```bash
-ls /usr/local/hestia/data/templates/web/nginx/
-ls /usr/local/hestia/data/templates/web/nginx/php-fpm/
-```
-
-The directory that already holds `default.tpl`/`default.stpl` is the right one.
-Re-run the installer after editing its `DIR` fallback.
+The installer drops the template in both `/usr/local/hestia/data/templates/web/nginx/php-fpm/`
+and `/usr/local/hestia/data/templates/web/nginx/` when they exist, so it shows
+up in whichever dropdown this Hestia uses. Neither directory is rebuilt by
+Hestia upgrades; only `merit-node` is added, nothing existing is modified.
 
 ---
 
@@ -178,6 +174,13 @@ Re-run the installer after editing its `DIR` fallback.
 8. No console errors, no mixed content.
 9. Lighthouse on `/` and `/programmes`.
 10. Old site still fine: `https://merit.edu.my/v1/`.
+11. Coexisting apps untouched: `https://merit.edu.my/journal/` (OJS) and
+    `https://merit.edu.my/tech` return the same as before the deploy.
+
+Why they are safe: the new site gets its own Hestia domain and vhost, its own
+port (3001) and its own PM2 process. Nothing under
+`conf/web/merit.edu.my/` is edited, no apex nginx directive changes, and the
+`merit-node` template is only applied to the new domain.
 
 ---
 

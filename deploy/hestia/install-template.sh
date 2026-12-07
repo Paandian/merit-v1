@@ -19,17 +19,28 @@ if [ "$(id -u)" -ne 0 ]; then
   exit 1
 fi
 
-# Nginx standalone + PHP-FPM keeps its vhost templates here on 1.10.
-DIR=/usr/local/hestia/data/templates/web/nginx/php-fpm
-[ -d "$DIR" ] || DIR=/usr/local/hestia/data/templates/web/nginx
-
-for ext in tpl stpl; do
-  sed "s/__APP_PORT__/${PORT}/g" "$SRC/merit-node.$ext" > "$DIR/merit-node.$ext"
-  chmod 644 "$DIR/merit-node.$ext"
+# Nginx standalone + PHP-FPM keeps its vhost templates in nginx/php-fpm on 1.10;
+# nginx+Apache keeps them in nginx/. Install into both when present so the
+# template shows up in whichever dropdown this panel uses.
+DIRS=()
+for d in /usr/local/hestia/data/templates/web/nginx/php-fpm /usr/local/hestia/data/templates/web/nginx; do
+  [ -d "$d" ] && DIRS+=("$d")
 done
 
-echo "Installed merit-node.tpl / merit-node.stpl in:"
-echo "  $DIR  (port ${PORT})"
+if [ "${#DIRS[@]}" -eq 0 ]; then
+  echo "No Hestia nginx template directory found." >&2
+  exit 1
+fi
+
+for DIR in "${DIRS[@]}"; do
+  for ext in tpl stpl; do
+    sed "s/__APP_PORT__/${PORT}/g" "$SRC/merit-node.$ext" > "$DIR/merit-node.$ext"
+    chmod 644 "$DIR/merit-node.$ext"
+  done
+  echo "Installed merit-node.tpl / merit-node.stpl in: $DIR (port ${PORT})"
+done
+
 echo
-echo "Next: Hestia -> Web -> ${HOST} -> edit -> NGINX template -> merit-node -> Save."
+echo "Next: Hestia -> Web -> ${HOST} -> edit -> pick 'merit-node' in the NGINX"
+echo "template dropdown (Backend Template or Proxy Template, whichever lists it), save."
 echo "Then: nginx -t && systemctl reload nginx"
