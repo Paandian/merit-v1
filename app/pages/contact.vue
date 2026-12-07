@@ -1,5 +1,6 @@
 <script setup>
 const content = useSiteContent()
+const locale = inject('locale', ref('en'))
 
 useSeoMeta({
   title: 'Contact | Merit Skills Academy',
@@ -13,11 +14,15 @@ useSeoMeta({
 
 <template>
   <div>
-    <div class="site-container page-head">
-      <p class="eyebrow">{{ content.footer.contact }}</p>
-      <h1>{{ content.contactPage.title }}</h1>
-      <p>{{ content.contactPage.lede }}</p>
-    </div>
+    <AppPageHero
+      :eyebrow="content.footer.contact"
+      :title="content.contactPage.title"
+      :lede="content.contactPage.lede"
+      image="/images/site/heroes/contact.webp"
+      :image-alt="locale === 'bm' ? 'Pelajar di kampus Skudai' : 'Students at the Skudai campus'"
+      :cta-label="content.enquiry.whatsapp"
+      cta-href="https://wa.me/60125074241"
+    />
 
     <section class="section section--tight">
       <div class="site-container detail-grid">
@@ -72,4 +77,6 @@ useSeoMeta({
     <AppConsultation />
   </div>
 </template>
+
+
 

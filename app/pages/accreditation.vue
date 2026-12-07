@@ -181,15 +181,17 @@ const accreditations = [
 </script>
 <template>
   <div>
-    <div class="site-container page-head">
-      <p class="eyebrow">{{ t('accreditation') }}</p>
-      <h1>{{ locale.value === 'bm' ? 'Diiktiraf. Boleh disahkan.' : 'Recognised. Verifiable.' }}</h1>
-      <p>
-        {{ locale.value === 'bm'
-          ? 'Merit Skills Academy ialah Pusat Bertauliah JPK L02145. Dokumen di bawah menunjukkan skop pentauliahan dan pengiktirafan rakan kongsi kami.'
-          : 'Merit Skills Academy is JPK Accredited Centre L02145. The documents below show our accreditation scope and partner recognitions.' }}
-      </p>
-    </div>
+    <AppPageHero
+      :eyebrow="t('accreditation')"
+      :title="locale.value === 'bm' ? 'Diiktiraf. Boleh disahkan.' : 'Recognised. Verifiable.'"
+      :lede="locale.value === 'bm'
+        ? 'Merit Skills Academy ialah Pusat Bertauliah JPK L02145. Dokumen di bawah menunjukkan skop pentauliahan dan pengiktirafan rakan kongsi kami.'
+        : 'Merit Skills Academy is JPK Accredited Centre L02145. The documents below show our accreditation scope and partner recognitions.'"
+      image="/images/site/heroes/accreditation.webp"
+      :image-alt="locale.value === 'bm' ? 'Bilik sumber dengan rak buku dan meja belajar' : 'A resource room with bookshelves and study tables'"
+      :cta-label="locale.value === 'bm' ? 'Minta salinan disahkan' : 'Request a verified copy'"
+      cta-href="mailto:operation@merit.edu.my?subject=Accreditation%20verification%20request"
+    />
 
     <section class="section section--tight">
       <div class="site-container">
@@ -275,5 +277,7 @@ const accreditations = [
     </div>
   </div>
 </template>
+
+
 
 

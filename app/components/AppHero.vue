@@ -29,7 +29,7 @@ const content = useSiteContent()
 
         <figure v-reveal="{ delay: 120 }" class="hero__figure">
           <img
-            src="/images/site/hero-student.jpg"
+            src="/images/site/heroes/home-portrait.webp"
             :alt="content.hero.caption"
             width="1035"
             height="1330"
@@ -48,3 +48,5 @@ const content = useSiteContent()
     </div>
   </section>
 </template>
+
+

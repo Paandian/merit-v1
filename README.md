@@ -69,11 +69,12 @@ Legacy pages under `infrastructure/`, `programs/` and `services/` are marked `no
 
 ## Design system
 
-The active system is [`design-system/merit-2026/MASTER.md`](design-system/merit-2026/MASTER.md).
+The active system is [`design-system/merit-2026/MASTER.md`](design-system/merit-2026/MASTER.md). The Aboard adaptation notes live in [`design-system/merit-2026/ABOARD-ADAPTATION.md`](design-system/merit-2026/ABOARD-ADAPTATION.md).
+Aboard is the default theme at `http://localhost:3000/v1/`. The previous editorial design is still available at `?theme=editorial` (noindex) and archived in `archive/current-design-pre-aboard-2026-12-07/`.
 
 - Display: Fraunces
 - Body/UI: Archivo
-- Palette: brand orange `#F05822`, action orange `#C2461B`, display orange `#E04E1C`, paper `#F4EFE6`, ink `#151A1E`, pine `#123D35`, clay `#C9BFB2`
+- Palette: brand orange `#F05822`, action orange `#C2461B`, display orange `#E04E1C`, paper `#FAF6EF`, secondary `#F1E2D6`, ink `#151A1E`, deep espresso `#2A1814`, clay `#D5C2B2`
 - Tokens and components: `app/assets/css/main.css`
 - No gradients, glows, pulsing rings or nested cards
 - Real brochure photography lives in `public/images/site/`
@@ -81,7 +82,9 @@ The active system is [`design-system/merit-2026/MASTER.md`](design-system/merit-
 ## Brand, images and profile
 
 - Official logo assets: `public/images/brand/`
-- Facility placeholders and generated/actual images: `public/images/site/facilities/`
+- Facility PNG masters + WebP: `public/images/site/facilities/`
+- Page hero stand-ins: `public/images/site/heroes/`
+- PNG → WebP conversion: `resources/design/prompt-templates/convert-generated.ps1`
 - ComfyUI prompt pack: `resources/design/prompt-templates/MSA-IMAGE-PROMPTS.md`
 - Factual profile: `doc/MSA-Profile-2026.md`
 - Verification log: `doc/MSA-Profile-2026-verification.md`
@@ -106,3 +109,6 @@ EMAIL_TO=
 - Add MySQL lead storage and an admin view
 - Rebuild or remove the remaining legacy pages
 - Add route-based EN/BM bilingual pages and hreflang
+
+
+

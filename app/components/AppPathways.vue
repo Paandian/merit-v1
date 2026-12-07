@@ -5,7 +5,7 @@ const content = useSiteContent()
 <template>
   <section class="section section--tight">
     <div class="site-container">
-      <div class="section-head">
+      <div v-reveal class="section-head">
         <div>
           <p class="eyebrow">{{ content.pathways.eyebrow }}</p>
           <h2 class="section-title">{{ content.pathways.title }}</h2>
@@ -33,3 +33,4 @@ const content = useSiteContent()
     </div>
   </section>
 </template>
+

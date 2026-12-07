@@ -19,7 +19,7 @@ const copy = computed(() =>
         supportText:
           'Tandas berasingan untuk kakitangan dan pelajar, pejabat pentadbiran, bilik pengurus dan bilik simpanan menyokong operasi harian. Ruang ini tidak dijadikan ruang pemasaran.',
         visit: 'Tempah lawatan kampus',
-        placeholder: 'Imej kemudahan ialah placeholder berjenama sehingga foto kampus sebenar diterima.',
+        placeholder: 'Imej kemudahan ialah visual konsep untuk semakan mockup pertama. Foto kampus sebenar akan menggantikannya.',
         floorPlanLabel: 'Pelan lantai kampus',
       }
     : {
@@ -34,7 +34,7 @@ const copy = computed(() =>
         supportText:
           'Separate staff and student washrooms, administration office, manager room and store room support daily operations. These are not featured as marketing spaces.',
         visit: 'Book a campus visit',
-        placeholder: 'Facility images are branded placeholders until the generated or actual campus photos are supplied.',
+        placeholder: 'Facility images are concept visuals for the first mockup review. Actual campus photographs will replace them.',
         floorPlanLabel: 'Campus floor plan',
       },
 )
@@ -51,25 +51,18 @@ useSeoMeta({
 
 <template>
   <div>
-    <div class="site-container page-head">
-      <p class="eyebrow">{{ copy.eyebrow }}</p>
-      <h1>{{ copy.title }}</h1>
-      <p>{{ copy.lede }}</p>
-    </div>
+    <AppPageHero
+      :eyebrow="copy.eyebrow"
+      :title="copy.title"
+      :lede="copy.lede"
+      image="/images/site/heroes/facilities.webp"
+      :image-alt="locale === 'bm' ? 'Makmal mockup F&B dengan meja fine-dining' : 'F&B mockup lab with fine-dining tables'"
+      :cta-label="copy.visit"
+      cta-href="https://wa.me/60125074241"
+    />
 
     <section class="section section--tight">
       <div class="site-container">
-        <figure v-reveal class="campus-photo campus-photo--large mb-12">
-          <img
-            src="/images/site/students-campus.jpg"
-            :alt="copy.heroCaption"
-            width="1200"
-            height="538"
-            loading="eager"
-          />
-          <figcaption>{{ copy.heroCaption }}</figcaption>
-        </figure>
-
         <div class="facility-grid">
           <article
             v-for="(facility, index) in facilities"
@@ -130,3 +123,5 @@ useSeoMeta({
     </section>
   </div>
 </template>
+
+

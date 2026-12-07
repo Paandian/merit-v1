@@ -48,11 +48,15 @@ useSeoMeta({
 
 <template>
   <div>
-    <div class="site-container page-head">
-      <p class="eyebrow">{{ content.ppa.eyebrow }}</p>
-      <h1>{{ content.ppa.title }}</h1>
-      <p>{{ content.ppa.lede }}</p>
-    </div>
+    <AppPageHero
+      :eyebrow="content.ppa.eyebrow"
+      :title="content.ppa.title"
+      :lede="content.ppa.lede"
+      image="/images/site/heroes/ppa.webp"
+      :image-alt="locale === 'bm' ? 'Penilaian PPA-PPT di meja dengan borang semakan' : 'A PPA-PPT assessment at a table with a checklist'"
+      :cta-label="content.ppa.cta"
+      cta-to="/contact?interest=ppa-fnb#enquiry"
+    />
 
     <section class="section section--pine">
       <div class="site-container">
@@ -156,3 +160,5 @@ useSeoMeta({
     </section>
   </div>
 </template>
+
+

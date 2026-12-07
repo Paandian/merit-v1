@@ -45,11 +45,15 @@ useSeoMeta({
 
 <template>
   <div>
-    <div class="site-container page-head">
-      <p class="eyebrow">{{ content.programmes.eyebrow }}</p>
-      <h1>{{ content.programmes.title }}</h1>
-      <p>{{ content.programmes.lede }}</p>
-    </div>
+    <AppPageHero
+      :eyebrow="content.programmes.eyebrow"
+      :title="content.programmes.title"
+      :lede="content.programmes.lede"
+      image="/images/site/heroes/programmes.webp"
+      :image-alt="locale === 'bm' ? 'Makmal mockup F&B dengan meja fine-dining' : 'F&B mockup lab with fine-dining tables'"
+      :cta-label="locale === 'bm' ? 'Semak kelayakan PPA-PPT' : 'Check PPA-PPT eligibility'"
+      cta-to="/programmes/rpel-ppt"
+    />
 
     <section class="section section--tight">
       <div class="site-container">
@@ -106,3 +110,5 @@ useSeoMeta({
     </section>
   </div>
 </template>
+
+

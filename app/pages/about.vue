@@ -34,11 +34,15 @@ useSeoMeta({
 
 <template>
   <div>
-    <div class="site-container page-head">
-      <p class="eyebrow">{{ content.about.eyebrow }}</p>
-      <h1>{{ content.about.title }}</h1>
-      <p>{{ content.about.body }}</p>
-    </div>
+    <AppPageHero
+      :eyebrow="content.about.eyebrow"
+      :title="content.about.title"
+      :lede="content.about.body"
+      image="/images/site/heroes/about.webp"
+      :image-alt="locale === 'bm' ? 'Pelajar di kampus Skudai' : 'Students at the Skudai campus'"
+      :cta-label="locale === 'bm' ? 'Lihat pentauliahan' : 'View accreditation'"
+      cta-to="/accreditation"
+    />
 
     <section class="section section--tight">
       <div class="site-container">
@@ -78,7 +82,8 @@ useSeoMeta({
       </div>
     </section>
 
-    <AppCampus />
+    <AppCampus compact />
     <AppPartners />
   </div>
 </template>
+

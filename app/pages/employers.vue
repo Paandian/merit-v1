@@ -14,11 +14,15 @@ useSeoMeta({
 
 <template>
   <div>
-    <div class="site-container page-head">
-      <p class="eyebrow">{{ content.employers.eyebrow }}</p>
-      <h1>{{ content.employers.title }}</h1>
-      <p>{{ content.employers.lede }}</p>
-    </div>
+    <AppPageHero
+      :eyebrow="content.employers.eyebrow"
+      :title="content.employers.title"
+      :lede="content.employers.lede"
+      image="/images/site/heroes/employers.webp"
+      :image-alt="locale === 'bm' ? 'Ruang perbincangan dengan meja dan kerusi' : 'A discussion area with tables and chairs'"
+      :cta-label="content.employers.cta"
+      cta-to="/contact?interest=employer#enquiry"
+    />
 
     <section class="section section--tight">
       <div class="site-container about-grid">
@@ -72,3 +76,5 @@ useSeoMeta({
     </section>
   </div>
 </template>
+
+

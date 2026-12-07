@@ -5,11 +5,17 @@
 **Use with:** `design-system/merit-2026/MASTER.md` and `app/data/facilities.ts`.
 
 This pack covers the facility image slots that currently use branded placeholders.
-Generate the image, save it as JPG at the exact path below, and overwrite the
-placeholder. The site already points at these filenames.
+Generate the image, save it as PNG at the exact path below, and run
+`convert-generated.ps1` to produce the WebP file the site reads. The site points at
+the `.webp` files; the PNG is the master.
 
-The real brochure photography remains in use for the student hero, student group,
-classroom, table-setting, partner wall and location map. Do not regenerate those.
+```powershell
+powershell -ExecutionPolicy Bypass -File resources/design/prompt-templates/convert-generated.ps1
+```
+
+The current facility and page-hero images are generated stand-ins. The real
+brochure photography remains in use for the student group and partner wall until
+the client photo shoot replaces them.
 
 ---
 
@@ -76,8 +82,8 @@ blurry, out of focus, low quality, jpeg artifacts
 
 | Use | Master | Export |
 | --- | --- | --- |
-| Facility card | 1536 × 1024 (3:2) | 1200 × 800 JPG, quality 86 |
-| Hero / wide | 2048 × 1152 (16:9) | 1600 × 900 JPG, quality 86 |
+| Facility card | 1536 × 1024 (3:2) | 1200 × 800 PNG, quality 86 |
+| Hero / wide | 2048 × 1152 (16:9) | 1600 × 900 PNG, quality 86 |
 | Social / OG | 1200 × 1200 (1:1) | crop from master |
 
 ---
@@ -86,17 +92,21 @@ blurry, out of focus, low quality, jpeg artifacts
 
 | # | Slot | Save as | Aspect | Where it appears |
 | --- | --- | --- | --- | --- |
-| 1 | F&B Mockup Lab | `public/images/site/facilities/fb-mockup-lab.jpg` | 3:2 | Facilities card, home campus block later |
-| 2 | Lecture Room | `public/images/site/facilities/lecture-room.jpg` | 3:2 | Facilities card |
-| 3 | Computer Training Lab | `public/images/site/facilities/computer-lab.jpg` | 3:2 | Facilities card |
-| 4 | Resource Room | `public/images/site/facilities/resource-room.jpg` | 3:2 | Facilities card |
-| 5 | Surau | `public/images/site/facilities/surau.jpg` | 3:2 | Facilities card |
-| 6 | Discussion Area | `public/images/site/facilities/discussion-area.jpg` | 3:2 | Facilities card |
+| 1 | F&B Mockup Lab | `public/images/site/facilities/fb-mockup-lab.png` | 3:2 | Facilities card, home campus block later |
+| 2 | Lecture Room | `public/images/site/facilities/lecture-room.png` | 3:2 | Facilities card |
+| 3 | Computer Training Lab | `public/images/site/facilities/computer-lab.png` | 3:2 | Facilities card |
+| 4 | Resource Room | `public/images/site/facilities/resource-room.png` | 3:2 | Facilities card |
+| 5 | Surau | `public/images/site/facilities/surau.png` | 3:2 | Facilities card |
+| 6 | Discussion Area | `public/images/site/facilities/discussion-area.png` | 3:2 | Facilities card |
 | 7 | Floor plan | `public/images/site/facilities/floor-plan.jpg` | 8:5 | Facilities floor-plan section — **do not generate** |
-| 8 | Optional PPA assessment | `public/images/site/ppa-assessment.jpg` | 3:2 | PPA page if we add an editorial image |
+| 8 | Optional PPA assessment | `public/images/site/facilities/ppa-assessment.png` | 3:2 | PPA page if we add an editorial image |
 | 9 | Optional campus exterior | real photo | — | Contact / About — **use the actual photo** |
 
 The floor plan is client-supplied. Do not ask a model to invent a building.
+
+The site reads the `.webp` version of each PNG. Keep the PNG master; run the
+conversion script after each generation. The current `heroes/*.webp` files are
+copies of the facility images, used as page-hero stand-ins.
 
 ---
 
@@ -104,7 +114,7 @@ The floor plan is client-supplied. Do not ask a model to invent a building.
 
 ### 1 · F&B Mockup Lab — fine-dining service
 
-**Save as:** `public/images/site/facilities/fb-mockup-lab.jpg` · **Aspect:** 3:2
+**Save as:** `public/images/site/facilities/fb-mockup-lab.png` · **Aspect:** 3:2
 
 ```text
 A quiet, unoccupied fine-dining training lab in a Malaysian vocational college,
@@ -120,7 +130,7 @@ food, no clutter
 
 ### 2 · Lecture Room — 25 seats
 
-**Save as:** `public/images/site/facilities/lecture-room.jpg` · **Aspect:** 3:2
+**Save as:** `public/images/site/facilities/lecture-room.png` · **Aspect:** 3:2
 
 ```text
 A clean, unoccupied 25-seat training classroom in a Malaysian vocational
@@ -134,7 +144,7 @@ no people, no text, no logos, no posters, no fake certificates, no clutter
 
 ### 3 · Computer Training Lab — 20 PCs
 
-**Save as:** `public/images/site/facilities/computer-lab.jpg` · **Aspect:** 3:2
+**Save as:** `public/images/site/facilities/computer-lab.png` · **Aspect:** 3:2
 
 ```text
 A clean, unoccupied computer training lab in a Malaysian vocational college,
@@ -152,7 +162,7 @@ no browser windows, no clutter
 
 ### 4 · Resource Room — quiet study
 
-**Save as:** `public/images/site/facilities/resource-room.jpg` · **Aspect:** 3:2
+**Save as:** `public/images/site/facilities/resource-room.png` · **Aspect:** 3:2
 
 ```text
 A quiet, unoccupied resource room in a Malaysian training centre, low wooden
@@ -164,7 +174,7 @@ verticals, no people, no readable book titles, no text, no logos, no clutter
 
 ### 5 · Surau — prayer space
 
-**Save as:** `public/images/site/facilities/surau.jpg` · **Aspect:** 3:2
+**Save as:** `public/images/site/facilities/surau.png` · **Aspect:** 3:2
 
 ```text
 A simple, clean surau in a Malaysian training centre, muted green carpet,
@@ -176,7 +186,7 @@ no calligraphy, no text, no logos, no clutter, respectful and quiet
 
 ### 6 · Discussion Area — group work
 
-**Save as:** `public/images/site/facilities/discussion-area.jpg` · **Aspect:** 3:2
+**Save as:** `public/images/site/facilities/discussion-area.png` · **Aspect:** 3:2
 
 ```text
 A small, unoccupied discussion area in a Malaysian training centre, two round
@@ -193,7 +203,7 @@ placeholder. Replace it with the supplied plan, exported at 1600 × 1000 JPG.
 
 ### 8 · Optional PPA assessment scene
 
-**Save as:** `public/images/site/ppa-assessment.jpg` · **Aspect:** 3:2
+**Save as:** `public/images/site/facilities/ppa-assessment.png` · **Aspect:** 3:2
 **Status:** optional. Do not use if the faces look synthetic.
 
 ```text
@@ -212,7 +222,195 @@ Use the client's actual photo and keep the sign readable.
 
 ---
 
-## 5. Alt text
+## 5. Page hero backgrounds (dedicated 16:9 variants)
+
+The current mockup uses the facility images as page-hero backgrounds. These are the dedicated 16:9 variants for the next review. Keep the left third quiet for the overlay and headline.
+
+| Page | Save as | Aspect | Current stand-in |
+| --- | --- | --- | --- |
+| Programmes | `public/images/site/heroes/programmes.png` | 16:9 | `heroes/programmes.webp` |
+| PPA-PPT | `public/images/site/heroes/ppa.png` | 16:9 | `heroes/ppa.webp` |
+| About | `public/images/site/heroes/about.png` | 16:9 | `heroes/about.webp` |
+| Facilities | `public/images/site/heroes/facilities.png` | 16:9 | `heroes/facilities.webp` |
+| Events | `public/images/site/heroes/events.png` | 16:9 | `heroes/events.webp` |
+| Accreditation | `public/images/site/heroes/accreditation.png` | 16:9 | `heroes/accreditation.webp` |
+| Employers | `public/images/site/heroes/employers.png` | 16:9 | `heroes/employers.webp` |
+| Contact | `public/images/site/heroes/contact.png` | 16:9 | `heroes/contact.webp` |
+| Programme — F&B | `public/images/site/heroes/programme-fnb.png` | 16:9 | `heroes/programme-fnb.webp` |
+| Programme — IT | `public/images/site/heroes/programme-it.png` | 16:9 | `heroes/programme-it.webp` |
+| Home portrait | `public/images/site/heroes/home-portrait.png` | 4:5 | `heroes/home-portrait.webp` |
+
+Each page reads the matching `heroes/*.webp`. Save the generated PNG, run the
+conversion script, and the page updates without code changes. The current
+`heroes/*.webp` files are copies of the facility images for the first mockup.
+
+Shared suffix for every hero:
+
+```text
+wide cinematic editorial photograph, the subject sits in the right two-thirds,
+the left third is quiet negative space for a dark overlay and headline, warm
+Malaysian daylight, cream walls, warm wood, small orange accent, realistic
+materials, straight verticals, natural colour, fine film grain, no text, no
+letters, no logos, no signage, no watermark, no fake UI, no people looking at
+the camera, no uncanny faces, no HDR, no oversaturation, no CGI
+```
+
+### 5.1 Programmes hero
+
+**Save as:** `public/images/site/heroes/programmes.png` · **Aspect:** 16:9
+
+```text
+A wide view across a quiet F&B training lab toward a computer training bench,
+fine-dining tables with white linen and glassware in the foreground right, a
+clean computer workstation and network rack in the far right background, cream
+walls, warm wood, soft daylight from the left, one orange folder on a table,
+the left third is empty wall and light for a dark overlay and headline,
+wide cinematic editorial photograph, realistic materials, straight verticals,
+natural colour, fine film grain, no text, no letters, no logos, no signage,
+no people, no fake UI, no HDR, no CGI
+```
+
+### 5.2 PPA-PPT hero
+
+**Save as:** `public/images/site/heroes/ppa.png` · **Aspect:** 16:9
+
+```text
+A calm assessment table in a Malaysian training centre, an assessor's hands
+holding a plain clipboard with a blank checklist on the right, a candidate's
+hands resting on the table, a folded orange folder, a glass of water, soft
+daylight from the left, the left third is quiet table and wall for a dark
+overlay, documentary editorial photography, shallow depth of field, faces out
+of frame, no readable text, no logos, no certificates, no fake documents,
+natural skin tones, realistic hands, no HDR, no CGI
+```
+
+### 5.3 About hero
+
+**Save as:** `public/images/site/heroes/about.png` · **Aspect:** 16:9
+
+```text
+A wide view of a small group of students in a Malaysian training centre,
+seen from behind and from the side, walking through a bright corridor toward a
+classroom, cream walls, warm wood, one orange folder, soft daylight, the left
+third is quiet wall and light for a dark overlay, documentary editorial
+photography, natural colour, fine grain, no faces looking at the camera,
+no text, no logos, no signage, no HDR, no CGI
+```
+
+### 5.4 Facilities hero
+
+**Save as:** `public/images/site/heroes/facilities.png` · **Aspect:** 16:9
+
+```text
+A wide view of a complete fine-dining training lab, four tables with white
+linen, glassware and folded napkins on the right, a service station with a
+coffee pot and plates, cream walls, warm oak sideboard, one folded orange
+service cloth, soft daylight from the left, the left third is quiet wall and
+light for a dark overlay, architectural editorial photography, straight
+verticals, natural materials, no people, no text, no logos, no fake food,
+no HDR, no CGI
+```
+
+### 5.5 Events hero
+
+**Save as:** `public/images/site/heroes/events.png` · **Aspect:** 16:9
+
+```text
+A wide view of a clean 25-seat training classroom, rows of simple desks and
+chairs on the right, a blank projector screen and blank whiteboard, cream
+walls, warm wood desk edges, soft daylight through vertical blinds, one orange
+folder on the front desk, the left third is quiet wall and light for a dark
+overlay, architectural editorial photography, straight verticals, no people,
+no text, no logos, no posters, no HDR, no CGI
+```
+
+### 5.6 Accreditation hero
+
+**Save as:** `public/images/site/heroes/accreditation.png` · **Aspect:** 16:9
+
+```text
+A quiet records desk in a Malaysian training centre, a neat stack of plain
+document folders and a closed certificate folder on the right, a simple brass
+paperweight, warm wood desk, cream wall, soft daylight from the left, the left
+third is quiet wall and light for a dark overlay, editorial still life,
+shallow depth of field, no readable text, no logos, no seals, no certificates
+facing the camera, no people, no HDR, no CGI
+```
+
+### 5.7 Employers hero
+
+**Save as:** `public/images/site/heroes/employers.png` · **Aspect:** 16:9
+
+```text
+A wide view of a small discussion area in a Malaysian training centre, two
+round tables with four chairs on the right, a blank whiteboard, a low shelf
+with plain folders, one orange chair, cream walls, soft daylight from the
+left, the left third is quiet wall and light for a dark overlay, architectural
+editorial photography, straight verticals, no people, no text, no logos,
+no HDR, no CGI
+```
+
+### 5.8 Contact hero
+
+**Save as:** `public/images/site/heroes/contact.png` · **Aspect:** 16:9
+
+```text
+A wide view of the entrance area of a small Malaysian training centre, a
+simple reception desk with a plain folder and a glass of water on the right,
+warm wood, cream walls, a glimpse of a classroom corridor, soft daylight,
+the left third is quiet wall and light for a dark overlay, editorial
+architectural photography, no people, no text, no logos, no signage, no HDR,
+no CGI
+```
+
+### 5.9 Home portrait (optional)
+
+**Save as:** `public/images/site/heroes/home-portrait.png` · **Aspect:** 4:5
+
+```text
+A portrait of a young Malaysian hospitality student in a clean service uniform,
+standing in a bright training centre, holding a plain black folder, calm
+expression, three-quarter view, soft window light, warm paper and wood
+background, small orange detail on the uniform, editorial portrait photography,
+85mm lens, natural skin tones, no text, no logos, no name badge, no HDR, no
+CGI, no plastic skin
+```
+
+The current mockup uses the real brochure portrait. Only replace it if the generated portrait is clearly better; a real photo beats a synthetic face.
+
+### 5.10 Programme detail — F&B
+
+**Save as:** `public/images/site/heroes/programme-fnb.png` · **Aspect:** 16:9
+
+```text
+A wide view of a complete fine-dining training lab in a Malaysian vocational
+college, four tables with white linen, polished glassware, folded white napkins
+and simple silver cutlery on the right, a service station with a coffee pot and
+stacked plates, warm oak sideboard, cream walls, one folded orange service cloth,
+soft daylight from the left, the left third is quiet wall and light for a dark
+overlay, wide cinematic editorial photograph, realistic materials, straight
+verticals, natural colour, fine film grain, no people, no text, no logos,
+no signage, no fake food, no HDR, no CGI
+```
+
+### 5.11 Programme detail — IT
+
+**Save as:** `public/images/site/heroes/programme-it.png` · **Aspect:** 16:9
+
+```text
+A wide view of a clean computer training lab in a Malaysian vocational college,
+four rows of five desktop PCs with blank dark monitors and simple keyboards on
+the right, light grey desks, structured cabling neatly routed under the desks,
+a wall-mounted network switch and a small desktop server on a rack shelf, cream
+walls, soft daylight from the left, one orange cable tie detail, the left third
+is quiet wall and light for a dark overlay, wide cinematic editorial photograph,
+straight verticals, natural colour, fine film grain, no people, no text, no
+logos, no fake software UI, no desktop icons, no browser windows, no HDR, no CGI
+```
+
+---
+
+## 6. Alt text
 
 Write alt text from the final image, not from the prompt. Suggested:
 
@@ -222,27 +420,29 @@ Write alt text from the final image, not from the prompt. Suggested:
 - Resource Room: “A quiet resource room with bookshelves, study tables and a noticeboard.”
 - Surau: “A simple, clean surau with a muted green carpet and a plain qiblah niche.”
 - Discussion Area: “A small discussion area with round tables, chairs and natural light.”
+- Programme F&B: “Fine-dining training tables set with white linen and glassware, with a service station behind.”
+- Programme IT: “A computer training lab with rows of blank desktop monitors, structured cabling and a network rack.”
 
 If the image is decorative, use `alt=""` and say so in the page.
 
 ---
 
-## 6. Wiring
+## 7. Wiring
 
 The facilities page reads the filenames from `app/data/facilities.ts`.
-Overwrite the placeholder JPG with the generated/actual JPG using the same name.
+Overwrite the placeholder PNG with the generated/actual PNG using the same name (floor plan stays JPG until replaced).
 No code change is needed.
 
 Current placeholders:
 
 ```text
 public/images/site/facilities/
-  fb-mockup-lab.jpg
-  lecture-room.jpg
-  computer-lab.jpg
-  resource-room.jpg
-  surau.jpg
-  discussion-area.jpg
+  fb-mockup-lab.png  -> fb-mockup-lab.webp
+  lecture-room.png  -> lecture-room.webp
+  computer-lab.png  -> computer-lab.webp
+  resource-room.png -> resource-room.webp
+  surau.png         -> surau.webp
+  discussion-area.png -> discussion-area.webp
   floor-plan.jpg
 ```
 
@@ -262,18 +462,18 @@ After replacing, run the site and check:
 
 ---
 
-## 7. Budget
+## 8. Budget
 
 | Slot | Count | Target |
 | --- | --- | --- |
-| Facility cards | 6 | 1200 × 800 JPG, ≤ 180 KB each |
-| Floor plan | 1 | 1600 × 1000 JPG, ≤ 250 KB |
-| Optional PPA | 1 | 1200 × 800 JPG, ≤ 180 KB |
+| Facility cards | 6 | 1200 × 800 PNG, ≤ 180 KB each |
+| Floor plan | 1 | 1600 × 1000 PNG master; WebP ≤ 250 KB for production |
+| Optional PPA | 1 | 1200 × 800 PNG, ≤ 180 KB |
 | First load | — | Only the page hero; facility cards lazy-load |
 
 ---
 
-## 8. Do not generate
+## 9. Do not generate
 
 - Accreditation certificates or approval letters.
 - The MERIT logo, partner logos or any wordmark.
@@ -284,3 +484,8 @@ After replacing, run the site and check:
 - Any document with readable text.
 
 Those must be real, supplied assets.
+
+
+
+
+

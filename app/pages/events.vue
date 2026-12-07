@@ -58,11 +58,15 @@ useSeoMeta({
 
 <template>
   <div>
-    <div class="site-container page-head">
-      <p class="eyebrow">{{ copy.eyebrow }}</p>
-      <h1>{{ copy.title }}</h1>
-      <p>{{ copy.lede }}</p>
-    </div>
+    <AppPageHero
+      :eyebrow="copy.eyebrow"
+      :title="copy.title"
+      :lede="copy.lede"
+      image="/images/site/heroes/events.webp"
+      :image-alt="locale === 'bm' ? 'Bilik kuliah dengan meja dan skrin projektor' : 'A lecture room with desks and a projector screen'"
+      :cta-label="copy.assessmentCta"
+      cta-href="https://wa.me/60125074241"
+    />
 
     <section class="section section--tight">
       <div class="site-container">
@@ -128,3 +132,5 @@ useSeoMeta({
     </section>
   </div>
 </template>
+
+

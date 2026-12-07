@@ -612,20 +612,21 @@ A small, deliberate palette. No gradients.
 
 | Token | Hex | Use |
 |---|---|---|
-| Paper | `#F4EFE6` | Page background, warm off-white |
+| Paper | `#FAF6EF` | Page background, warm white |
+| Paper 2 | `#F1E2D6` | Secondary sections, warm terracotta tint |
 | Ink | `#151A1E` | Body text, dark sections |
 | Brand Orange | `#F05822` | Logo, rules, selected states |
 | Display Orange | `#E04E1C` | Large display type on paper |
 | Action Orange | `#C2461B` | Buttons and small text at 4.5:1 |
-| Pine | `#123D35` | Secondary sections (RPEL, employer) |
-| Clay | `#C9BFB2` | Borders, dividers, muted labels |
+| Deep espresso | `#2A1814` | Secondary sections (RPEL, employer) |
+| Clay | `#D5C2B2` | Borders, dividers, muted labels |
 | White | `#FFFFFF` | Cards only when needed |
 
 Rules:
 
 - Orange is an accent, not a surface. Do not fill half the page with it.
 - Primary CTA: ink background, paper text. Secondary CTA: 1 px ink border, transparent. Orange for the one action you want repeated (WhatsApp / apply).
-- Check every orange-on-paper combination; `#F05822` on `#F4EFE6` is 2.99:1, so use `#C2461B` for action/small text and `#E04E1C` for large display type.
+- Check every orange-on-paper combination; `#F05822` on `#FAF6EF` is 2.99:1, so use `#C2461B` for action/small text and `#E04E1C` for large display type.
 - No stock Tailwind colours in components. Define tokens in one place.
 
 ### 12.5 Layout and spacing
@@ -895,5 +896,6 @@ Then build the home page and one programme detail page as the first vertical sli
 ---
 
 *This audit was produced from the local source, the rendered site, the official AI Slop Checker result, Lighthouse, and a manual review of every route. The score is a tool, not a verdict. The verdict is that the current site is not yet a credible digital front door for a JPK-accredited training centre.*
+
 
 

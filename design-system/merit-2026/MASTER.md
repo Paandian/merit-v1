@@ -1,6 +1,7 @@
 # Merit Skills Academy — Design System 2026
 
-**Status:** active. This file supersedes the older `design-system/merit-*` folders.
+**Status:** the default site now runs the **Aboard adaptation**. This file documents the earlier editorial system, which remains available at `?theme=editorial` and is archived at `archive/current-design-pre-aboard-2026-12-07/`.
+**Active Aboard rules:** [`ABOARD-ADAPTATION.md`](ABOARD-ADAPTATION.md).
 **Implementation:** `app/assets/css/main.css` and `nuxt.config.ts`.
 **Brand assets:** `public/images/brand/`.
 
@@ -35,22 +36,23 @@ Rules:
 | Brand orange | `#F05822` | Logo, rules, selected states |
 | Display orange | `#E04E1C` | Large display type on paper |
 | Action orange | `#C2461B` | Buttons, links, small text that needs 4.5:1 |
-| Paper | `#F4EFE6` | Page background |
-| Paper 2 | `#EAE3D6` | Secondary sections |
+| Paper | `#FAF6EF` | Page background |
+| Paper 2 | `#F1E2D6` | Secondary sections, warm terracotta tint |
 | Ink | `#151A1E` | Body text, dark surfaces |
-| Pine | `#123D35` | PPA-PPT / employer sections |
-| Clay | `#C9BFB2` | Borders and muted rules |
-| Muted | `#5F584F` | Secondary copy on paper |
-| On dark | `#F4EFE6` | Text on ink/pine |
+| Deep espresso | `#2A1814` | PPA-PPT / employer sections |
+| Clay | `#D5C2B2` | Borders and muted rules |
+| Muted | `#5A534B` | Secondary copy on paper |
+| On dark | `#FAF6EF` | Text on ink/deep |
 | Accent text | `#A83310` (light) / `#F47A4A` (dark) | Small accent text |
-| Dark surface | `#151A1E` (light) / `#0A0908` (dark) | Header, top bar, footer, dark sections |
+| Dark surface | `#1A1310` (light) / `#17110E` (dark) | Header, top bar, footer, dark sections |
 
 Rules:
 
 - `#F05822` is the brand colour. Use it for large type, the logo and accents.
 - `#C2461B` is the **action** orange. Use it when white text must pass 4.5:1.
 - Never use stock Tailwind `orange-600`, `blue-900`, `slate-*` etc. in new components.
-- No gradients. No glow. No purple.
+- No decorative gradients. No glow. No purple.
+- A functional dark scrim over a hero photograph is allowed for text contrast; it is not a decorative gradient.
 - Do not put small orange text on paper. Use `--accent-text` or ink.
 - The logo is exempt from text-contrast rules; it is a mark.
 
@@ -104,6 +106,14 @@ Use the scale. Do not invent `mt-[37px]`.
 - One orange CTA: "Check eligibility".
 - No dropdown menus in v1. Use the programme index filters.
 
+### Page hero
+
+- Half-screen image band: `min-height: clamp(440px, 58vh, 640px)`.
+- Image fills the band; dark overlay from the left; text and CTA sit on the left.
+- One eyebrow, one `h1`, one short lede, one primary CTA. No carousel.
+- The image is confined to the hero; the section below starts on paper.
+- Use `heroes/*.webp`. The current facility images are stand-ins until the dedicated page-hero prompts are generated.
+
 ### Footer
 
 - Dark surface (`--dark-surface`), on-dark text.
@@ -118,8 +128,8 @@ Use the scale. Do not invent `mt-[37px]`.
 | `.btn--primary` | Ink background, paper text; default action |
 | `.btn--orange` | Action orange, white text; main conversion |
 | `.btn--ghost` | 1 px border, transparent; secondary |
-| `.btn--light` | Paper background, dark text; on pine |
-| `.btn--outline-light` | Paper outline; on pine |
+| `.btn--light` | Paper background, dark text; on deep |
+| `.btn--outline-light` | Paper outline; on deep |
 
 No hover lift, no scale. Change colour/border only.
 
@@ -163,6 +173,8 @@ No hover lift, no scale. Change colour/border only.
 - Compression: AVIF/WebP, 1600 px and 800 px, lazy-load below the fold.
 - Alt text describes the scene, not the marketing idea.
 
+Page heroes are 16:9 with the subject on the right and the left third quiet for the overlay and headline. The home portrait is 4:5. The current page heroes use the facility images as stand-ins; dedicated slots are in `public/images/site/heroes/`.
+
 The ComfyUI prompt pack is in `resources/design/prompt-templates/MSA-IMAGE-PROMPTS.md` and the image slots are in `public/images/site/`.
 
 ---
@@ -204,10 +216,10 @@ When you send it, we will:
 2. Replace its colour tokens with:
    - brand orange `#F05822`
    - action orange `#C2461B`
-   - paper `#F4EFE6`
+   - paper `#FAF6EF`
    - ink `#151A1E`
-   - pine `#123D35`
-   - clay `#C9BFB2`
+   - deep espresso `#2A1814`
+   - clay `#D5C2B2`
 3. Remove gradients, glows, neon, purple/blue tech palettes and stock Tailwind colours.
 4. Check every text/background pair at 4.5:1.
 5. Keep the official logo and wordmark artwork untouched.
@@ -245,4 +257,6 @@ If a DESIGN.md's identity depends on a colour that fights the brand, we keep its
 | `public/images/accreditation/` | Document thumbnails (blurred for public) |
 | `resources/design/prompt-templates/MSA-IMAGE-PROMPTS.md` | ComfyUI prompt pack |
 | `doc/website-audit-2026-12.md` | Audit and rationale |
+
+
 

@@ -34,7 +34,7 @@ export const facilities: Facility[] = [
       { en: 'Order handling, billing and cashiering', bm: 'Pengendalian pesanan, bil dan juruwang' },
       { en: 'Used for F&B Service Operation, Level 2', bm: 'Digunakan untuk Operasi Servis F&B, Tahap 2' },
     ],
-    image: '/images/site/facilities/fb-mockup-lab.jpg',
+    image: '/images/site/facilities/fb-mockup-lab.webp',
     imageAlt: {
       en: 'Fine-dining tables set with white linen, glassware and folded napkins in the F&B mockup lab',
       bm: 'Meja fine-dining dengan linen putih, gelas dan napkin berlipat di makmal mockup F&B',
@@ -62,7 +62,7 @@ export const facilities: Facility[] = [
       { en: 'Whiteboard and teaching wall', bm: 'Papan putih dan dinding pengajaran' },
       { en: 'Natural light and air-conditioning', bm: 'Cahaya semula jadi dan penghawa dingin' },
     ],
-    image: '/images/site/facilities/lecture-room.jpg',
+    image: '/images/site/facilities/lecture-room.webp',
     imageAlt: {
       en: 'A 25-seat training classroom with desks, chairs, projector screen and whiteboard',
       bm: 'Bilik kuliah latihan 25 tempat duduk dengan meja, kerusi, skrin projektor dan papan putih',
@@ -90,7 +90,7 @@ export const facilities: Facility[] = [
       { en: 'Desktop server for lab exercises', bm: 'Pelayan desktop untuk latihan makmal' },
       { en: 'Used for computer systems training and assessment', bm: 'Digunakan untuk latihan dan penilaian sistem komputer' },
     ],
-    image: '/images/site/facilities/computer-lab.jpg',
+    image: '/images/site/facilities/computer-lab.webp',
     imageAlt: {
       en: 'A computer training lab with rows of Windows 11 desktops, structured cabling and a network rack',
       bm: 'Makmal latihan komputer dengan barisan desktop Windows 11, kabel berstruktur dan rak rangkaian',
@@ -117,7 +117,7 @@ export const facilities: Facility[] = [
       { en: 'Study tables', bm: 'Meja belajar' },
       { en: 'Quiet individual work', bm: 'Kerja individu yang tenang' },
     ],
-    image: '/images/site/facilities/resource-room.jpg',
+    image: '/images/site/facilities/resource-room.webp',
     imageAlt: {
       en: 'A resource room with bookshelves, study tables and quiet reading space',
       bm: 'Bilik sumber dengan rak buku, meja belajar dan ruang membaca yang tenang',
@@ -144,7 +144,7 @@ export const facilities: Facility[] = [
       { en: 'Ablution area', bm: 'Ruang wuduk' },
       { en: 'Separate from teaching rooms', bm: 'Berasingan daripada bilik pengajaran' },
     ],
-    image: '/images/site/facilities/surau.jpg',
+    image: '/images/site/facilities/surau.webp',
     imageAlt: {
       en: 'A simple, clean surau with prayer mats and a qiblah wall',
       bm: 'Surau yang ringkas dan bersih dengan sejadah dan dinding kiblat',
@@ -171,7 +171,7 @@ export const facilities: Facility[] = [
       { en: 'Near the classrooms and resource room', bm: 'Berhampiran bilik kuliah dan bilik sumber' },
       { en: 'Informal study and briefing space', bm: 'Ruang belajar dan taklimat tidak formal' },
     ],
-    image: '/images/site/facilities/discussion-area.jpg',
+    image: '/images/site/facilities/discussion-area.webp',
     imageAlt: {
       en: 'A small discussion area with tables, chairs and natural light',
       bm: 'Ruang perbincangan kecil dengan meja, kerusi dan cahaya semula jadi',
@@ -181,4 +181,6 @@ export const facilities: Facility[] = [
 ]
 
 export const featuredFacilities = facilities.filter((facility) => facility.featured)
+
+
 

@@ -16,7 +16,7 @@ export default defineNuxtConfig({
           content:
             'JPK-accredited training centre L02145 in Skudai, Johor. F&B service, supervision, computer systems and PPA-PPT assessment.',
         },
-        { name: 'theme-color', content: '#F4EFE6' },
+        { name: 'theme-color', content: '#FAF6EF' },
         { property: 'og:type', content: 'website' },
         { name: 'twitter:card', content: 'summary_large_image' },
       ],
@@ -27,7 +27,7 @@ export default defineNuxtConfig({
         { rel: 'preconnect', href: 'https://fonts.gstatic.com', crossorigin: '' },
         {
           rel: 'stylesheet',
-          href: 'https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&display=swap',
+          href: 'https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&family=Fraunces:opsz,wght@9..144,300;9..144,400;9..144,500;9..144,600&family=IBM+Plex+Mono:wght@400;500&family=Work+Sans:wght@400;500&display=swap',
         },
       ],
     },
@@ -44,10 +44,10 @@ export default defineNuxtConfig({
       theme: {
         extend: {
           colors: {
-            paper: '#F4EFE6',
+            paper: '#FAF6EF',
             ink: '#151A1E',
-            pine: '#123D35',
-            clay: '#C9BFB2',
+            deep: '#2A1814',
+            clay: '#D5C2B2',
             orange: {
               DEFAULT: '#F05822',
               strong: '#C2461B',
@@ -55,7 +55,7 @@ export default defineNuxtConfig({
             merit: {
               orange: '#F05822',
               blue: '#151A1E',
-              light: '#F4EFE6',
+              light: '#FAF6EF',
               accent: '#F05822',
             },
           },
@@ -75,3 +75,6 @@ export default defineNuxtConfig({
     },
   },
 })
+
+
+

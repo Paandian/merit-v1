@@ -17,7 +17,7 @@ const levelLabel = (programme) =>
 <template>
   <section class="section section--paper-2">
     <div class="site-container">
-      <div class="section-head">
+      <div v-reveal class="section-head">
         <div>
           <p class="eyebrow">{{ content.programmes.eyebrow }}</p>
           <h2 class="section-title">{{ content.programmes.title }}</h2>
@@ -69,3 +69,4 @@ const levelLabel = (programme) =>
     </div>
   </section>
 </template>
+

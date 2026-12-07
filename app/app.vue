@@ -4,6 +4,8 @@ import { legacyTranslations } from '~/data/legacy-translations'
 const colorMode = useColorMode()
 const route = useRoute()
 const locale = ref('en')
+const isEditorial = computed(() => route.query.theme === 'editorial')
+const isAboard = computed(() => !isEditorial.value)
 
 const t = (key) => legacyTranslations[locale.value]?.[key] || key
 
@@ -40,6 +42,11 @@ useHead({
       href: computed(() => `https://merit.edu.my${route.path}`),
     },
   ],
+  meta: computed(() =>
+    isEditorial.value
+      ? [{ name: 'robots', content: 'noindex, nofollow' }]
+      : [],
+  ),
   script: [
     {
       type: 'application/ld+json',
@@ -91,7 +98,7 @@ provide('toggleTheme', toggleTheme)
 </script>
 
 <template>
-  <div class="app-shell">
+  <div class="app-shell" :class="{ 'theme-aboard': isAboard }">
     <a class="skip-link" href="#main">Skip to content</a>
     <AppTopBar />
     <AppHeader />

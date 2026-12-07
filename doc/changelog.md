@@ -1,5 +1,63 @@
 # Changelog - Merit Skills Academy
 
+## [2026-12-07] - Aboard becomes the default; motion and spacing pass
+
+### Changed
+- Aboard is now the default theme at `/v1/`. The editorial design is available at `/v1/?theme=editorial` (noindex).
+- Body copy switched from IBM Plex Mono to **Work Sans 16px / 1.65**. Mono is now reserved for eyebrows, programme codes, metadata and form labels. This resolves the long-page readability problem.
+- Pathway and programme-row hover bands now extend into the container gutter with a pseudo-element, so text stays aligned with the section heading instead of being indented.
+
+### Added
+- Condensing header: the floating nav pill shrinks from 70px to 60px and moves from 12px to 8px on scroll, with a 300ms transition; the logo steps from 44px to 36px.
+- Hero entrance sequence: eyebrow, title, lede and actions rise in order; hero image fades and settles. Page heroes use the same sequence.
+- Softer on-scroll reveal (`scaleY(0.985)`, 700ms) with the existing stagger delays.
+- `prefers-reduced-motion` turns all entrance and reveal motion off.
+- New generated masters and WebP derivatives: `programme-fnb`, `programme-it`, refreshed `surau`.
+
+### Verified
+- Lighthouse 100/100/100 on home and facilities.
+- 390px iframe check: no horizontal overflow.
+- New programme heroes and surau image serve with 200 responses.
+
+## [2026-12-07] - Aboard preview, hero conversion fix and current-design archive
+
+### Added
+- `design-system/merit-2026/ABOARD-ADAPTATION.md` — advice and token mapping for the Aboard style reference.
+- Aboard theme preview at `/v1/?theme=aboard`: bone/linen/ember/warm-graphite palette, Fraunces 300 headings, IBM Plex Mono body, Work Sans UI, floating pill nav, pill buttons, 12px cards.
+- `archive/current-design-pre-aboard-2026-12-07/` — source + screenshots of the editorial design before Aboard.
+- `programme-fnb.png` and `programme-it.png` prompts in `MSA-IMAGE-PROMPTS.md` (section 5.10 / 5.11).
+- `public/images/site/heroes/convert-generated.ps1` — the converter now works from the heroes folder.
+
+### Fixed
+- The conversion script previously looked for `public/public/...` when run from `public/images/site/heroes`; it now walks up to `package.json` and converts both facilities and heroes. Your new hero PNGs produced `.webp` files.
+- Home hero now uses the generated `home-portrait.webp`.
+- Page heroes use the generated `heroes/*.webp` set.
+- Theme preview is `noindex, nofollow`.
+
+### Note
+- Aboard is currently a **preview skin**, not the default. The current editorial design remains at `/v1/` and is archived. The full structural Aboard changes (full-bleed home hero, sidebar labels) are listed in the adaptation doc and wait for approval.
+
+## [2026-12-07] - Mockup pass 2: page heroes, palette and generated images
+
+### Added
+- `AppPageHero.vue`: half-screen image hero with a dark overlay, eyebrow, title, description and CTA. Used on programmes, PPA-PPT, facilities, events, about, accreditation, employers and contact.
+- `public/images/site/heroes/` stand-in images and dedicated hero paths for the next generated set.
+- `resources/design/prompt-templates/convert-generated.ps1` — PNG master → WebP conversion.
+- Home hero now reads `heroes/home-portrait.webp`; the current file is a converted brochure stand-in.
+- Prompt pack expanded with page-hero prompts, home portrait prompt and PNG→WebP wiring.
+
+### Changed
+- Palette moved away from cream + green: paper `#FAF6EF`, secondary `#F1E2D6` (terracotta tint), deep section `#2A1814` (espresso), clay `#D5C2B2`.
+- PPA/employer section class changed from `section--pine` to `section--deep`.
+- Facility cards now use the generated PNG masters; the site reads WebP derivatives.
+- Home campus block now uses the generated lecture-room and F&B lab images.
+- Page heroes currently use generated facility stand-ins; the prompt pack lists the dedicated 16:9 replacements.
+
+### Fixed
+- Dynamic facility and accreditation image URLs now respect the `/v1/` base path through `useAsset()`.
+- Facilities page no longer repeats the student group image after the hero.
+- Lighthouse remains 100 / 100 / 100 on home (light and dark), facilities, events and accreditation.
+
 ## [2026-12-07] - Brand, design system, facilities and content pass
 
 ### Added

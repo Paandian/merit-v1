@@ -11,12 +11,17 @@ export default defineNuxtPlugin((nuxtApp) => {
         el.style.transitionDelay = `${binding.value.delay}ms`
       }
 
-      const observer = new IntersectionObserver(
+      let observer: IntersectionObserver
+      const show = () => {
+        el.classList.add('is-visible')
+        observer?.unobserve(el)
+      }
+
+      observer = new IntersectionObserver(
         (entries) => {
           entries.forEach((entry) => {
             if (entry.isIntersecting) {
-              el.classList.add('is-visible')
-              observer.unobserve(el)
+              show()
             }
           })
         },
@@ -24,6 +29,15 @@ export default defineNuxtPlugin((nuxtApp) => {
       )
 
       observer.observe(el)
+
+      // Elements already in view should not wait for the observer's first tick.
+      requestAnimationFrame(() => {
+        const rect = el.getBoundingClientRect()
+        if (rect.top < window.innerHeight && rect.bottom > 0) {
+          show()
+        }
+      })
+
       ;(el as HTMLElement & { _revealObserver?: IntersectionObserver })._revealObserver = observer
     },
     unmounted(el: HTMLElement & { _revealObserver?: IntersectionObserver }) {

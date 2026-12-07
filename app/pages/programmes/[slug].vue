@@ -27,6 +27,11 @@ const interestFor = () => {
   return 'ppa-fnb'
 }
 
+const heroImage =
+  programme.sector === 'it'
+    ? '/images/site/heroes/programme-it.webp'
+    : '/images/site/heroes/programme-fnb.webp'
+
 const related = programmes
   .filter((item) => item.sector === programme.sector && item.slug !== programme.slug)
   .slice(0, 3)
@@ -62,12 +67,15 @@ useHead({
 
 <template>
   <div>
-    <div class="site-container page-head">
-      <NuxtLink to="/programmes" class="text-link mb-6">{{ locale === 'bm' ? 'Semua program' : 'All programmes' }} <span aria-hidden="true">→</span></NuxtLink>
-      <p class="eyebrow">{{ localize(programme.sectorLabel) }} · {{ programme.code }}</p>
-      <h1>{{ localize(programme.title) }}</h1>
-      <p>{{ localize(programme.summary) }}</p>
-    </div>
+    <AppPageHero
+      :eyebrow="`${localize(programme.sectorLabel)} · ${programme.code}`"
+      :title="localize(programme.title)"
+      :lede="localize(programme.summary)"
+      :image="heroImage"
+      :image-alt="localize(programme.title)"
+      :cta-label="locale === 'bm' ? 'Tanya tentang program ini' : 'Enquire about this programme'"
+      :cta-to="`/contact?interest=${interestFor()}#enquiry`"
+    />
 
     <section class="section section--tight">
       <div class="site-container detail-grid">
@@ -167,3 +175,4 @@ useHead({
     </section>
   </div>
 </template>
+

@@ -2,6 +2,7 @@
 const content = useSiteContent()
 const route = useRoute()
 const isOpen = ref(false)
+const isScrolled = ref(false)
 const menuPanel = ref<HTMLElement | null>(null)
 
 const navItems = computed(() => [
@@ -31,6 +32,10 @@ const onKeydown = (event) => {
   }
 }
 
+const onScroll = () => {
+  isScrolled.value = window.scrollY > 32
+}
+
 watch(isOpen, (open) => {
   if (process.client) {
     document.body.style.overflow = open ? 'hidden' : ''
@@ -44,10 +49,13 @@ watch(
 
 onMounted(() => {
   window.addEventListener('keydown', onKeydown)
+  window.addEventListener('scroll', onScroll, { passive: true })
+  onScroll()
 })
 
 onUnmounted(() => {
   window.removeEventListener('keydown', onKeydown)
+  window.removeEventListener('scroll', onScroll)
   if (process.client) {
     document.body.style.overflow = ''
   }
@@ -55,7 +63,7 @@ onUnmounted(() => {
 </script>
 
 <template>
-  <header class="site-header">
+  <header class="site-header" :class="{ 'is-scrolled': isScrolled }">
     <div class="site-container site-header__inner">
       <NuxtLink to="/" class="brand" @click="closeMenu">
         <img
