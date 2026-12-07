@@ -15,7 +15,7 @@ const levelLabel = (programme) =>
 </script>
 
 <template>
-  <section class="section section--paper-2">
+  <section class="section section--paper-2" data-label="02 / Programmes">
     <div class="site-container">
       <div v-reveal class="section-head">
         <div>

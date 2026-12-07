@@ -3,7 +3,7 @@ const content = useSiteContent()
 </script>
 
 <template>
-  <section class="section">
+  <section class="section" data-label="06 / About">
     <div class="site-container about-grid">
       <div v-reveal>
         <p class="eyebrow">{{ content.about.eyebrow }}</p>

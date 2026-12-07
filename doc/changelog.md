@@ -1,14 +1,53 @@
 # Changelog - Merit Skills Academy
 
+## [2026-12-07] - Full-bleed home hero approved and made default
+
+### Changed
+- The full-bleed home hero and vertical section labels are now the default home, not a preview. The `?preview=structural` flag is gone.
+- The hero image slot is centralised in `app/data/home-hero.ts` so the chosen generated image can be swapped in one line.
+- Home hero is edge-to-edge with no rounded corners, warm-black overlay, proof strip over the image and a caption chip.
+
+### Added
+- Three full-bleed home-hero prompts in `MSA-IMAGE-PROMPTS.md`: 5.12 service in motion, 5.13 network hands-on, 5.14 assessment in focus.
+- Alt text entries for the three options.
+- Wiring note for `app/data/home-hero.ts`.
+
+### Documentation
+- `doc/HANDOFF-2026-12-07.md` — complete project state, decisions, pending facts and next steps.
+- Aboard adaptation, README and changelog updated.
+
+### Verified
+- Default home now renders the full-bleed hero (no query flag).
+- `?theme=editorial` still renders the archived editorial design (noindex).
+- Build passes. Lighthouse 100/100/100 on home and PPA-PPT.
+
+## [2026-12-07] - Structural preview, PPA visibility fix and smoother header
+
+### Added
+- `?preview=structural` — noindex preview of the full-bleed home hero (image edge-to-edge, warm-black scrim, no rounded corners, proof strip over the image) and vertical section labels on desktop.
+- Default home layout is unchanged; the preview only applies when the query flag is present.
+
+### Fixed
+- PPA-PPT page used the removed `section--pine` class, so the dark section had no background while its text stayed bone-coloured. It now uses `section--deep`; route text, labels, note and the light CTA are visible again in bright mode.
+
+### Changed
+- Header scroll motion is now staged and slower: the pill background fades in over 260ms, then the height, width, padding, nav gap and logo animate over 620ms with a 90–110ms delay and an ease-in-out curve. It no longer snaps to the compact state.
+
+### Verified
+- Lighthouse 100/100/100 on the structural preview and the PPA-PPT page.
+- 390px preview: no horizontal overflow.
+- Header samples confirm the pill appears before the geometry starts shrinking.
+
 ## [2026-12-07] - Aboard becomes the default; motion and spacing pass
 
 ### Changed
+- Header now matches Aboard's rest/scroll behaviour: at the top it is transparent, full-width and pill-less; on scroll it condenses into a centred translucent pill (88px → 58px, nav gap 28px → 20px, logo 44px → 36px). The topbar scrolls away naturally.
 - Aboard is now the default theme at `/v1/`. The editorial design is available at `/v1/?theme=editorial` (noindex).
 - Body copy switched from IBM Plex Mono to **Work Sans 16px / 1.65**. Mono is now reserved for eyebrows, programme codes, metadata and form labels. This resolves the long-page readability problem.
 - Pathway and programme-row hover bands now extend into the container gutter with a pseudo-element, so text stays aligned with the section heading instead of being indented.
 
 ### Added
-- Condensing header: the floating nav pill shrinks from 70px to 60px and moves from 12px to 8px on scroll, with a 300ms transition; the logo steps from 44px to 36px.
+- Condensing header: transparent and full-width at rest; on scroll it becomes a centred translucent pill. 88px → 58px, nav gap 28px → 20px, logo 44px → 36px, all at 300ms.
 - Hero entrance sequence: eyebrow, title, lede and actions rise in order; hero image fades and settles. Page heroes use the same sequence.
 - Softer on-scroll reveal (`scaleY(0.985)`, 700ms) with the existing stagger delays.
 - `prefers-reduced-motion` turns all entrance and reveal motion off.

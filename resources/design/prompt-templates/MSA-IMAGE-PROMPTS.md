@@ -32,6 +32,7 @@ The image must look like a real room a student would walk into, not a showroom.
 - No text, letters, numbers, logos, signage, watermarks or fake certificates.
 - No fake software UI, browser windows, desktop icons or wall posters with writing.
 - No people in room shots. Empty, unoccupied rooms are cleaner and avoid uncanny faces.
+  **Exception:** the three full-bleed home hero options in 5.12–5.14 deliberately show students in action. For those, remove `people, person, student, teacher, hands, fingers, face, portrait` from the negative prompt and follow the specific note under each prompt.
 - No fake food, no plastic plants, no clutter.
 - Straight verticals and horizontals. No fisheye.
 - One room, one clear viewpoint. Do not merge two rooms into one.
@@ -408,6 +409,73 @@ straight verticals, natural colour, fine film grain, no people, no text, no
 logos, no fake software UI, no desktop icons, no browser windows, no HDR, no CGI
 ```
 
+### 5.12 Home full-bleed hero — Option A: service in motion
+
+**Save as:** `public/images/site/heroes/home-hero-service.png` · **Aspect:** 16:9
+
+This option deliberately includes students. For this one, **omit** `people, person, student, teacher, hands, fingers, face, portrait` from the shared negative prompt. Keep every other negative.
+
+```text
+A wide documentary photograph inside a Malaysian vocational training restaurant
+during a service practical. Two students in crisp white service shirts and dark
+aprons move through the right half: one places a white plate on a linen-covered
+table, the other carries a tray behind. An instructor's hand adjusts a glass in
+the foreground-right. Warm late-afternoon daylight through blinds, cream walls,
+oak service station, polished glassware, one folded orange service cloth. The
+left 40% is a quiet dark wall and falloff for a text overlay. Faces are turned
+away, in profile or partly out of frame; no posed smiles, no eye contact. Slight
+movement blur on the tray only. Wide cinematic editorial photograph, 35mm,
+natural colour, fine film grain, straight verticals, realistic Malaysian TVET
+setting, no text, no logos, no signage, no readable menus, no fake food, no HDR,
+no CGI, no plastic skin
+```
+
+### 5.13 Home full-bleed hero — Option B: network hands-on
+
+**Save as:** `public/images/site/heroes/home-hero-network.png` · **Aspect:** 16:9
+
+Omit the same people/hands/face terms from the negative prompt for this option.
+
+```text
+A wide documentary photograph in a Malaysian computer training lab during a
+practical. In the right half, a student in a plain dark polo crouches at an open
+wall rack, terminating a single orange Cat6 cable into a patch panel; hands and
+cable are the sharpest point. Behind, two students sit at desks with blank dark
+monitors, one pointing at structured cabling. Overhead cable tray, cream walls,
+neutral daylight mixed with warm ceiling light, no blue-purple tech glow. The
+left 40% is a quiet dark wall and desk edge for a text overlay. Faces are turned
+away or over-the-shoulder; no readable screens, no visible software. Wide
+cinematic editorial photograph, 35mm, natural colour, fine film grain, straight
+verticals, realistic Malaysian TVET setting, no text, no logos, no signage,
+no fake UI, no desktop icons, no HDR, no CGI, no plastic skin
+```
+
+### 5.14 Home full-bleed hero — Option C: assessment in focus
+
+**Save as:** `public/images/site/heroes/home-hero-assessment.png` · **Aspect:** 16:9
+
+Omit the same people/hands/face terms from the negative prompt for this option.
+
+```text
+A wide documentary photograph of a practical assessment at a Malaysian training
+centre. An assessor in a plain dark shirt stands at the far right edge with a
+clipboard, softly out of focus, watching a candidate at a linen-covered training
+table arrange cutlery and glassware. Another candidate works at a computer
+workstation in the background. Focus is on the candidate's hands and the table
+setting; no faces are visible. Warm daylight, cream walls, oak sideboard, one
+orange folder on the assessor's clipboard, polished glass and folded napkins. The
+left 40% is a quiet wall and light falloff for a text overlay. Wide cinematic
+editorial photograph, 35mm, natural colour, fine film grain, straight verticals,
+realistic Malaysian TVET setting, no text, no logos, no signage, no readable
+certificates, no fake food, no HDR, no CGI, no plastic skin
+```
+
+**Choosing one:** generate all three, then pick the one that reads best at
+1440 × 900. Save the chosen file as `home-hero-service.png`, `home-hero-network.png`
+or `home-hero-assessment.png`, run the converter, and point
+`app/data/home-hero.ts` at its WebP. Update `hero.caption` in
+`app/data/site-content.ts` (EN and BM) to match the scene.
+
 ---
 
 ## 6. Alt text
@@ -422,6 +490,9 @@ Write alt text from the final image, not from the prompt. Suggested:
 - Discussion Area: “A small discussion area with round tables, chairs and natural light.”
 - Programme F&B: “Fine-dining training tables set with white linen and glassware, with a service station behind.”
 - Programme IT: “A computer training lab with rows of blank desktop monitors, structured cabling and a network rack.”
+- Home hero A: “Students in service uniforms setting a training restaurant table during a practical class.”
+- Home hero B: “A student terminating a network cable at a patch panel in the computer training lab.”
+- Home hero C: “An assessor observing a candidate during a practical assessment at Merit Skills Academy.”
 
 If the image is decorative, use `alt=""` and say so in the page.
 
@@ -430,6 +501,7 @@ If the image is decorative, use `alt=""` and say so in the page.
 ## 7. Wiring
 
 The facilities page reads the filenames from `app/data/facilities.ts`.
+The home hero reads `app/data/home-hero.ts`; change that one path after generating the chosen hero.
 Overwrite the placeholder PNG with the generated/actual PNG using the same name (floor plan stays JPG until replaced).
 No code change is needed.
 

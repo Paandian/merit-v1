@@ -3,7 +3,7 @@ const content = useSiteContent()
 </script>
 
 <template>
-  <section id="ppa" class="section section--deep">
+  <section id="ppa" class="section section--deep" data-label="03 / PPA-PPT">
     <div class="site-container">
       <div v-reveal class="section-head">
         <div>

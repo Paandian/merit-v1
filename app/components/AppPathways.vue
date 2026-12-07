@@ -3,7 +3,7 @@ const content = useSiteContent()
 </script>
 
 <template>
-  <section class="section section--tight">
+  <section class="section section--tight" data-label="01 / Pathways">
     <div class="site-container">
       <div v-reveal class="section-head">
         <div>

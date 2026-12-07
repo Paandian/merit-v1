@@ -70,7 +70,7 @@ Legacy pages under `infrastructure/`, `programs/` and `services/` are marked `no
 ## Design system
 
 The active system is [`design-system/merit-2026/MASTER.md`](design-system/merit-2026/MASTER.md). The Aboard adaptation notes live in [`design-system/merit-2026/ABOARD-ADAPTATION.md`](design-system/merit-2026/ABOARD-ADAPTATION.md).
-Aboard is the default theme at `http://localhost:3000/v1/`. The previous editorial design is still available at `?theme=editorial` (noindex) and archived in `archive/current-design-pre-aboard-2026-12-07/`.
+Aboard is the default theme at `http://localhost:3000/v1/`, including the full-bleed home hero and vertical section labels. The previous editorial design is still available at `?theme=editorial` (noindex) and archived in `archive/current-design-pre-aboard-2026-12-07/`. Three replacement home-hero prompts are in `resources/design/prompt-templates/MSA-IMAGE-PROMPTS.md` (5.12–5.14).
 
 - Display: Fraunces
 - Body/UI: Archivo

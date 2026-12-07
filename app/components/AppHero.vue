@@ -1,4 +1,6 @@
 <script setup>
+import { homeHeroImage } from '~/data/home-hero'
+
 const content = useSiteContent()
 </script>
 
@@ -29,7 +31,7 @@ const content = useSiteContent()
 
         <figure v-reveal="{ delay: 120 }" class="hero__figure">
           <img
-            src="/images/site/heroes/home-portrait.webp"
+            :src="homeHeroImage"
             :alt="content.hero.caption"
             width="1035"
             height="1330"

@@ -58,7 +58,7 @@ useSeoMeta({
       cta-to="/contact?interest=ppa-fnb#enquiry"
     />
 
-    <section class="section section--pine">
+    <section class="section section--deep">
       <div class="site-container">
         <div class="ppa-grid">
           <div v-for="(route, index) in content.ppa.routes" :key="route.label" v-reveal="{ delay: index * 80 }" class="ppa-route">

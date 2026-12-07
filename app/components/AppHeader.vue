@@ -33,7 +33,7 @@ const onKeydown = (event) => {
 }
 
 const onScroll = () => {
-  isScrolled.value = window.scrollY > 32
+  isScrolled.value = window.scrollY > 48
 }
 
 watch(isOpen, (open) => {

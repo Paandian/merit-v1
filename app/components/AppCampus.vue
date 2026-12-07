@@ -10,7 +10,7 @@ defineProps({
 </script>
 
 <template>
-  <section id="campus" class="section">
+  <section id="campus" class="section" data-label="04 / Campus">
     <div class="site-container">
       <div v-reveal class="section-head">
         <div>
