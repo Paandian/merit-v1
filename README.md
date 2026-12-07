@@ -69,21 +69,31 @@ Legacy pages under `infrastructure/`, `programs/` and `services/` are marked `no
 
 ## Design system
 
-The active system is [`design-system/merit-2026/MASTER.md`](design-system/merit-2026/MASTER.md). The Aboard adaptation notes live in [`design-system/merit-2026/ABOARD-ADAPTATION.md`](design-system/merit-2026/ABOARD-ADAPTATION.md).
-Aboard is the default theme at `http://localhost:3000/v1/`, including the full-bleed home hero and vertical section labels. The previous editorial design is still available at `?theme=editorial` (noindex) and archived in `archive/current-design-pre-aboard-2026-12-07/`. Three replacement home-hero prompts are in `resources/design/prompt-templates/MSA-IMAGE-PROMPTS.md` (5.12–5.14).
+The active system is [`design-system/merit-2026/ABOARD-ADAPTATION.md`](design-system/merit-2026/ABOARD-ADAPTATION.md). [`design-system/merit-2026/MASTER.md`](design-system/merit-2026/MASTER.md) documents the archived editorial fallback.
 
-- Display: Fraunces
-- Body/UI: Archivo
-- Palette: brand orange `#F05822`, action orange `#C2461B`, display orange `#E04E1C`, paper `#FAF6EF`, secondary `#F1E2D6`, ink `#151A1E`, deep espresso `#2A1814`, clay `#D5C2B2`
+Aboard is the default theme at `http://localhost:3000/v1/`, including the full-bleed home hero and vertical section labels. The home hero crossfades all three generated scenes (F&B → computer systems → PPA-PPT) on an 18-second loop. The previous editorial design is still available at `?theme=editorial` (noindex) and archived in `archive/current-design-pre-aboard-2026-12-07/`. Hero prompts are in `resources/design/prompt-templates/MSA-IMAGE-PROMPTS.md` (5.12–5.14).
+
+- Display: Fraunces 300
+- Body/UI: Work Sans; IBM Plex Mono for labels and metadata
+- Palette: bone `#FFFEFB`, linen `#F3F2EE`, corporate orange `#F05822`, action `#C2461B`, warm graphite `#1A1310`
+- Pill nav, pill CTAs, 12px cards, hairline rules, no shadows
 - Tokens and components: `app/assets/css/main.css`
-- No gradients, glows, pulsing rings or nested cards
-- Real brochure photography lives in `public/images/site/`
+- Hero slides and captions: `app/data/home-hero.ts`
+
+## Documentation
+
+- [`doc/HANDOFF-2026-12-07.md`](doc/HANDOFF-2026-12-07.md) — full state, decisions, pending facts, commands
+- [`doc/TASKS.md`](doc/TASKS.md) — living task board
+- [`AGENTS.md`](AGENTS.md) — instructions and guardrails for future agents
+- [`doc/changelog.md`](doc/changelog.md) — change history
+
 
 ## Brand, images and profile
 
 - Official logo assets: `public/images/brand/`
+- Home hero slides: `public/images/site/heroes/home-hero-service|network|assessment.webp`
 - Facility PNG masters + WebP: `public/images/site/facilities/`
-- Page hero stand-ins: `public/images/site/heroes/`
+- Page hero images: `public/images/site/heroes/`
 - PNG → WebP conversion: `resources/design/prompt-templates/convert-generated.ps1`
 - ComfyUI prompt pack: `resources/design/prompt-templates/MSA-IMAGE-PROMPTS.md`
 - Factual profile: `doc/MSA-Profile-2026.md`
@@ -104,11 +114,14 @@ EMAIL_TO=
 
 ## Next
 
-- Verify fees, intakes, staff, partner claims, hostel and accreditation validity
-- Replace facility placeholders with generated/actual photographs
+- Commit the completed Aboard/home work
+- Verify fees, intakes, staff, partner claims, hostel, floor plan and accreditation validity
 - Add MySQL lead storage and an admin view
-- Rebuild or remove the remaining legacy pages
 - Add route-based EN/BM bilingual pages and hreflang
+- Rebuild or remove the remaining legacy pages
+- Deploy to DigitalOcean and smoke-test the enquiry form
+
+See `doc/TASKS.md` for the current board and `doc/HANDOFF-2026-12-07.md` for the full state.
 
 
 

@@ -470,11 +470,10 @@ realistic Malaysian TVET setting, no text, no logos, no signage, no readable
 certificates, no fake food, no HDR, no CGI, no plastic skin
 ```
 
-**Choosing one:** generate all three, then pick the one that reads best at
-1440 × 900. Save the chosen file as `home-hero-service.png`, `home-hero-network.png`
-or `home-hero-assessment.png`, run the converter, and point
-`app/data/home-hero.ts` at its WebP. Update `hero.caption` in
-`app/data/site-content.ts` (EN and BM) to match the scene.
+**All three are used:** the home hero crossfades F&B → computer systems → PPA-PPT
+on an 18-second loop. Save each chosen master as
+`home-hero-service.png`, `home-hero-network.png` and `home-hero-assessment.png`,
+run the converter, and keep the order in `app/data/home-hero.ts`.
 
 ---
 
@@ -501,7 +500,7 @@ If the image is decorative, use `alt=""` and say so in the page.
 ## 7. Wiring
 
 The facilities page reads the filenames from `app/data/facilities.ts`.
-The home hero reads `app/data/home-hero.ts`; change that one path after generating the chosen hero.
+The home hero reads the three slides from `app/data/home-hero.ts`; edit the order or captions there.
 Overwrite the placeholder PNG with the generated/actual PNG using the same name (floor plan stays JPG until replaced).
 No code change is needed.
 

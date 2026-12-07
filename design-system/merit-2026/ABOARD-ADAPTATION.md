@@ -82,6 +82,7 @@ Implemented on the existing structure:
 - Work Sans nav, pill buttons, 12px cards, hairline rules, no shadows
 - floating nav: transparent and full-width at rest, then condenses into a centred translucent pill on scroll (88px → 58px, nav gap 28px → 20px, logo 44px → 36px)
 - **full-bleed home hero**: edge-to-edge documentary image, warm-black scrim, no rounded corners, proof strip over the image
+- **three-image hero loop**: F&B → computer systems → PPA-PPT, 6s hold, 2s dissolve, 18s cycle, legend and caption update with the slide
 - **vertical section labels** on the home at 1420px and wider
 - hero entrance sequence: eyebrow, title, lede and actions rise in sequence; image fades and settles
 - on-scroll reveal on sections, pathway rows, programme rows and cards with small stagger delays
@@ -89,14 +90,13 @@ Implemented on the existing structure:
 
 ## 7. What comes next
 
-The approved full-bleed hero and section labels are now the default home.
+The approved full-bleed hero, section labels and three-image loop are the default home.
 
 Still open:
 
-1. Replace the home hero portrait with one of the three generated hero options in `resources/design/prompt-templates/MSA-IMAGE-PROMPTS.md` (5.12–5.14).
-2. Convert the home PPA and employer sections to full-bleed dark documentary bands, if still wanted.
-3. Pending content facts: floor plan, fees, intakes, staff, partners, hostel, accreditation validity.
-4. MySQL/admin, full BM/EN routes, deployment.
+1. Convert the home PPA and employer sections to full-bleed dark documentary bands, if still wanted.
+2. Pending content facts: floor plan, fees, intakes, staff, partners, hostel, accreditation validity.
+3. MySQL/admin, full BM/EN routes, deployment.
 
 ## 8. Risk
 

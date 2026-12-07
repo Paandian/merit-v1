@@ -1,5 +1,51 @@
 # Changelog - Merit Skills Academy
 
+## [2026-12-07] - Project closeout: docs, task board and agent guide
+
+### Added
+- `AGENTS.md` — coding-agent instructions, design guardrails, content-truth rules and definition of done.
+- `doc/TASKS.md` — living Now / Next / Later / Done board.
+- Refreshed `doc/architecture.md` and `doc/app-update-summary.md` to match the current Nuxt/Aboard build.
+
+### Updated
+- `doc/HANDOFF-2026-12-07.md` — hero loop, accent timings, verification log, pending work and commit list.
+- `README.md` — current design tokens, hero loop, docs links and next steps.
+- No runtime changes in this pass.
+
+## [2026-12-07] - Three-image hero loop is now the default home
+
+### Changed
+- The home hero now crossfades all three generated scenes by default: F&B → computer systems → PPA-PPT.
+- Timing: 6 seconds per scene, 2-second dissolve, 18-second cycle. All three images preload.
+- Hover pause removed — the loop was stopping whenever the pointer rested over the hero, which made it look frozen.
+- Triptych code and styles removed. It is not a usable option.
+
+### Added
+- Hero legend stays visible (`F&B / IT / PPA-PPT`) with the active item marked; the caption follows the active scene.
+- `app/data/home-hero.ts` now holds the three slides and captions in one place.
+
+### Verified
+- Loop advances on its own with the pointer over the hero.
+- 390px and desktop: no horizontal overflow.
+- Build passes. Lighthouse expected unchanged (previously 100/100/100).
+
+## [2026-12-07] - Three-image hero blend previews
+
+### Added
+- Crossfade hero preview at `?hero=fade`: service → computer systems → PPA-PPT, 7s per slide, 1.6s crossfade, hover pauses, `prefers-reduced-motion` holds the first image.
+- Soft-seam triptych preview at `?hero=triptych`: three vertical panels blended with gradient masks.
+- Hero legend (`F&B / IT / PPA-PPT`) and a caption that follows the active slide.
+- WebP derivatives for the three generated hero masters.
+
+### Note
+- Both variants are `noindex`. The default home still uses the approved single portrait until a blend is chosen.
+- Crossfade is the recommended option: the triptych crops each composition too aggressively and competes with the headline.
+
+### Verified
+- Lighthouse 100/100/100 on the crossfade preview.
+- 390px: no horizontal overflow; text remains legible over the scrim.
+- Build passes.
+
 ## [2026-12-07] - Full-bleed home hero approved and made default
 
 ### Changed

@@ -1,7 +1,34 @@
 <script setup>
-import { homeHeroImage } from '~/data/home-hero'
+import { homeHeroSlides as slides } from '~/data/home-hero'
 
 const content = useSiteContent()
+
+const SLIDE_MS = 6000
+const FADE_MS = 2000
+
+const active = ref(0)
+let timer
+
+const stopFade = () => {
+  if (timer) {
+    clearInterval(timer)
+    timer = undefined
+  }
+}
+
+const startFade = () => {
+  if (!process.client) return
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+  stopFade()
+  timer = setInterval(() => {
+    active.value = (active.value + 1) % slides.length
+  }, SLIDE_MS)
+}
+
+onMounted(startFade)
+onUnmounted(stopFade)
+
+const heroCaption = computed(() => slides[active.value].label)
 </script>
 
 <template>
@@ -29,15 +56,36 @@ const content = useSiteContent()
           </div>
         </div>
 
-        <figure v-reveal="{ delay: 120 }" class="hero__figure">
-          <img
-            :src="homeHeroImage"
-            :alt="content.hero.caption"
-            width="1035"
-            height="1330"
-            fetchpriority="high"
-          />
-          <figcaption class="hero__caption">{{ content.hero.caption }}</figcaption>
+        <figure
+          v-reveal="{ delay: 120 }"
+          class="hero__figure hero__figure--fade"
+          :style="{ '--hero-fade': `${FADE_MS}ms` }"
+        >
+          <div class="hero__fade">
+            <img
+              v-for="(slide, index) in slides"
+              :key="slide.src"
+              :src="slide.src"
+              :alt="index === active ? slide.label : ''"
+              :aria-hidden="index !== active"
+              :class="{ 'is-active': index === active }"
+              width="1600"
+              height="896"
+              :fetchpriority="index === 0 ? 'high' : 'auto'"
+            />
+          </div>
+
+          <div class="hero__legend" aria-hidden="true">
+            <span
+              v-for="(slide, index) in slides"
+              :key="slide.short"
+              :class="{ 'is-active': index === active }"
+            >
+              {{ slide.short }}
+            </span>
+          </div>
+
+          <figcaption class="hero__caption">{{ heroCaption }}</figcaption>
         </figure>
       </div>
 

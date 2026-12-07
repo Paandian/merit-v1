@@ -1,14 +1,26 @@
 /**
- * Home hero image slot.
+ * Home hero image set.
  *
- * The three approved prompt options live in
- * `resources/design/prompt-templates/MSA-IMAGE-PROMPTS.md` (5.12–5.14).
+ * Three approved scenes, crossfaded in order. The prompt pack at
+ * `resources/design/prompt-templates/MSA-IMAGE-PROMPTS.md` (5.12–5.14)
+ * documents how each master was generated.
  *
- * To switch images:
- * 1. Generate the chosen PNG into `public/images/site/heroes/`.
- * 2. Run `convert-generated.ps1` to create the WebP.
- * 3. Change the path below.
- * 4. Update `hero.caption` in `app/data/site-content.ts` (EN and BM) so the
- *    caption matches the new scene.
+ * Keep the order: F&B first, computer systems second, PPA-PPT third.
  */
-export const homeHeroImage = '/images/site/heroes/home-portrait.webp'
+export const homeHeroSlides = [
+  {
+    src: '/images/site/heroes/home-hero-service.webp',
+    short: 'F&B',
+    label: 'F&B service training',
+  },
+  {
+    src: '/images/site/heroes/home-hero-network.webp',
+    short: 'IT',
+    label: 'Computer systems training',
+  },
+  {
+    src: '/images/site/heroes/home-hero-assessment.webp',
+    short: 'PPA-PPT',
+    label: 'PPA-PPT assessment',
+  },
+]
