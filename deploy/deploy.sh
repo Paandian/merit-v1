@@ -1,12 +1,13 @@
 #!/usr/bin/env bash
 # =============================================================================
-# Merit Skills Academy — update the production site
+# Merit Skills Academy — deploy / update the production site
 # =============================================================================
 # Run on the droplet as the site user:
-#   cd ~/web/<HOST>/app && ./deploy/deploy.sh
+#   cd ~/apps/<HOST> && ./deploy/deploy.sh
 #
-# What it does: pull main, install, build with the values in .env, reload PM2.
-# First-time setup is in deploy/README.md.
+# First run also works after `git clone` + `.env`: it installs, builds and
+# starts PM2. After that it is the release-update command.
+# Full procedures (fresh + release + rollback): deploy/README.md.
 # =============================================================================
 
 set -euo pipefail
@@ -48,8 +49,13 @@ pm2 save
 
 say "Health check"
 URL="http://127.0.0.1:${PORT:-3001}${NUXT_APP_BASE_URL:-/v1/}"
-code="$(curl -sS -o /dev/null -w '%{http_code}' "$URL" || true)"
+code=""
+for _ in 1 2 3 4 5; do
+  code="$(curl -sS -o /dev/null -w '%{http_code}' "$URL" || true)"
+  [ "$code" = "200" ] && break
+  sleep 1
+done
 printf '%s -> HTTP %s\n' "$URL" "${code:-no response}"
 [ "$code" = "200" ] || { echo "WARNING: expected 200. Check: pm2 logs ${PM2_APP_NAME:-merit-web}" >&2; exit 1; }
 
-say "Done"
+say "Done  ($(git rev-parse --short HEAD) on $(date -u '+%Y-%m-%dT%H:%M:%SZ'))"

@@ -1,100 +1,107 @@
-# Deployment kit — Merit Skills Academy website
+# Deployment runbook
 
-One runbook for the new subdomain. The existing `merit.edu.my/v1` site is not
-touched: it stays on PM2 `merit-v1`, port `3000`. The new site runs beside it on
-PM2 `merit-web`, port `3001`.
+Two complete procedures:
+
+- **A. Fresh deployment** — a new host/domain, or rebuilding the server from
+  scratch. Start at [A0](#a0-prerequisites).
+- **B. Release update** — every normal code change after the site is live.
+  Start at [B1](#b1-before-you-touch-the-server).
+
+**Current production** (2026-12-08):
 
 ```text
-merit.edu.my/v1            -> 127.0.0.1:3000  (existing, untouched)
-<HOST>.merit.edu.my/       -> 127.0.0.1:3001  (this kit)
+Site            https://academy.merit.edu.my/
+Droplet         167.99.71.136  (HestiaCP 1.10.10)
+Hestia user     servai
+App             /home/servai/apps/academy.merit.edu.my
+App user        servai
+PM2 app         merit-web          127.0.0.1:3001
+Boot unit       pm2-servai.service (enabled)
+nginx           Proxy Template "merit-node"
+Old path        merit.edu.my/v1 -> 301 -> academy host
 ```
 
----
-
-## 0. Pick the host
-
-Candidates, in order of fit:
-
-| Host | Why |
-|---|---|
-| `academy.merit.edu.my` | Reads as "Merit Skills Academy"; matches the brand. **Recommended.** |
-| `www.merit.edu.my` | Natural long-term home; already exists as an alias of the apex, so it needs a real vhost. Best when this becomes the main site. |
-| `skills.merit.edu.my` | Short, memorable, describes the offer. |
-| `learn.merit.edu.my` | Action-oriented; good for course marketing. |
-| `v2.merit.edu.my` | Neutral staging name if this is a preview before a rename. |
-
-Whatever you pick, it must appear in every command below as `<HOST>`.
+Commands below use `servai` and `academy.merit.edu.my`; substitute
+`<HOST>`/`<USER>` when the names differ. **All app commands run as the Hestia
+user, never root.** Root is only for nginx templates and systemd.
 
 ---
 
-## 1. DNS (DigitalOcean)
+# A. Fresh deployment
 
-Add one record:
+## A0. Prerequisites
+
+On the droplet:
+
+```bash
+node -v          # 20.19+ or 22.x  (Nuxt 4 minimum)
+npm -v
+git --version
+curl --version
+pm2 -v           # global PM2; install with: sudo npm i -g pm2
+systemctl is-active nginx apache2
+```
+
+- HestiaCP installed and reachable (`https://panel.<domain>:8083`).
+- A Hestia user owns the site (here `servai`) and can log in over SSH.
+- The repo is readable (public, or add a deploy key for the site user).
+- DNS control for the parent domain (DigitalOcean in this setup).
+- SMTP credentials if the enquiry form must send mail.
+
+Ports: pick a free loopback port for this app. Current production uses `3001`;
+check with `ss -ltnp`.
+
+## A1. DNS
+
+Add one record at the DNS provider:
 
 | Type | Host | Value | TTL |
 |---|---|---|---|
-| A | `academy` (or chosen name) | `167.99.71.136` | 3600 |
-
-Then confirm propagation from your laptop:
+| A | `<HOST>` (e.g. `academy`) | droplet IPv4 | 3600 |
 
 ```bash
-nslookup academy.merit.edu.my
+nslookup <HOST>
 ```
 
-Do not add a CNAME to `merit.edu.my` — that would resolve to the apex and hit
-the old vhost.
+No CNAME to the apex — that resolves to the parent vhost.
 
-Existing records (from the DNS export): apex + `mail`, `webmail`, `daftar`,
-`mssql`, `panel` A records → `167.99.71.136`; CNAMEs for `www`, `ftp`,
-`cf.www`; Google MX; SPF/DKIM/DMARC TXT; DigitalOcean NS. Nothing there needs
-to change.
+If you also want `www.<HOST>`, add its A/CNAME before creating the Hestia domain,
+otherwise Let's Encrypt fails with
+`DNS record for www.<HOST> doesn't exist`.
 
----
+## A2. Hestia web domain + TLS
 
-## 2. Hestia: create the web domain
+Hestia → **WEB** → **Add Web Domain** (the site user):
 
-Hestia → **WEB** → **Add Web Domain** (user `servai`):
+- Domain `<HOST>`, IP = droplet IP
+- SSL ✅ · Let's Encrypt ✅ · HTTPS redirect ✅ · HSTS ✅
+- Aliases: empty (or only names that already resolve)
+- DNS: off when DNS is external
 
-- Domain: `<HOST>`
-- IP: `167.99.71.136`
-- **Enable SSL** ✅
-- **Use Let's Encrypt** ✅
-- **Enable automatic HTTPS redirection** ✅
-- **HSTS** ✅ (the apex already has it)
-- Aliases: leave empty (or add `www.<HOST>` later)
-- DNS: leave off — DNS is at DigitalOcean
-
-Save. Hestia creates:
+Wait until `https://<HOST>` serves the Hestia placeholder page. Hestia creates:
 
 ```text
-/home/servai/web/<HOST>/public_html     (not used by the app; keeps ACME happy)
-/home/servai/conf/web/<HOST>/           (generated configs + custom includes)
+/home/<USER>/web/<HOST>/public_html      ACME/docroot only
+/home/<USER>/conf/web/<HOST>/            generated configs + custom includes
 ```
 
-Wait for the Let's Encrypt cert to be issued before continuing
-(`https://<HOST>` should show the Hestia default page). If issuance fails,
-fix DNS first — do not switch templates yet.
+The domain folder itself is non-writable by design (`dr-xr-x--x`). Do not fight
+it; the app goes in `~/apps/<HOST>`.
 
----
-
-## 3. Put the app on the server
+## A3. Clone the app and configure `.env`
 
 ```bash
-ssh root@merit.edu.my
-su - servai
+ssh root@<SERVER>
+su - <USER>
 mkdir -p ~/apps/<HOST>
 cd ~/apps/<HOST>
-git clone https://github.com/Paandian/merit-v1.git .
+git clone <REPO_URL> .
 cp deploy/env.production.example .env
-nano .env          # set the host, port and SMTP values
+nano .env
 chmod 600 .env
 ```
 
-The app lives outside `/home/servai/web/<HOST>/` on purpose: Hestia keeps the
-domain folder itself non-writable (`dr-xr-x--x`), and `node_modules` should not
-end up inside Hestia backups. `public_html` stays for ACME only.
-
-`.env` must contain:
+`.env`:
 
 ```dotenv
 NODE_ENV=production
@@ -102,188 +109,286 @@ PORT=3001
 NITRO_HOST=127.0.0.1
 NUXT_APP_BASE_URL=/
 NUXT_PUBLIC_SITE_URL=https://<HOST>
-EMAIL_SMTP_HOST=...
+EMAIL_SMTP_HOST=smtp.gmail.com
 EMAIL_SMTP_PORT=587
-EMAIL_SMTP_USER=...
-EMAIL_SMTP_PASS=...
-EMAIL_FROM="Merit Website <no-reply@merit.edu.my>"
-EMAIL_TO=operation@merit.edu.my
+EMAIL_SMTP_USER=<sender@domain>
+EMAIL_SMTP_PASS=<app password>
+EMAIL_FROM="Merit Website <sender@domain>"
+EMAIL_TO=<inbox@domain>
 ```
 
-Check the port is free first:
+Notes:
+
+- `NUXT_APP_BASE_URL=/` for a subdomain root. Use `/v1/` only for a path mount.
+- Both `NUXT_*` values are build-time **and** runtime; keep them in `.env` so
+  `deploy.sh` builds with the same values the app runs with.
+- `EMAIL_FROM` must be the authenticated sender (or a verified alias),
+  otherwise Gmail rewrites the header.
+
+Check the port is free:
 
 ```bash
-ss -ltnp | grep -E ':3000|:3001'   # 3000 = old site, 3001 must be empty
+ss -ltnp | grep ":${PORT:-3001}"    # no output = free
 ```
 
-Build and start:
+## A4. First build, PM2, boot unit
 
 ```bash
+cd ~/apps/<HOST>
 set -a; . ./.env; set +a
 npm ci --include=dev
 npm run build
 pm2 start deploy/ecosystem.config.cjs
 pm2 save
-curl -I http://127.0.0.1:3001/
+curl -I "http://127.0.0.1:${PORT:-3001}/"      # expect 200
 ```
 
-`curl` should return `HTTP/1.1 200`. If not: `pm2 logs merit-web`.
+If the app is not online: `pm2 logs merit-web --lines 50`.
 
----
-
-## 4. Point nginx at the app
-
-The default Hestia vhost already owns `location /`, so adding a second one in
-`nginx.ssl.conf_custom` fails with `duplicate location "/"`. Use a template.
+Enable start-on-boot **once per server** (as root, because it writes systemd):
 
 ```bash
-# on the repo copy on the server, as root
-cd /home/servai/apps/<HOST>
+# root
+command -v pm2 || $(su - <USER> -c 'command -v pm2')
+pm2 startup systemd -u <USER> --hp /home/<USER>
+systemctl is-enabled pm2-<USER>          # enabled
+```
+
+Then, as the site user:
+
+```bash
+su - <USER>
+pm2 save
+```
+
+`pm2 save` is mandatory — `pm2 resurrect` restores from
+`/home/<USER>/.pm2/dump.pm2`, not from memory.
+
+## A5. Point nginx at the app
+
+A `location /` in `nginx.ssl.conf_custom` fails with
+`duplicate location "/"` because Hestia's vhost already defines it. Use the
+template instead.
+
+```bash
+# root
+cd /home/<USER>/apps/<HOST>
 ./deploy/hestia/install-template.sh <HOST> 3001
 ```
 
-The installer reads `/usr/local/hestia/conf/hestia.conf` and picks the right
-mode automatically:
+The installer reads `/usr/local/hestia/conf/hestia.conf` and chooses:
 
 | Stack | Port variables | Template dir | Dropdown |
 |---|---|---|---|
 | `PROXY_SYSTEM=nginx` (nginx → Apache) | `%proxy_port%` / `%proxy_ssl_port%` | `.../web/nginx/` | **Proxy Template** |
 | `WEB_SYSTEM=nginx` (standalone + php-fpm) | `%web_port%` / `%web_ssl_port%` | `.../web/nginx/php-fpm/` | Web/Backend template |
 
-On this droplet the first row applies. In Hestia → Web → `<HOST>` → edit, open
-the **Proxy Template** dropdown (below *Backend Template PHP-FPM*), choose
-**merit-node**, save.
+Then Hestia → Web → `<HOST>` → edit → select **merit-node** in that dropdown →
+Save. Hestia regenerates and reloads nginx.
 
-Hestia rebuilds the vhost. Verify:
-
-```bash
-sudo nginx -t
-sudo systemctl reload nginx
-```
-
-The app should now answer on `https://<HOST>/`.
-
-Only a `merit-node.tpl`/`.stpl` pair is added to the template directory; nothing
-existing is modified, and Hestia upgrades do not touch that folder.
-
----
-
-## 5. Smoke test
-
-1. `https://<HOST>/` — home renders, hero images load, no `_nuxt` 404s.
-2. Every route: `/programmes`, a programme detail, `/programmes/rpel-ppt`,
-   `/about`, `/facilities`, `/events`, `/employers`, `/contact`, `/privacy`,
-   `/accreditation`, and a 404 URL.
-3. Dark/bright toggle changes the page and survives a reload.
-4. BM/EN toggle switches copy.
-5. Enquiry form posts and the email arrives at `EMAIL_TO`.
-6. View source: canonical/OG/JSON-LD show `https://<HOST>/…`, not
-   `merit.edu.my/v1`.
-7. `https://<HOST>/robots.txt` and `sitemap` if present.
-8. No console errors, no mixed content.
-9. Lighthouse on `/` and `/programmes`.
-10. Old site still fine: `https://merit.edu.my/v1/`.
-11. Coexisting apps untouched: `https://merit.edu.my/journal/` (OJS) and
-    `https://merit.edu.my/tech` return the same as before the deploy.
-
-Why they are safe: the new site gets its own Hestia domain and vhost, its own
-port (3001) and its own PM2 process. Nothing under
-`conf/web/merit.edu.my/` is edited, no apex nginx directive changes, and the
-`merit-node` template is only applied to the new domain.
-
----
-
-## 6. Retire the old `/v1` site
-
-Once `https://<HOST>/` is signed off and smoke-tested, point the old path at the
-new host so existing links and bookmarks keep working:
-
-1. Edit the apex vhost custom include as root:
-   `/home/servai/conf/web/merit.edu.my/nginx.ssl.conf_custom`
-2. Replace the `/v1/` proxy block with the contents of
-   `deploy/hestia/v1-redirect.conf_custom`. Leave the `/journal/` block alone.
-3. Check and reload:
+Verify:
 
 ```bash
 nginx -t && systemctl reload nginx
-
-curl -I https://merit.edu.my/v1/
-curl -I https://merit.edu.my/v1/programmes
-# both: 301 -> https://<HOST>/...
+curl -I https://<HOST>/                     # 200
 ```
 
-4. Only after the redirects work, stop the old app so port 3000 is free:
+If the template is not listed, check the installer output for the directory and
+compare with the dropdown you opened; PHP-FPM pool templates
+(`default`, `no-php`, `PHP_8_3`, `socket`) are a different list.
+
+## A6. Smoke test
+
+Run in this order:
 
 ```bash
-su - servai
-pm2 delete merit-v1
+curl -sS -o /dev/null -w '%{http_code}\n' https://<HOST>/
+curl -sS -o /dev/null -w '%{http_code}\n' https://<HOST>/programmes
+curl -sS -o /dev/null -w '%{http_code}\n' https://<HOST>/programmes/rpel-ppt
+curl -sS -o /dev/null -w '%{http_code}\n' https://<HOST>/this-does-not-exist   # 404
+```
+
+Browser checklist:
+
+1. Home hero images and fonts load; no `_nuxt` 404s in the console.
+2. Every route: home, programmes, a programme detail, PPA-PPT, about,
+   facilities, events, employers, contact, privacy, accreditation.
+3. Dark/bright toggle works and survives a reload.
+4. BM/EN toggle switches copy.
+5. Enquiry form submits and mail arrives at `EMAIL_TO`; accreditation request
+   flow works.
+6. View source: canonical, OG, Twitter and JSON-LD use `https://<HOST>/…`.
+7. No console errors, no mixed content.
+8. Lighthouse on `/` and `/programmes` (target 100/100/100).
+9. Reboot once and confirm `pm2-<USER>` restores the app.
+
+## A7. Retire an old path (optional)
+
+Only when the new site is signed off. For the legacy `/v1` site on the apex:
+
+1. Root edits `/home/<USER>/conf/web/<APEX>/nginx.ssl.conf_custom`.
+2. Replace the old `location ^~ /v1/ { proxy_pass … }` block with
+   `deploy/hestia/v1-redirect.conf_custom`; leave other blocks untouched.
+3. `nginx -t && systemctl reload nginx`, then:
+
+```bash
+curl -I https://<APEX>/v1/                 # 301 -> new host
+curl -I https://<APEX>/v1/programmes       # 301 -> new host/programmes
+```
+
+4. Stop the old app, keep its files for rollback:
+
+```bash
+su - <USER>
+pm2 delete <old-app>
 pm2 save
 ```
 
-Keep `public_html/v1_app_folder` on disk for a while as a rollback (it is not
-served once PM2 is gone). The redirect is a permanent 301, which is what search
-engines need; the new build already emits `https://<HOST>/…` canonicals.
-
 ---
 
-## 7. Future updates
+# B. Release update
+
+## B1. Before you touch the server
+
+On the development machine:
 
 ```bash
-ssh root@merit.edu.my
-su - servai
+git status                 # commit or stash; the server uses git pull --ff-only
+npm run build              # must pass
+git push origin main
+```
+
+Note the commit you are deploying (`git rev-parse --short HEAD`). Database
+migrations do not exist yet; when they do, add a step here.
+
+## B2. Deploy
+
+```bash
+ssh root@<SERVER>
+su - <USER>
 cd ~/apps/<HOST>
+
+cp -a .env .env.bak.$(date +%F-%H%M)     # keep the last known-good config
 ./deploy/deploy.sh
 ```
 
-It pulls `main`, installs, builds with the values in `.env`, reloads PM2 and
-prints a health check. No config edits needed after the first setup.
+`deploy.sh` does, in order:
 
-To roll back one release:
+1. `git pull --ff-only origin main`
+2. `npm ci --include=dev`
+3. `npm run build` with the values from `.env`
+4. `pm2 startOrReload deploy/ecosystem.config.cjs --update-env`
+5. `pm2 save`
+6. health check on `http://127.0.0.1:<PORT><BASE_URL>`
+
+It aborts on a failed build or a health check that is not 200.
+
+The build writes `.output/` in place while the old process is still serving, so
+expect a short window (seconds) where a lazily-loaded chunk can 404. Deploy
+outside peak hours for anything large.
+
+## B3. Verify
 
 ```bash
+pm2 list                                   # merit-web online, restarts not climbing
+curl -I https://<HOST>/                    # 200
+pm2 logs merit-web --lines 30              # no errors
+```
+
+Then the browser checks for whatever changed, plus the full smoke test
+([A6](#a6-smoke-test)) after a framework or dependency upgrade.
+
+## B4. Roll back
+
+**One release back:**
+
+```bash
+cd ~/apps/<HOST>
 git log --oneline -5
 git checkout <previous-sha>
 set -a; . ./.env; set +a
 npm ci --include=dev && npm run build
 pm2 restart merit-web
+curl -I https://<HOST>/
 ```
 
+Return to the branch afterwards: `git checkout main` (the next `deploy.sh`
+needs a branch to pull into).
+
+**Config-only rollback** (`.env`):
+
+```bash
+cp -a .env.bak.<timestamp> .env
+pm2 restart merit-web --update-env
+```
+
+**Whole-site rollback to the old `/v1` app:** restore the old
+`location ^~ /v1/` proxy block in the apex `nginx.ssl.conf_custom`, reload
+nginx, then start the old PM2 app from
+`/home/<USER>/web/<APEX>/public_html/v1_app_folder`.
+
+## B5. Config-only changes
+
+| Change | Action |
+|---|---|
+| `.env` values (SMTP, port, host) | edit, then `pm2 restart merit-web --update-env` |
+| `NUXT_PUBLIC_SITE_URL` / `NUXT_APP_BASE_URL` | edit `.env`, then `./deploy/deploy.sh` (build-time) |
+| nginx template (`deploy/hestia/*`) | re-run `install-template.sh`, then Save the template in Hestia (or `v-rebuild-web-domain <USER> <HOST>`) |
+| app port | update `.env` `PORT`, re-run `install-template.sh <HOST> <newport>`, Save/rebuild the domain, restart PM2 |
+| new domain | repeat [A1](#a1-dns)–[A5](#a5-point-nginx-at-the-app); one PM2 app can serve several hosts only if their vhosts both proxy to it |
+
 ---
 
-## 8. Notes and gotchas
+# C. Troubleshooting
 
-- **Never edit generated files** in `conf/web/<HOST>/nginx.conf` or
-  `nginx.ssl.conf`; Hestia overwrites them. Only `*_custom` includes and
-  templates persist.
-- **ACME**: both template files serve `/.well-known/acme-challenge/` from
-  `public_html`, so renewals survive the proxy.
-- **baseURL**: the app is built with `NUXT_APP_BASE_URL=/`. If it were mounted
-  under a path, nginx must not strip that path (`proxy_pass` without a trailing
-  slash).
-- **Do not run `npm`/`pm2` as root.** Hestia's `servai` owns the app and the
-  PM2 daemon (`root` shows no PM2 processes).
-- **Node**: 20.20.2 on the server — fine for Nuxt 4. PM2 loads `.env` through
-  `node --env-file`, because Nitro does not read `.env` in production.
-- **Ports**: keep 3000 for the old `/v1` app until it is retired. If the new app
-  moves ports, update `.env`, the Hestia template and the nginx template stay in
-  sync through `install-template.sh <HOST> <port>`.
-- **Backups**: Hestia's backup covers `public_html`; the app and `.env` live in
-  `~/apps/<HOST>`. Add that folder to your backup set or keep the repo +
-  `.env` escrowed.
+| Symptom | Cause / fix |
+|---|---|
+| `502 Bad Gateway` | app down or wrong port. `pm2 list`, `pm2 logs merit-web`, `ss -ltnp \| grep <port>`, check `PORT` in `.env` vs the template. |
+| Site works on `127.0.0.1:<port>` but not through nginx | template not selected, or wrong `listen` variable for the stack (see [A5](#a5-point-nginx-at-the-app)). |
+| `nginx: [emerg] duplicate location "/"` | a `location /` was added to `*_custom`; use the template instead. |
+| `_nuxt` assets 404 | build used a different base path than the vhost. Rebuild with `NUXT_APP_BASE_URL=/` and make sure `proxy_pass` has no trailing slash. |
+| Let's Encrypt: `DNS record for … doesn't exist` | alias without DNS. Clear the alias or add the record, then retry. |
+| `Permission denied (publickey)` | you nested `ssh root@…` inside an existing shell. |
+| `Permission denied` when creating files under `web/<HOST>` | Hestia domain dir is read-only; use `~/apps/<HOST>`. |
+| Commands after `su - <USER>` vanish | the password prompt consumed the pasted lines. Run commands one block at a time, or already be that user. |
+| PM2 list empty as root | PM2 runs per user; use `su - <USER> -c 'pm2 list'`. |
+| Apps missing after reboot | `systemctl is-enabled pm2-<USER>`; then `su - <USER>` → `pm2 resurrect` → `pm2 save`. |
+| `npm ci` fails on Node version | install Node 20.19+/22.x. |
+| Enquiry form 500 | missing/invalid SMTP values; `pm2 logs merit-web`. `EMAIL_FROM` must match the authenticated sender. |
 
 ---
 
-## 9. Files in this kit
+# D. Gotchas
+
+- **Never edit generated** `conf/web/<HOST>/nginx.conf` or `nginx.ssl.conf`;
+  Hestia overwrites them. Only `*_custom` and templates persist.
+- **ACME** is served from `public_html` by both template files, so renewals
+  survive the proxy.
+- **Nitro does not read `.env` in production**; PM2 passes `--env-file`.
+- **Do not run `npm`/`pm2` as root**; use the site user. Root only for templates
+  and systemd.
+- **`npm run build` needs devDependencies** (`tailwindcss`, `color-mode`), hence
+  `npm ci --include=dev`.
+- **Hestia backups** cover `public_html`; the app and `.env` live in
+  `~/apps/<HOST>`. Include that folder in your own backup or escrow the repo +
+  `.env`.
+- **Template upgrades**: custom files in
+  `/usr/local/hestia/data/templates/web/nginx{/php-fpm}` survive Hestia updates;
+  don't edit Hestia's `default.*`.
+
+---
+
+# E. Files in this kit
 
 ```text
 deploy/
-  README.md                    this runbook
+  README.md                    this runbook (fresh + release)
   deploy.sh                    pull → install → build → PM2 reload → health check
   ecosystem.config.cjs         PM2 app "merit-web", port from .env
   env.production.example       .env template
   hestia/
     merit-node.tpl             HTTP vhost template (proxy to Node)
     merit-node.stpl            HTTPS vhost template (proxy to Node)
-    install-template.sh        detects proxy/standalone and installs with the right ports
+    install-template.sh        detects proxy/standalone, installs with the right ports
     v1-redirect.conf_custom    apex snippet: 301 /v1/* -> the new host
 ```

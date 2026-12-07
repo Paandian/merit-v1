@@ -1,5 +1,23 @@
 # Changelog - Merit Skills Academy
 
+## [2026-12-08] - Deployment runbook completed: fresh + release
+
+### Changed
+- `deploy/README.md` rewritten as two explicit procedures:
+  - **A. Fresh deployment** — prerequisites, DNS, Hestia domain + TLS, clone and
+    `.env`, first build, PM2 boot unit (`pm2 startup` as root + `pm2 save`),
+    nginx template selection, smoke test, optional old-path retirement.
+  - **B. Release update** — pre-flight on the dev machine, `.env` backup,
+    `deploy.sh`, verification, one-release and whole-site rollback,
+    config-only changes (env, base URL, template, port).
+  - Added a troubleshooting table and the lessons from this launch.
+- `deploy/deploy.sh` now works as both the first-run bootstrap and the update
+  command, retries the health check, and prints the deployed commit and time.
+
+### Verified
+- No runtime code changed; the runbook matches the commands actually used on
+  `167.99.71.136`.
+
 ## [2026-12-08] - Production launch on academy.merit.edu.my
 
 ### Added

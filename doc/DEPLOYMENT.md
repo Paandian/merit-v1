@@ -5,8 +5,9 @@
 **Existing site:** `https://merit.edu.my/v1/` — to be retired with a 301
 redirect to the subdomain (see `deploy/README.md` §6).
 
-The step-by-step runbook is [`deploy/README.md`](../deploy/README.md). This file
-is the factual summary for future agents.
+The step-by-step runbook is [`deploy/README.md`](../deploy/README.md): part A is
+a fresh deployment, part B is a release update (deploy, verify, roll back), plus
+a troubleshooting table. This file is the factual summary for future agents.
 
 ---
 
