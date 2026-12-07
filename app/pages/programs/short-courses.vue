@@ -1,5 +1,7 @@
 <script setup>
 const t = inject('t')
+
+useSeoMeta({ robots: 'noindex, nofollow' })
 const shortCourses = [
   { title: 'Intensive Course in Asian Cuisine', desc: 'Focus on ingredients, techniques, and culture behind popular Asian dishes.' },
   { title: 'Professional Bartending Course', desc: 'Cocktail recipes, bar setup, and professional service skills.' },
@@ -28,3 +30,4 @@ const shortCourses = [
     </div>
   </div>
 </template>
+

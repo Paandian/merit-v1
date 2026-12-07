@@ -1,5 +1,7 @@
 <script setup>
 const t = inject('t')
+
+useSeoMeta({ robots: 'noindex, nofollow' })
 </script>
 <template>
   <div class="py-24 bg-white dark:bg-slate-950 transition-colors duration-300 min-h-[60vh]">
@@ -9,3 +11,4 @@ const t = inject('t')
     </div>
   </div>
 </template>
+

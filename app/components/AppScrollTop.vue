@@ -2,18 +2,16 @@
 const isVisible = ref(false)
 
 const checkScroll = () => {
-  isVisible.value = window.scrollY > 400
+  isVisible.value = window.scrollY > 600
 }
 
 const scrollToTop = () => {
-  window.scrollTo({
-    top: 0,
-    behavior: 'smooth'
-  })
+  window.scrollTo({ top: 0, behavior: 'smooth' })
 }
 
 onMounted(() => {
-  window.addEventListener('scroll', checkScroll)
+  window.addEventListener('scroll', checkScroll, { passive: true })
+  checkScroll()
 })
 
 onUnmounted(() => {
@@ -23,21 +21,22 @@ onUnmounted(() => {
 
 <template>
   <Transition
-    enter-active-class="transition duration-300 ease-out"
-    enter-from-class="opacity-0 translate-y-10"
+    enter-active-class="transition duration-200 ease-out"
+    enter-from-class="opacity-0 translate-y-2"
     enter-to-class="opacity-100 translate-y-0"
-    leave-active-class="transition duration-200 ease-in"
+    leave-active-class="transition duration-150 ease-in"
     leave-from-class="opacity-100 translate-y-0"
-    leave-to-class="opacity-0 translate-y-10"
+    leave-to-class="opacity-0 translate-y-2"
   >
     <button
       v-if="isVisible"
-      @click="scrollToTop"
-      class="fixed bottom-8 right-8 z-50 p-4 bg-merit-orange text-white rounded-full shadow-2xl hover:bg-orange-600 dark:hover:bg-orange-500 hover:-translate-y-1 transition-all group"
+      type="button"
+      class="scroll-top"
       aria-label="Scroll to top"
+      @click="scrollToTop"
     >
-      <svg class="w-6 h-6 transform group-hover:-translate-y-0.5 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 10l7-7m0 0l7 7m-7-7v18"></path>
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+        <path d="M12 19V5m-6 6 6-6 6 6" />
       </svg>
     </button>
   </Transition>

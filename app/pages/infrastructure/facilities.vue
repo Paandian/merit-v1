@@ -1,5 +1,7 @@
 <script setup>
 const t = inject('t')
+
+useSeoMeta({ robots: 'noindex, nofollow' })
 const facilities = [
   { 
     name: 'Modern Training Kitchens', 
@@ -51,3 +53,4 @@ const facilities = [
     </div>
   </div>
 </template>
+

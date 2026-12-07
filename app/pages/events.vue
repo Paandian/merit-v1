@@ -1,5 +1,7 @@
 <script setup>
 const t = inject('t')
+
+useSeoMeta({ robots: 'noindex, nofollow' })
 const events = [
   {
     year: '2025',
@@ -60,3 +62,4 @@ const events = [
     </div>
   </div>
 </template>
+

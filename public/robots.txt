@@ -1,2 +1,5 @@
-User-Agent: *
-Disallow:
+User-agent: *
+Allow: /
+Disallow: /v1/design-variants
+
+Sitemap: https://merit.edu.my/v1/sitemap.xml

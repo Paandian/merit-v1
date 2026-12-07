@@ -1,5 +1,7 @@
 <script setup>
 const t = inject('t')
+
+useSeoMeta({ robots: 'noindex, nofollow' })
 const programs = [
   {
     title: 'Diploma in Food and Beverage Management',
@@ -36,3 +38,4 @@ const programs = [
     </div>
   </div>
 </template>
+

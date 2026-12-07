@@ -1,75 +1,96 @@
-# Nuxt Minimal Starter
+# Merit Skills Academy — Website
 
-Look at the [Nuxt documentation](https://nuxt.com/docs/getting-started/introduction) to learn more.
+Nuxt 4 / Vue 3 website for Merit Skills Academy Sdn Bhd, a JPK-accredited training centre (L02145) in Skudai, Johor.
 
-## Setup
+## Stack
 
-Make sure to install dependencies:
+- Nuxt 4 (Vue 3) with SSR
+- Tailwind CSS
+- Nuxt server routes (Nitro)
+- PM2 + Nginx on the DigitalOcean droplet
+- MySQL is planned for lead storage and the admin view
+
+## Local development
 
 ```bash
-# npm
 npm install
-
-# pnpm
-pnpm install
-
-# yarn
-yarn install
-
-# bun
-bun install
+npm run dev
 ```
 
-## Development Server
+The site is configured for the `/v1/` base path:
 
-Start the development server on `http://localhost:3000`:
-
-```bash
-# npm
-npm run dev
-
-# pnpm
-pnpm dev
-
-# yarn
-yarn dev
-
-# bun
-bun run dev
+```text
+http://localhost:3000/v1/
 ```
 
 ## Production
 
-Build the application for production:
-
 ```bash
-# npm
 npm run build
-
-# pnpm
-pnpm build
-
-# yarn
-yarn build
-
-# bun
-bun run build
+npm run start
 ```
 
-Locally preview production build:
+The PM2 process runs `.output/server/index.mjs` on `127.0.0.1:3000`. Nginx proxies `https://merit.edu.my/v1/` to that process.
 
-```bash
-# npm
-npm run preview
+`deploy.sh` and `ecosystem.config.cjs` are still the deployment path.
 
-# pnpm
-pnpm preview
+## Content source of truth
 
-# yarn
-yarn preview
+The printed brochure and the client's December 2026 programme list are the source of truth. Do not use `resources/ChatGPT - MSA - Profile - Compiled.docx` as published copy; it contains unverified claims and invented-looking details.
 
-# bun
-bun run preview
+Confirmed facts currently used:
+
+- Founded 2003, Taman Pulai Utama, Skudai, Johor
+- JPK Centre L02145
+- F&B Service Operation `I561-002-2:2018` — SKM Level 2 — active
+- F&B Operation Supervision `I561-002-3:2018` — SKM Level 3 — PPA-PPT active, full-time pending
+- Computer System Operation `IT-020-3:2013` — SKM Level 3 — PPA-PPT active, full-time pending
+- Other F&B/IT programmes are marked pending verification in `app/data/programmes.ts`
+- PPA-PPT guidance is 3–5 days; guidance and JPK exam fees are separate
+- Fees, intakes, staff and partner claims still need client confirmation before publishing
+
+See `doc/website-audit-2026-12.md` for the full audit and rationale.
+
+## Key routes
+
+- `/` — home
+- `/programmes` — programme index
+- `/programmes/[slug]` — programme detail
+- `/programmes/rpel-ppt` — PPA-PPT
+- `/about` — about and campus
+- `/accreditation` — accreditation documents
+- `/employers` — employer training
+- `/contact` — contact and enquiry
+- `/privacy` — privacy notice
+
+Legacy pages under `app/pages/events.vue`, `infrastructure/`, `programs/` and `services/` are marked `noindex` until they are rebuilt or removed.
+
+## Design system
+
+- Display: Fraunces
+- Body/UI: Archivo
+- Palette: paper `#F4EFE6`, ink `#151A1E`, orange `#D9481C` / `#B93A13`, pine `#123D35`, clay `#C9BFB2`
+- Tokens and components: `app/assets/css/main.css`
+- No gradients, glows, pulsing rings or nested cards
+- Real brochure photography lives in `public/images/site/`
+
+## Environment
+
+Copy `.env.example` to `.env` and fill in the SMTP values before testing the enquiry form.
+
+```text
+EMAIL_SMTP_HOST=
+EMAIL_SMTP_PORT=587
+EMAIL_SMTP_USER=
+EMAIL_SMTP_PASS=
+EMAIL_FROM=
+EMAIL_TO=
 ```
 
-Check out the [deployment documentation](https://nuxt.com/docs/getting-started/deployment) for more information.
+## Next
+
+- Verify fees, intakes, staff and partner claims
+- Replace brochure crops with original campus photography
+- Add MySQL lead storage and an admin view
+- Rebuild or remove the remaining legacy pages
+- Add route-based EN/BM bilingual pages and hreflang

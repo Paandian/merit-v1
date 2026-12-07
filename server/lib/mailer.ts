@@ -1,7 +1,6 @@
 import nodemailer from 'nodemailer'
 
 export function createTransporter() {
-  // Uses SMTP transport. Configure via environment variables on the server.
   const host = process.env.EMAIL_SMTP_HOST || 'smtp.gmail.com'
   const port = Number(process.env.EMAIL_SMTP_PORT || 587)
   const user = process.env.EMAIL_SMTP_USER
@@ -14,27 +13,83 @@ export function createTransporter() {
   return nodemailer.createTransport({
     host,
     port,
-    secure: port === 465, // true for 465, false for other ports
+    secure: port === 465,
     auth: user && pass ? { user, pass } : undefined,
   })
 }
 
-export async function sendInquiryEmail({ name, whatsapp, industry, experience, locale }) {
+function escapeHtml(value: unknown) {
+  return String(value ?? '')
+    .replaceAll('&', '&amp;')
+    .replaceAll('<', '&lt;')
+    .replaceAll('>', '&gt;')
+    .replaceAll('"', '&quot;')
+    .replaceAll("'", '&#39;')
+}
+
+export async function sendInquiryEmail({
+  name,
+  whatsapp,
+  email,
+  industry,
+  experience,
+  locale,
+  source,
+}: {
+  name: string
+  whatsapp: string
+  email?: string
+  industry?: string
+  experience?: string
+  locale?: string
+  source?: string
+}) {
   const transporter = createTransporter()
   const from = process.env.EMAIL_FROM || 'Merit Website <no-reply@merit.edu.my>'
   const to = process.env.EMAIL_TO || 'operation@merit.edu.my'
 
-  const subject = `[Merit Website] New inquiry from ${name}`
-  const text = `New inquiry\n\nName: ${name}\nWhatsApp: ${whatsapp}\nProgram: ${industry || 'N/A'}\nBackground: ${experience || 'N/A'}\nLocale: ${locale || 'en'}`
-  const html = `<p>New inquiry received via the website:</p>
-    <ul>
-      <li><strong>Name:</strong> ${name}</li>
-      <li><strong>WhatsApp:</strong> ${whatsapp}</li>
-      <li><strong>Program/Interest:</strong> ${industry || 'N/A'}</li>
-      <li><strong>Background / Message:</strong> ${experience || 'N/A'}</li>
-      <li><strong>Locale:</strong> ${locale || 'en'}</li>
-    </ul>`
+  const safeName = escapeHtml(name)
+  const safeWhatsapp = escapeHtml(whatsapp)
+  const safeEmail = escapeHtml(email)
+  const safeIndustry = escapeHtml(industry || 'N/A')
+  const safeExperience = escapeHtml(experience || 'N/A')
+  const safeLocale = escapeHtml(locale || 'en')
+  const safeSource = escapeHtml(source || 'website')
 
-  const info = await transporter.sendMail({ from, to, subject, text, html })
+  const subject = `[Merit Website] New enquiry from ${name}`
+
+  const text = [
+    'New enquiry',
+    '',
+    `Name: ${name}`,
+    `WhatsApp: ${whatsapp}`,
+    `Email: ${email || 'N/A'}`,
+    `Interest: ${industry || 'N/A'}`,
+    `Background: ${experience || 'N/A'}`,
+    `Locale: ${locale || 'en'}`,
+    `Source: ${source || 'website'}`,
+  ].join('\n')
+
+  const html = `
+    <p>New enquiry received via the website:</p>
+    <ul>
+      <li><strong>Name:</strong> ${safeName}</li>
+      <li><strong>WhatsApp:</strong> ${safeWhatsapp}</li>
+      <li><strong>Email:</strong> ${safeEmail || 'N/A'}</li>
+      <li><strong>Interest:</strong> ${safeIndustry}</li>
+      <li><strong>Background / message:</strong> ${safeExperience}</li>
+      <li><strong>Locale:</strong> ${safeLocale}</li>
+      <li><strong>Source:</strong> ${safeSource}</li>
+    </ul>
+  `
+
+  const info = await transporter.sendMail({
+    from,
+    to,
+    replyTo: email || undefined,
+    subject,
+    text,
+    html,
+  })
   return info
 }

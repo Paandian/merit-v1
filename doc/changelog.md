@@ -1,5 +1,42 @@
 # Changelog - Merit Skills Academy
 
+## [2026-12-07] - Redesign foundation, content correction and trust fixes
+
+### Added
+- New design foundation in `app/assets/css/main.css`: Fraunces + Archivo, paper/ink/orange/pine palette, 1240px grid, 1px rules, restrained motion and reduced-motion support.
+- New home page sections: hero, three audience pathways, programme table, PPA-PPT, campus, industry partners, about strip and enquiry form.
+- New pages: `/programmes`, `/programmes/[slug]`, `/programmes/rpel-ppt`, `/employers`, `/privacy` and a branded 404 page.
+- Real brochure photography extracted to `public/images/site/` for the hero, classroom, practical room, students, partner wall and location map.
+- `app/data/programmes.ts` with the actual JPK programme list and statuses.
+- `app/data/site-content.ts` with EN/BM copy for the new sections.
+- `public/sitemap.xml` and a robots file pointing to it.
+- Rate limiting, consent validation, honeypot handling and HTML escaping for the enquiry endpoint.
+
+### Changed
+- Content corrected to the brochure and client brief: founded **2003**, not 1995/2009; JPK Centre **L02145**; F&B Service Operation **I561-002-2:2018** (Level 2, active); F&B Operation Supervision **I561-002-3:2018** (Level 3, PPA-PPT active, full-time pending); Computer System Operation **IT-020-3:2013** (Level 3, PPA-PPT active); other programmes marked pending verification.
+- The enquiry form now asks for F&B, PPA-PPT, Computer Systems, Employer or Other — no automotive/electrical/administration/construction.
+- Header and footer rebuilt around the real programmes and contact details.
+- Accreditation page rebuilt; public documents use compressed 1000px thumbnails.
+- "No Display" accreditation entries are removed from the page and their images are no longer rendered.
+- Legacy unfinished pages are `noindex` until they are rebuilt.
+- `design-variants` moved out of the public pages directory to `doc/design-variants.vue.txt`.
+
+### Fixed
+- Missing `<html lang>`, unnamed icon buttons/links, unlabelled select and low-contrast text on the new pages.
+- Enquiry form error handling: inline error/success states, labels, consent and WhatsApp fallback.
+- Privacy leak where SSM/MBIP/MOF images were visible despite "No Display".
+- 13.79 MB certificate PNGs displayed as 192×256 thumbnails; compressed versions now load instead.
+- Mobile menu now teleports to `<body>`, locks scroll, closes on Escape and navigates correctly.
+- Footer/header brand links no longer have mismatched accessible names.
+- Lighthouse on the new home: Accessibility **100**, Best Practices **100**, SEO **100**.
+
+### Pending
+- Rebuild or remove the remaining legacy pages: Events, Facilities, Resources, short courses and the old service stubs.
+- Verify current fees, intake dates, staff and partner claims with the client before publishing.
+- Replace brochure crops with original campus/kitchen photography.
+- MySQL lead storage and an admin view (the API still sends email only).
+- Full route-based EN/BM bilingual experience.
+
 ## [2026-02-13] - Production Deployment Setup
 
 ### Added

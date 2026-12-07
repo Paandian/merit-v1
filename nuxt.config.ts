@@ -3,37 +3,39 @@ export default defineNuxtConfig({
   compatibilityDate: '2024-11-01',
   devtools: { enabled: false },
   modules: ['@nuxtjs/tailwindcss', '@nuxtjs/color-mode'],
+  css: ['~/assets/css/main.css'],
   app: {
     baseURL: '/v1/',
     head: {
-      title: 'Merit Skills Academy | Excellence in TVET & RPEL Malaysia',
+      title: 'Merit Skills Academy | F&B and Computer Systems Training, Skudai',
       meta: [
         { charset: 'utf-8' },
         { name: 'viewport', content: 'width=device-width, initial-scale=1' },
-        { name: 'description', content: 'Merit Skills Academy is a premier TVET training provider in Malaysia, specializing in RPEL/PPT certification and SLaPB courses. Transform your experience into SKM.' },
-        { name: 'keywords', content: 'TVET Malaysia, SKM certification, RPEL Malaysia, PPT certification, Merit Skills Academy, Skudai training center, vocational training' },
-        { property: 'og:title', content: 'Merit Skills Academy | Excellence in TVET & RPEL' },
-        { property: 'og:description', content: 'Transform your professional experience into a recognized SKM certification. Premier TVET excellence in Johor.' },
-        { property: 'og:image', content: '/images/hero-right.png' },
+        {
+          name: 'description',
+          content:
+            'JPK-accredited training centre L02145 in Skudai, Johor. F&B service, supervision, computer systems and PPA-PPT assessment.',
+        },
+        { name: 'theme-color', content: '#F4EFE6' },
         { property: 'og:type', content: 'website' },
         { name: 'twitter:card', content: 'summary_large_image' },
-        { name: 'twitter:title', content: 'Merit Skills Academy | TVET & RPEL Excellence' },
-        { name: 'twitter:description', content: 'Transform your skills into recognized SKM credentials. Join Malaysia\'s leading TVET academy.' },
-        { name: 'theme-color', content: '#1E3A8A' }
       ],
       link: [
-        { rel: 'icon', type: 'image/png', href: '/images/logo.png' },
+        { rel: 'icon', type: 'image/png', href: '/v1/images/logo.png' },
         { rel: 'preconnect', href: 'https://fonts.googleapis.com' },
         { rel: 'preconnect', href: 'https://fonts.gstatic.com', crossorigin: '' },
-        { rel: 'stylesheet', href: 'https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Open+Sans:wght@400;500;600&family=Raleway:wght@500;600;700&family=Oswald:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&family=Montserrat:wght@400;500;600;700&family=Lora:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap' }
-      ]
-    }
+        {
+          rel: 'stylesheet',
+          href: 'https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&display=swap',
+        },
+      ],
+    },
   },
   colorMode: {
     classSuffix: '',
     preference: 'light',
     fallback: 'light',
-    storageKey: 'nuxt-color-mode'
+    storageKey: 'nuxt-color-mode',
   },
   tailwindcss: {
     config: {
@@ -41,26 +43,34 @@ export default defineNuxtConfig({
       theme: {
         extend: {
           colors: {
+            paper: '#F4EFE6',
+            ink: '#151A1E',
+            pine: '#123D35',
+            clay: '#C9BFB2',
+            orange: {
+              DEFAULT: '#D9481C',
+              strong: '#B93A13',
+            },
             merit: {
-              orange: '#F05822',
-              blue: '#1E3A8A',
-              light: '#EFF6FF',
-              accent: '#3B82F6'
-            }
+              orange: '#D9481C',
+              blue: '#151A1E',
+              light: '#F4EFE6',
+              accent: '#D9481C',
+            },
           },
           fontFamily: {
-            sans: ['"Open Sans"', 'sans-serif'],
-            heading: ['Poppins', 'sans-serif'],
-            brand: ['"Playfair Display"', 'serif'],
-            'nav-a': ['Raleway', 'sans-serif'],
-            'nav-b': ['Oswald', 'sans-serif'],
-            'nav-c': ['"Playfair Display"', 'serif'],
-            'nav-d': ['Montserrat', 'sans-serif'],
-            'nav-e': ['Lora', 'serif'],
-            'nav-f': ['Inter', 'sans-serif'],
-          }
-        }
-      }
-    }
-  }
+            sans: ['Archivo', 'system-ui', 'sans-serif'],
+            heading: ['Fraunces', 'Georgia', 'serif'],
+            brand: ['Archivo', 'sans-serif'],
+            'nav-a': ['Archivo', 'sans-serif'],
+            'nav-b': ['Archivo', 'sans-serif'],
+            'nav-c': ['Archivo', 'sans-serif'],
+            'nav-d': ['Archivo', 'sans-serif'],
+            'nav-e': ['Archivo', 'sans-serif'],
+            'nav-f': ['Archivo', 'sans-serif'],
+          },
+        },
+      },
+    },
+  },
 })
