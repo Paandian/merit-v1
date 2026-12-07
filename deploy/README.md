@@ -142,10 +142,17 @@ cd /home/servai/apps/<HOST>
 ./deploy/hestia/install-template.sh <HOST> 3001
 ```
 
-Then in Hestia → Web → `<HOST>` → edit → pick **merit-node** in the NGINX
-template dropdown. On this panel it is the list that currently shows `default`
-next to *Backend Template / PHP-FPM*; if it appears under *Proxy Template*
-instead, use that one. Save.
+The installer reads `/usr/local/hestia/conf/hestia.conf` and picks the right
+mode automatically:
+
+| Stack | Port variables | Template dir | Dropdown |
+|---|---|---|---|
+| `PROXY_SYSTEM=nginx` (nginx → Apache) | `%proxy_port%` / `%proxy_ssl_port%` | `.../web/nginx/` | **Proxy Template** |
+| `WEB_SYSTEM=nginx` (standalone + php-fpm) | `%web_port%` / `%web_ssl_port%` | `.../web/nginx/php-fpm/` | Web/Backend template |
+
+On this droplet the first row applies. In Hestia → Web → `<HOST>` → edit, open
+the **Proxy Template** dropdown (below *Backend Template PHP-FPM*), choose
+**merit-node**, save.
 
 Hestia rebuilds the vhost. Verify:
 
@@ -156,10 +163,8 @@ sudo systemctl reload nginx
 
 The app should now answer on `https://<HOST>/`.
 
-The installer drops the template in both `/usr/local/hestia/data/templates/web/nginx/php-fpm/`
-and `/usr/local/hestia/data/templates/web/nginx/` when they exist, so it shows
-up in whichever dropdown this Hestia uses. Neither directory is rebuilt by
-Hestia upgrades; only `merit-node` is added, nothing existing is modified.
+Only a `merit-node.tpl`/`.stpl` pair is added to the template directory; nothing
+existing is modified, and Hestia upgrades do not touch that folder.
 
 ---
 

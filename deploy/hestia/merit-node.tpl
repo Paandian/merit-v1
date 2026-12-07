@@ -1,8 +1,9 @@
-# Hestia nginx template — HTTP. Copy with install-template.sh, do not edit in place.
-# The app is behind the host root; __APP_PORT__ is replaced by the installer.
+# Hestia nginx template — HTTP. Installed by install-template.sh; do not edit in place.
+# __LISTEN_PORT__ is substituted with the port variable for this server's mode
+# (%proxy_port% when nginx fronts Apache, %web_port% when nginx is standalone).
 
 server {
-    listen      %ip%:%web_port%;
+    listen      %ip%:__LISTEN_PORT__;
     server_name %domain_idn% %alias_idn%;
     root        %docroot%;
     index       index.html;
