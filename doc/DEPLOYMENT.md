@@ -102,10 +102,8 @@ curl -sS -o /dev/null -w '%{http_code}\n' https://merit.edu.my/v1/
       password for the sending account (or an SMTP relay) and set all six keys.
 - [ ] Full smoke test of every route, dark mode, BM/EN, enquiry and
       accreditation request.
-- [ ] Reboot test: confirm pm2-servai is enabled and both apps return after boot.
-- [ ] Retire `/v1`: apply `deploy/hestia/v1-redirect.conf_custom`, then
-      `pm2 delete merit-v1` and `pm2 save`.
-- [ ] Update the build's canonical/OG once the final host is confirmed (already
-      `NUXT_PUBLIC_SITE_URL`).
+- [ ] Reboot test: confirm `pm2-servai` restores `merit-web` after an actual boot.
+- [x] Retire `/v1`: 301 applied, paths preserved, `pm2 delete merit-v1`, `pm2 save`.
+- [ ] Lighthouse pass on the live host.
 
-See `deploy/README.md` for the exact commands.
+See `deploy/README.md` and `doc/HANDOFF-2026-12-08.md`.

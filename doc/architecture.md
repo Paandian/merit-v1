@@ -1,8 +1,9 @@
 # Architecture — Merit Skills Academy website
 
-**Updated:** 2026-12-07
-**Repo:** `D:\GitHub\merit-v1`
-**Base URL:** `/v1/`
+**Updated:** 2026-12-08
+**Repo:** `merit-v1`
+**Live:** `https://academy.merit.edu.my/`
+**Base path:** `/` on the subdomain; `NUXT_APP_BASE_URL` defaults to `/v1/` for legacy builds
 **Default theme:** Aboard adaptation
 
 ---

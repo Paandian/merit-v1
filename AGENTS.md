@@ -3,15 +3,19 @@
 Instructions for coding agents working in this repo. Read this before changing
 the site.
 
-**Start here:** [`doc/HANDOFF-2026-12-07.md`](doc/HANDOFF-2026-12-07.md) ·
+**Start here:** [`doc/HANDOFF-2026-12-08.md`](doc/HANDOFF-2026-12-08.md) ·
 **Backlog:** [`doc/TASKS.md`](doc/TASKS.md) · **Architecture:** [`doc/architecture.md`](doc/architecture.md)
+
+Previous handoff: [`doc/HANDOFF-2026-12-07.md`](doc/HANDOFF-2026-12-07.md).
 
 ---
 
 ## 1. What this project is
 
 Nuxt 4 / Vue 3 / Nitro site for Merit Skills Academy Sdn Bhd, a JPK-accredited
-TVET centre (L02145) in Skudai, Johor. Served under `/v1/`.
+TVET centre (L02145) in Skudai, Johor. Live at `https://academy.merit.edu.my/`;
+the build mount point is env-driven (`NUXT_APP_BASE_URL`, default `/v1/` for
+legacy builds).
 
 Current programme scope: F&B and computer systems. The IA is multi-school ready,
 but do not market unverified schools or programmes.
@@ -179,6 +183,10 @@ and the accreditation request flow.
 
 ## 10. Current status
 
-The Aboard redesign and three-image hero loop are complete and uncommitted as of
-2026-12-07. Next work: commit, MySQL/admin, route-based BM/EN, deployment. See
-`doc/TASKS.md`.
+**Live:** `https://academy.merit.edu.my/` on the DigitalOcean droplet
+`167.99.71.136` (HestiaCP 1.10.10, user `servai`, PM2 `merit-web` on
+`127.0.0.1:3001`). The old `merit.edu.my/v1` 301-redirects to it.
+
+The Aboard redesign and hero loop are committed. Next work: SMTP/enquiry test,
+full live smoke test, then MySQL/admin and route-based BM/EN. See
+`doc/TASKS.md` and `doc/HANDOFF-2026-12-08.md`.

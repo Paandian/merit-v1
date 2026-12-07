@@ -37,7 +37,8 @@ systems are marketed today.
 - **Build:** passing.
 - **Lighthouse:** 100 / 100 / 100 on home and core pages.
 - **Mobile:** 390px checked, no horizontal overflow.
-- **Production:** untouched.
+- **Production:** **live** at `https://academy.merit.edu.my/` since 2026-12-08 (HestiaCP, PM2 `merit-web`, port 3001). `/v1` 301-redirects to it.
+- **Email:** SMTP credentials still to be added; the enquiry form is untested live.
 
 ---
 
@@ -80,13 +81,13 @@ Prompt pack and wiring: `resources/design/prompt-templates/MSA-IMAGE-PROMPTS.md`
 
 ## Next
 
-1. Commit the completed Aboard/home work.
-2. MySQL + admin for programmes, events, enquiries, accreditation requests.
-3. Route-based BM/EN pages and hreflang.
-4. Deployment and enquiry-form smoke test.
+1. SMTP app password and enquiry-form test on the live host.
+2. Reboot test, full route sweep, live Lighthouse.
+3. MySQL + admin for programmes, events, enquiries, accreditation requests.
+4. Route-based BM/EN pages and hreflang.
 5. Collect the remaining client facts.
 
-See `doc/TASKS.md` for detail.
+See `doc/TASKS.md` and `doc/HANDOFF-2026-12-08.md` for detail.
 
 ---
 

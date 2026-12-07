@@ -17,7 +17,7 @@ npm install
 npm run dev
 ```
 
-The site is configured for the `/v1/` base path:
+The local dev server is configured for the `/v1/` base path:
 
 ```text
 http://localhost:3000/v1/
@@ -25,14 +25,24 @@ http://localhost:3000/v1/
 
 ## Production
 
+**Live:** <https://academy.merit.edu.my/> — DigitalOcean droplet, HestiaCP,
+PM2 `merit-web` on `127.0.0.1:3001`. The old `merit.edu.my/v1` 301-redirects to
+the subdomain.
+
+The mount point is build-time env:
+
 ```bash
-npm run build
-npm run start
+NUXT_APP_BASE_URL=/ NUXT_PUBLIC_SITE_URL=https://academy.merit.edu.my npm run build
 ```
 
-The PM2 process runs `.output/server/index.mjs` on `127.0.0.1:3000`. Nginx proxies `https://merit.edu.my/v1/` to that process.
+Updates and first-time setup: [`deploy/README.md`](deploy/README.md).
 
-`deploy.sh` and `ecosystem.config.cjs` are still the deployment path.
+```bash
+cd ~/apps/academy.merit.edu.my && ./deploy/deploy.sh
+```
+
+`deploy.sh` and `ecosystem.config.cjs` at the repository root are the legacy
+`/v1/` path and are no longer used.
 
 ## Content source of truth
 
@@ -114,7 +124,7 @@ EMAIL_TO=
 
 ## Next
 
-- Commit the completed Aboard/home work
+- Add SMTP credentials and smoke-test the enquiry form on the live site
 - Verify fees, intakes, staff, partner claims, hostel, floor plan and accreditation validity
 - Add MySQL lead storage and an admin view
 - Add route-based EN/BM bilingual pages and hreflang

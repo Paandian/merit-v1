@@ -1,22 +1,31 @@
 # Task board — Merit Skills Academy
 
-**Updated:** 2026-12-07
+**Updated:** 2026-12-08
 **Legend:** `[ ]` open · `[~]` in progress · `[x]` done
 
 ---
 
 ## Now
 
-- [~] **Subdomain launch.** DNS record + Hestia domain + `deploy/` kit. Runbook: `deploy/README.md`; facts: `doc/DEPLOYMENT.md`.
-  - [ ] choose the host name
-  - [ ] add the DigitalOcean A record (`167.99.71.136`)
-  - [ ] create the Hestia web domain with Let's Encrypt
-  - [ ] deploy to port 3001 as PM2 `merit-web`
-  - [ ] switch the Hestia nginx template to `merit-node`
-- [ ] **Production deploy:** DigitalOcean, PM2, Nginx `/v1/` proxy, `.env` SMTP values, then smoke-test `/v1/`, enquiry and accreditation request. Runbook: `doc/DEPLOYMENT.md`.
-- [ ] **Client facts:** confirm fees, intakes, staff, partners, hostel/transport, floor plan and accreditation validity. Do not publish guesses.
-- [ ] **SMTP:** fill `.env` values and test the enquiry form end-to-end.
-- [ ] **Commit the deployment-kit changes** (env-driven baseURL, `useSiteMeta`, `deploy/`, docs).
+- [ ] **SMTP + enquiry form (next session, first job).**
+  - `[ ]` create a Google Workspace app password for the sending account
+  - `[ ]` set `EMAIL_SMTP_USER`, `EMAIL_SMTP_PASS`, `EMAIL_FROM`, `EMAIL_TO`
+        in `/home/servai/apps/academy.merit.edu.my/.env` (replace `<APP PASSWORD>`)
+  - `[ ]` `su - servai` → `pm2 restart merit-web --update-env`
+  - `[ ]` submit the live form and confirm mail at `operation@merit.edu.my`
+  - `[ ]` check `pm2 logs merit-web --lines 50` if it fails (nodemailer error)
+- [ ] **Reboot test.** `systemctl is-enabled pm2-servai` is done; confirm after an
+      actual reboot that `merit-web` restores (`pm2 list`) and the site answers.
+- [ ] **Full live smoke test** on `https://academy.merit.edu.my/`:
+  - `[ ]` every route: home, programmes, programme detail, PPA-PPT, about,
+        facilities, events, employers, contact, privacy, accreditation, 404
+  - `[ ]` dark/bright toggle and persistence
+  - `[ ]` BM/EN toggle
+  - `[ ]` canonical / OG / JSON-LD show `academy.merit.edu.my`
+  - `[ ]` no console errors, no `_nuxt` 404s
+  - `[ ]` Lighthouse 100 accessibility / best-practices / SEO on `/` and `/programmes`
+- [ ] **Client facts:** confirm fees, intakes, staff, partners, hostel/transport,
+      floor plan and accreditation validity. Do not publish guesses.
 
 ## Next
 
@@ -31,20 +40,25 @@
   - `[ ]` move inline locale state to routes
   - `[ ]` hreflang and canonical per language
   - `[ ]` language persistence and switcher
-- [ ] **Legacy pages:** rebuild or remove `infrastructure/`, `programs/`, `services/`, `design-variants`.
+- [ ] **Legacy pages:** rebuild or remove `infrastructure/`, `programs/`,
+      `services/`, `design-variants`.
 
 ## Later / optional
 
-- [ ] Full-bleed dark documentary bands for the home PPA and employer sections (approved as a direction, not built).
+- [ ] Full-bleed dark documentary bands for the home PPA and employer sections
+      (approved as a direction, not built).
 - [ ] Real floor plan once the campus drawing is final.
-- [ ] Replace remaining facility images with actual campus photography when available.
+- [ ] Replace remaining facility images with actual campus photography.
 - [ ] Accessibility and Lighthouse pass after admin/i18n work.
 - [ ] Remove the archived editorial theme once the client is fully signed off.
+- [ ] Delete `public_html/v1_app_folder` on the server once the redirect has
+      been live for a few weeks (rollback copy).
 
 ## Done
 
 - [x] Full visual audit and AI-slop review (`doc/website-audit-2026-12.md`).
-- [x] Rebuilt home, programmes, PPA-PPT, about, facilities, events, employers, contact, privacy, accreditation, 404.
+- [x] Rebuilt home, programmes, PPA-PPT, about, facilities, events, employers,
+      contact, privacy, accreditation, 404.
 - [x] Official logo, corporate orange and corrected address.
 - [x] Factual profile rewrite and verification log.
 - [x] Generated facility/page-hero images and PNG → WebP pipeline.
@@ -55,5 +69,17 @@
 - [x] Header rest/scroll transition staged and slowed.
 - [x] PPA-PPT bright-mode visibility fix.
 - [x] 100/100/100 Lighthouse on home and core pages; 390px overflow check.
-- [x] Handoff, architecture, status, changelog, agent guide and prompt pack updated.
-- [x] Dark/bright toggle working — `html.dark .theme-aboard` token override, `color-scheme` follows the theme.
+- [x] Dark/bright toggle working — `html.dark .theme-aboard` token override,
+      `color-scheme` follows the theme.
+- [x] Deployment kit (`deploy/`) with env-driven base URL, PM2 config,
+      Hestia nginx templates and runbook.
+- [x] **Production launch — `https://academy.merit.edu.my/` live.**
+  - [x] DigitalOcean A record → `167.99.71.136`
+  - [x] Hestia web domain + Let's Encrypt (ECDSA, HSTS)
+  - [x] app at `/home/servai/apps/academy.merit.edu.my`, PM2 `merit-web` on
+        `127.0.0.1:3001`
+  - [x] Hestia Proxy Template `merit-node`
+  - [x] `pm2-servai` systemd unit enabled for boot
+- [x] **`/v1` retired** — 301 to `https://academy.merit.edu.my/` with paths
+      preserved; `merit-v1` deleted from PM2; port 3000 free.
+- [x] `/journal` (OJS) and `/tech` confirmed unaffected on the apex.

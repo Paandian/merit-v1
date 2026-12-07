@@ -1,5 +1,33 @@
 # Changelog - Merit Skills Academy
 
+## [2026-12-08] - Production launch on academy.merit.edu.my
+
+### Added
+- Live site at `https://academy.merit.edu.my/` on the DigitalOcean droplet
+  `167.99.71.136` (HestiaCP, user `servai`).
+- Hestia nginx Proxy Template `merit-node` (`deploy/hestia/`), installed with
+  mode detection: `%proxy_port%` when nginx fronts Apache, `%web_port%` when
+  nginx is standalone.
+- PM2 `merit-web` on `127.0.0.1:3001`, `.env` via `node --env-file`,
+  `pm2-servai.service` enabled for boot.
+- `deploy/hestia/v1-redirect.conf_custom` — 301 from `/v1` and `/v1/*` to the
+  new host, paths preserved.
+
+### Changed
+- `/v1` retired: old `merit-v1` PM2 process deleted, port 3000 free; the old
+  app folder is kept on disk as a rollback copy.
+- `doc/DEPLOYMENT.md`, `doc/TASKS.md` and `AGENTS.md` now describe the live
+  deployment; `doc/HANDOFF-2026-12-08.md` is the current handoff.
+
+### Verified
+- `https://academy.merit.edu.my/` → 200; `/v1/programmes` → 301 to the new
+  host; `/journal/` → 200; `/tech` → 301 `/tech/` (unchanged).
+- Only `merit-web` remains in PM2; port 3001 is the only app listener.
+
+### Pending
+- SMTP app password and the end-to-end enquiry-form test.
+- Reboot test, full route sweep, live Lighthouse.
+
 ## [2026-12-08] - Deployment kit for the subdomain launch
 
 ### Added
