@@ -41,6 +41,15 @@ Convert new PNG masters to WebP:
 powershell -ExecutionPolicy Bypass -File public\images\site\heroes\convert-generated.ps1
 ```
 
+Deploy (on the droplet, as `servai`):
+
+```bash
+cd ~/web/<HOST>/app && ./deploy/deploy.sh
+```
+
+The mount point and public origin are build-time: `NUXT_APP_BASE_URL` (default
+`/v1/`) and `NUXT_PUBLIC_SITE_URL`. See `deploy/README.md`.
+
 ---
 
 ## 3. Architecture map
@@ -52,8 +61,10 @@ powershell -ExecutionPolicy Bypass -File public\images\site\heroes\convert-gener
 - `app/data/programmes.ts` — programme codes, levels, statuses.
 - `app/data/facilities.ts` — facilities.
 - `app/data/home-hero.ts` — three home hero slides and captions.
+- `app/composables/useSiteMeta.ts` — absolute canonical/OG URLs for the deploy target.
 - `app/pages/` — routes.
 - `server/api/consultation.post.ts` — enquiry endpoint.
+- `deploy/` — production kit: PM2, Hestia nginx templates, update script.
 - `resources/private/accreditation/` — originals; never publish.
 - `archive/` — rollback copies; gitignored.
 

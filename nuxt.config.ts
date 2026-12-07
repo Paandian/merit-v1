@@ -1,11 +1,22 @@
 // https://nuxt.com/docs/api/configuration/nuxt-config
+
+// The build-time mount point. Defaults to the legacy `/v1/` path; a subdomain
+// deployment sets NUXT_APP_BASE_URL=/ so the app sits at the host root.
+const baseURL = (process.env.NUXT_APP_BASE_URL || '/v1/').replace(/\/?$/, '/')
+
 export default defineNuxtConfig({
   compatibilityDate: '2024-11-01',
   devtools: { enabled: false },
   modules: ['@nuxtjs/tailwindcss', '@nuxtjs/color-mode'],
   css: ['~/assets/css/main.css'],
+  runtimeConfig: {
+    public: {
+      // Absolute site origin, no trailing slash. NUXT_PUBLIC_SITE_URL overrides.
+      siteUrl: process.env.NUXT_PUBLIC_SITE_URL || 'https://merit.edu.my',
+    },
+  },
   app: {
-    baseURL: '/v1/',
+    baseURL,
     head: {
       title: 'Merit Skills Academy | F&B and Computer Systems Training, Skudai',
       meta: [
@@ -21,8 +32,8 @@ export default defineNuxtConfig({
         { name: 'twitter:card', content: 'summary_large_image' },
       ],
       link: [
-        { rel: 'icon', type: 'image/png', href: '/v1/images/brand/favicon-32.png' },
-        { rel: 'apple-touch-icon', href: '/v1/images/brand/apple-touch-icon.png' },
+        { rel: 'icon', type: 'image/png', href: `${baseURL}images/brand/favicon-32.png` },
+        { rel: 'apple-touch-icon', href: `${baseURL}images/brand/apple-touch-icon.png` },
         { rel: 'preconnect', href: 'https://fonts.googleapis.com' },
         { rel: 'preconnect', href: 'https://fonts.gstatic.com', crossorigin: '' },
         {

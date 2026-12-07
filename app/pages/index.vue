@@ -1,4 +1,6 @@
 <script setup>
+const { absolute } = useSiteMeta()
+
 useSeoMeta({
   title: 'Merit Skills Academy | F&B and Computer Systems Training, Skudai',
   description:
@@ -6,7 +8,7 @@ useSeoMeta({
   ogTitle: 'Merit Skills Academy | Real skills. National recognition.',
   ogDescription:
     'F&B service, supervision and computer systems training in Skudai, Johor. JPK Centre L02145. PPA-PPT assessment for experienced workers.',
-  ogImage: 'https://merit.edu.my/v1/images/site/hero-student.jpg',
+  ogImage: absolute('images/site/hero-student.jpg'),
 })
 </script>
 

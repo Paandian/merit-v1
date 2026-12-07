@@ -145,10 +145,14 @@ Without these, the form fails in production. Test locally with `.env`.
 ## 9. Deployment
 
 - `npm run build`
-- PM2 runs `.output/server/index.mjs` on `127.0.0.1:3000`
-- Nginx proxies `https://merit.edu.my/v1/`
-- `deploy.sh` and `ecosystem.config.cjs` are the existing path
-- `app.baseURL` is `/v1/`
+- PM2 runs `.output/server/index.mjs` on `127.0.0.1:3000` for the legacy `/v1/` site
+- New subdomain site runs beside it on `127.0.0.1:3001`, PM2 name `merit-web`
+- Nginx proxies `https://merit.edu.my/v1/` (apex vhost) and the subdomain root
+- HestiaCP manages both; the subdomain needs a custom nginx template (`deploy/hestia/`)
+- `app.baseURL` comes from `NUXT_APP_BASE_URL` (default `/v1/`, subdomain `/`)
+- `deploy/` holds the kit; `deploy.sh` + `ecosystem.config.cjs` at the root are the legacy `/v1/` path
+
+See `doc/DEPLOYMENT.md` and `deploy/README.md`.
 
 ---
 

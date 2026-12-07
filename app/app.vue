@@ -3,6 +3,7 @@ import { legacyTranslations } from '~/data/legacy-translations'
 
 const colorMode = useColorMode()
 const route = useRoute()
+const { absolute } = useSiteMeta()
 const locale = ref('en')
 const isEditorial = computed(() => route.query.theme === 'editorial')
 const isAboard = computed(() => !isEditorial.value)
@@ -39,7 +40,7 @@ useHead({
   link: [
     {
       rel: 'canonical',
-      href: computed(() => `https://merit.edu.my${route.path}`),
+      href: computed(() => absolute(route.path)),
     },
   ],
   meta: computed(() =>
@@ -55,8 +56,8 @@ useHead({
         '@type': 'EducationalOrganization',
         name: 'Merit Skills Academy Sdn Bhd',
         alternateName: 'Pusat Bertauliah JPK L02145',
-        url: 'https://merit.edu.my/v1/',
-        logo: 'https://merit.edu.my/v1/images/brand/merit-logo-full.png',
+        url: absolute(''),
+        logo: absolute('images/brand/merit-logo-full.png'),
         foundingDate: '2003',
         telephone: '+6075627290',
         email: 'operation@merit.edu.my',
@@ -81,14 +82,14 @@ useSeoMeta({
   ogTitle: 'Merit Skills Academy | Real skills. National recognition.',
   ogDescription:
     'F&B service, supervision and computer systems training in Skudai, Johor. JPK Centre L02145. PPA-PPT assessment for experienced workers.',
-  ogImage: 'https://merit.edu.my/v1/images/site/hero-student.jpg',
-  ogUrl: computed(() => `https://merit.edu.my${route.path}`),
+  ogImage: absolute('images/site/hero-student.jpg'),
+  ogUrl: computed(() => absolute(route.path)),
   ogType: 'website',
   twitterCard: 'summary_large_image',
   twitterTitle: 'Merit Skills Academy | Real skills. National recognition.',
   twitterDescription:
     'JPK-accredited training centre L02145 in Skudai, Johor. F&B, computer systems and PPA-PPT assessment.',
-  twitterImage: 'https://merit.edu.my/v1/images/site/hero-student.jpg',
+  twitterImage: absolute('images/site/hero-student.jpg'),
 })
 
 provide('t', t)

@@ -12,7 +12,7 @@ set -e
 
 APP_NAME="merit-v1"
 APP_DIR="$(cd "$(dirname "$0")" && pwd)"
-NODE_MIN_VERSION=18
+NODE_MIN_VERSION=20
 
 echo ""
 echo "========================================="

@@ -1,5 +1,23 @@
 # Changelog - Merit Skills Academy
 
+## [2026-12-08] - Deployment kit for the subdomain launch
+
+### Added
+- `deploy/` kit: `deploy.sh` (pull → install → build → PM2 reload → health check), `ecosystem.config.cjs` (PM2 `merit-web` on port 3001, loads `.env` via `node --env-file`), `env.production.example`.
+- `deploy/hestia/merit-node.tpl` / `.stpl` + `install-template.sh` — Hestia nginx templates that proxy the host root to Node. A `location /` in `nginx.ssl.conf_custom` fails with `duplicate location "/"`, so this is the supported path.
+- `deploy/README.md` — DNS, Hestia, build, switch-over, smoke test, updates, rollback.
+
+### Changed
+- `nuxt.config.ts`: `app.baseURL` now comes from `NUXT_APP_BASE_URL` (default `/v1/`), plus `runtimeConfig.public.siteUrl` from `NUXT_PUBLIC_SITE_URL`.
+- `app/composables/useSiteMeta.ts`: absolute URL helper for canonical, OG/Twitter and JSON-LD.
+- `app.vue`, `pages/index.vue`, `pages/programmes/[slug].vue`: no more hardcoded `merit.edu.my/v1` URLs.
+- `deploy.sh`: minimum Node raised to 20; `.env.example` documents the two new keys.
+
+### Verified
+- Default build still serves `/v1/` and emits `https://merit.edu.my/v1/…` canonical/OG.
+- Root build (`NUXT_APP_BASE_URL=/`, `NUXT_PUBLIC_SITE_URL=https://academy.merit.edu.my`) serves `/_nuxt/…`, `/images/…` and emits matching absolute URLs on home and programme detail.
+- `npm run build` passes in both modes.
+
 ## [2026-12-07] - Dark/bright toggle fixed, deployment prep
 
 ### Fixed

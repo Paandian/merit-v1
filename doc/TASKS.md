@@ -7,11 +7,16 @@
 
 ## Now
 
-- [x] **Dark/bright toggle.** Fixed: the Aboard shell re-declared its tokens over `.dark`, so the button changed state but not the page. See `doc/changelog.md`.
+- [~] **Subdomain launch.** DNS record + Hestia domain + `deploy/` kit. Runbook: `deploy/README.md`; facts: `doc/DEPLOYMENT.md`.
+  - [ ] choose the host name
+  - [ ] add the DigitalOcean A record (`167.99.71.136`)
+  - [ ] create the Hestia web domain with Let's Encrypt
+  - [ ] deploy to port 3001 as PM2 `merit-web`
+  - [ ] switch the Hestia nginx template to `merit-node`
 - [ ] **Production deploy:** DigitalOcean, PM2, Nginx `/v1/` proxy, `.env` SMTP values, then smoke-test `/v1/`, enquiry and accreditation request. Runbook: `doc/DEPLOYMENT.md`.
 - [ ] **Client facts:** confirm fees, intakes, staff, partners, hostel/transport, floor plan and accreditation validity. Do not publish guesses.
 - [ ] **SMTP:** fill `.env` values and test the enquiry form end-to-end.
-- [ ] **Commit the deployment-prep changes** (dark-mode CSS + docs).
+- [ ] **Commit the deployment-kit changes** (env-driven baseURL, `useSiteMeta`, `deploy/`, docs).
 
 ## Next
 

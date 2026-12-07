@@ -5,6 +5,7 @@ const route = useRoute()
 const content = useSiteContent()
 const localize = useLocalized()
 const locale = inject('locale', ref('en'))
+const { absolute } = useSiteMeta()
 
 const programme = getProgramme(String(route.params.slug))
 
@@ -57,7 +58,7 @@ useHead({
         provider: {
           '@type': 'EducationalOrganization',
           name: 'Merit Skills Academy Sdn Bhd',
-          url: 'https://merit.edu.my/v1/',
+          url: absolute(''),
         },
       }),
     },
