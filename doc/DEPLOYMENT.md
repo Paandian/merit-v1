@@ -44,7 +44,7 @@ merit.edu.my/v1              -> 127.0.0.1:3000   existing, untouched
 <HOST>.merit.edu.my/         -> 127.0.0.1:3001   new site
 
 /home/servai/web/<HOST>/public_html   Hestia docroot (ACME only)
-/home/servai/web/<HOST>/app           git checkout + .env (outside docroot)
+/home/servai/apps/<HOST>              git checkout + .env (outside docroot)
 PM2 name: merit-web
 ```
 

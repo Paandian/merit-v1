@@ -44,7 +44,7 @@ powershell -ExecutionPolicy Bypass -File public\images\site\heroes\convert-gener
 Deploy (on the droplet, as `servai`):
 
 ```bash
-cd ~/web/<HOST>/app && ./deploy/deploy.sh
+cd ~/apps/<HOST> && ./deploy/deploy.sh
 ```
 
 The mount point and public origin are build-time: `NUXT_APP_BASE_URL` (default

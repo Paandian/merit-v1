@@ -82,13 +82,17 @@ fix DNS first — do not switch templates yet.
 ```bash
 ssh root@merit.edu.my
 su - servai
-mkdir -p ~/web/<HOST>/app
-cd ~/web/<HOST>/app
+mkdir -p ~/apps/<HOST>
+cd ~/apps/<HOST>
 git clone https://github.com/Paandian/merit-v1.git .
 cp deploy/env.production.example .env
 nano .env          # set the host, port and SMTP values
 chmod 600 .env
 ```
+
+The app lives outside `/home/servai/web/<HOST>/` on purpose: Hestia keeps the
+domain folder itself non-writable (`dr-xr-x--x`), and `node_modules` should not
+end up inside Hestia backups. `public_html` stays for ACME only.
 
 `.env` must contain:
 
@@ -134,8 +138,8 @@ The default Hestia vhost already owns `location /`, so adding a second one in
 
 ```bash
 # on the repo copy on the server, as root
-cd /home/servai/web/<HOST>/app
-sudo ./deploy/hestia/install-template.sh <HOST> 3001
+cd /home/servai/apps/<HOST>
+./deploy/hestia/install-template.sh <HOST> 3001
 ```
 
 Then in Hestia → Web → `<HOST>` → edit → pick **merit-node** in the NGINX
@@ -189,7 +193,7 @@ port (3001) and its own PM2 process. Nothing under
 ```bash
 ssh root@merit.edu.my
 su - servai
-cd ~/web/<HOST>/app
+cd ~/apps/<HOST>
 ./deploy/deploy.sh
 ```
 
@@ -226,7 +230,7 @@ pm2 restart merit-web
   moves ports, update `.env`, the Hestia template and the nginx template stay in
   sync through `install-template.sh <HOST> <port>`.
 - **Backups**: Hestia's backup covers `public_html`; the app and `.env` live in
-  `~/web/<HOST>/app`. Add that folder to your backup set or keep the repo +
+  `~/apps/<HOST>`. Add that folder to your backup set or keep the repo +
   `.env` escrowed.
 
 ---
