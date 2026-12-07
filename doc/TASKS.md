@@ -7,10 +7,11 @@
 
 ## Now
 
-- [ ] **Commit the Aboard/home closeout.** Working tree contains the hero loop, three new WebPs and documentation updates. Suggested message in `doc/HANDOFF-2026-12-07.md` §12.
+- [x] **Dark/bright toggle.** Fixed: the Aboard shell re-declared its tokens over `.dark`, so the button changed state but not the page. See `doc/changelog.md`.
+- [ ] **Production deploy:** DigitalOcean, PM2, Nginx `/v1/` proxy, `.env` SMTP values, then smoke-test `/v1/`, enquiry and accreditation request. Runbook: `doc/DEPLOYMENT.md`.
 - [ ] **Client facts:** confirm fees, intakes, staff, partners, hostel/transport, floor plan and accreditation validity. Do not publish guesses.
 - [ ] **SMTP:** fill `.env` values and test the enquiry form end-to-end.
-- [ ] **Production deploy:** build, `pm2 restart`, smoke-test `/v1/`, enquiry and accreditation request.
+- [ ] **Commit the deployment-prep changes** (dark-mode CSS + docs).
 
 ## Next
 
@@ -50,3 +51,4 @@
 - [x] PPA-PPT bright-mode visibility fix.
 - [x] 100/100/100 Lighthouse on home and core pages; 390px overflow check.
 - [x] Handoff, architecture, status, changelog, agent guide and prompt pack updated.
+- [x] Dark/bright toggle working — `html.dark .theme-aboard` token override, `color-scheme` follows the theme.

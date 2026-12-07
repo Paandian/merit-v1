@@ -77,6 +77,13 @@ powershell -ExecutionPolicy Bypass -File public\images\site\heroes\convert-gener
   over the image.
 - Vertical section labels only at 1420px and wider.
 
+**Dark mode.** The top-bar sun/moon button toggles `@nuxtjs/color-mode`, which
+puts `.dark` on `<html>`. Because `.theme-aboard` re-declares the token set on
+the app shell, any new token must also be mapped in the `html.dark
+.theme-aboard` block or the toggle silently stops working. Dark palette: warm
+graphite surfaces (`#14100d` page, `#1c1714` cards), cream ink, same single
+orange accent. No green cast.
+
 **Do not reintroduce:** `section--pine`, the green section, the triptych hero,
 hover-pause on the hero loop, or rounded home-hero corners.
 

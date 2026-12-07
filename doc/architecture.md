@@ -97,6 +97,7 @@ Reveal behaviour lives in `app/plugins/reveal.client.ts` and `reveal.server.ts`;
 ## 6. Theme and motion
 
 - Default theme class: `.theme-aboard` on the app shell.
+- Dark mode: `@nuxtjs/color-mode` sets `.dark` on `<html>`; `html.dark .theme-aboard` in `main.css` re-maps the tokens and `color-scheme`. Any new token must be added there too.
 - Editorial fallback: no class, via `?theme=editorial`.
 - Tokens: bone/linen/ember/warm graphite, corporate orange.
 - Type: Fraunces 300 display; Work Sans body; IBM Plex Mono labels.

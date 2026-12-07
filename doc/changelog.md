@@ -1,5 +1,22 @@
 # Changelog - Merit Skills Academy
 
+## [2026-12-07] - Dark/bright toggle fixed, deployment prep
+
+### Fixed
+- The top-bar theme button did nothing. `@nuxtjs/color-mode` puts `.dark` on `<html>`, but the Aboard shell re-declares the whole token set on `.theme-aboard`, so the dark tokens were overridden inside the shell. Added an `html.dark .theme-aboard` token block: warm graphite surfaces, no green cast, one accent.
+- `color-scheme` now flips with the theme, so native controls (scrollbars, selects) follow.
+- Sticky pill header keeps its translucent background in dark mode.
+
+### Verified
+- Toggle round-trip: light → dark → light; `html.dark` applied; `--paper` changes `#fffefb` → `#14100d`.
+- Persistence: preference survives reload through `nuxt-color-mode` localStorage.
+- Home, programmes index and PPA-PPT checked in dark mode; no invisible sections.
+- Lighthouse 100 / 100 / 100 (accessibility, best practices, SEO) on the home in dark mode.
+- `npm run build` passes.
+
+### Added
+- `doc/DEPLOYMENT.md` — deploy runbook with the current knowns and the open server questions.
+
 ## [2026-12-07] - Project closeout: docs, task board and agent guide
 
 ### Added

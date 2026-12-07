@@ -32,6 +32,7 @@ systems are marketed today.
 - **Hero rotation:** three generated scenes crossfade F&B → computer systems → PPA-PPT, 6s hold, 2s dissolve, 18s cycle.
 - **Header:** transparent full-width at rest; pill fades in first, then shrinks over 620ms on scroll.
 - **Section labels:** vertical mono labels on the home at 1420px+.
+- **Dark mode:** top-bar sun/moon toggle; warm graphite surfaces, cream ink, same orange accent.
 - **Editorial fallback:** `?theme=editorial` (noindex), archived at `archive/current-design-pre-aboard-2026-12-07/`.
 - **Build:** passing.
 - **Lighthouse:** 100 / 100 / 100 on home and core pages.

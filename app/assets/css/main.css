@@ -2221,6 +2221,40 @@ img {
   min-height: 100vh;
 }
 
+/* Aboard dark mode — the colour-mode toggle sets `.dark` on <html>, but the
+   shell re-declares the token set, so it has to be re-mapped here or the
+   toggle does nothing. Warm graphite, no green cast, same single accent. */
+html.dark .theme-aboard {
+  --paper: #14100d;
+  --paper-2: #1c1714;
+  --paper-3: #26201b;
+  --ink: #f7f1e7;
+  --ink-2: #ded5c8;
+  --muted: #a99b8c;
+  --line: rgba(247, 241, 231, 0.14);
+  --line-strong: rgba(247, 241, 231, 0.32);
+  --orange: #f47a4a;
+  --orange-display: #f47a4a;
+  --orange-strong: #c2461b;
+  --orange-soft: #3a2018;
+  --deep: #211a16;
+  --deep-2: #191310;
+  --clay: #3a2c24;
+  --white: #f7f1e7;
+  --dark-surface: #211a16;
+  --on-dark: #fffefb;
+  --dark-ink: #17110e;
+  --accent-text: #f47a4a;
+  --accent-on-dark: #f2a184;
+  background: var(--paper);
+  color: var(--ink);
+  color-scheme: dark;
+}
+
+html.dark .theme-aboard .site-header.is-scrolled .site-header__inner {
+  background: color-mix(in srgb, var(--paper) 92%, transparent);
+}
+
 .theme-aboard h1,
 .theme-aboard h2,
 .theme-aboard h3,
