@@ -1,9 +1,9 @@
 # Deployment — Merit Skills Academy website
 
-**Status:** new subdomain not deployed yet (as of 2026-12-08).
-**Target:** `https://<HOST>.merit.edu.my/` (to be chosen; recommended
-`academy.merit.edu.my`).
-**Existing site:** `https://merit.edu.my/v1/` — leave running.
+**Status:** live on `https://academy.merit.edu.my/` since 2026-12-08.
+**Target:** `https://academy.merit.edu.my/`.
+**Existing site:** `https://merit.edu.my/v1/` — to be retired with a 301
+redirect to the subdomain (see `deploy/README.md` §6).
 
 The step-by-step runbook is [`deploy/README.md`](../deploy/README.md). This file
 is the factual summary for future agents.
@@ -93,11 +93,19 @@ curl -sS -o /dev/null -w '%{http_code}\n' https://merit.edu.my/v1/
 
 - [x] Choose the subdomain name — `academy.merit.edu.my`.
 - [x] DNS A record → `167.99.71.136` (confirmed by `nslookup`).
-- [ ] Create the Hestia domain with Let's Encrypt.
+- [x] Create the Hestia domain with Let's Encrypt (Issued To: academy.merit.edu.my).
+- [x] Deploy the app (PM2 `merit-web`, 127.0.0.1:3001) and switch the Hestia
+      Proxy Template to `merit-node`.
+- [x] Confirm `/journal` and `/tech` still respond on the apex.
 - [ ] SMTP credentials for the enquiry form. The old app's `.env` has no
       `EMAIL_*` values, so it never sent mail; use a Google Workspace app
       password for the sending account (or an SMTP relay) and set all six keys.
-- [ ] Deploy the app, switch the Hestia template, smoke test.
-- [ ] Decide whether `/v1/` is retired later; if so, add a redirect.
+- [ ] Full smoke test of every route, dark mode, BM/EN, enquiry and
+      accreditation request.
+- [ ] Reboot test: confirm pm2-servai is enabled and both apps return after boot.
+- [ ] Retire `/v1`: apply `deploy/hestia/v1-redirect.conf_custom`, then
+      `pm2 delete merit-v1` and `pm2 save`.
+- [ ] Update the build's canonical/OG once the final host is confirmed (already
+      `NUXT_PUBLIC_SITE_URL`).
 
 See `deploy/README.md` for the exact commands.

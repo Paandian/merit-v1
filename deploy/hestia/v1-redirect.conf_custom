@@ -1,0 +1,19 @@
+# Retire the old /v1 site on merit.edu.my
+#
+# Install at: /home/servai/conf/web/merit.edu.my/nginx.ssl.conf_custom
+# (replace the old `location ^~ /v1/ { proxy_pass ... }` block; keep the
+#  /journal/ block untouched).
+#
+# Then: nginx -t && systemctl reload nginx
+#
+# Paths are preserved, so /v1/programmes -> academy.merit.edu.my/programmes.
+# Query strings are carried over automatically by rewrite.
+# The trailing-slash variant and the bare /v1 both land on the new site.
+
+location = /v1 {
+    return 301 https://academy.merit.edu.my/;
+}
+
+location ^~ /v1/ {
+    rewrite ^/v1/(.*)$ https://academy.merit.edu.my/$1 permanent;
+}

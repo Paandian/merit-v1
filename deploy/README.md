@@ -193,7 +193,40 @@ port (3001) and its own PM2 process. Nothing under
 
 ---
 
-## 6. Future updates
+## 6. Retire the old `/v1` site
+
+Once `https://<HOST>/` is signed off and smoke-tested, point the old path at the
+new host so existing links and bookmarks keep working:
+
+1. Edit the apex vhost custom include as root:
+   `/home/servai/conf/web/merit.edu.my/nginx.ssl.conf_custom`
+2. Replace the `/v1/` proxy block with the contents of
+   `deploy/hestia/v1-redirect.conf_custom`. Leave the `/journal/` block alone.
+3. Check and reload:
+
+```bash
+nginx -t && systemctl reload nginx
+
+curl -I https://merit.edu.my/v1/
+curl -I https://merit.edu.my/v1/programmes
+# both: 301 -> https://<HOST>/...
+```
+
+4. Only after the redirects work, stop the old app so port 3000 is free:
+
+```bash
+su - servai
+pm2 delete merit-v1
+pm2 save
+```
+
+Keep `public_html/v1_app_folder` on disk for a while as a rollback (it is not
+served once PM2 is gone). The redirect is a permanent 301, which is what search
+engines need; the new build already emits `https://<HOST>/…` canonicals.
+
+---
+
+## 7. Future updates
 
 ```bash
 ssh root@merit.edu.my
@@ -217,7 +250,7 @@ pm2 restart merit-web
 
 ---
 
-## 7. Notes and gotchas
+## 8. Notes and gotchas
 
 - **Never edit generated files** in `conf/web/<HOST>/nginx.conf` or
   `nginx.ssl.conf`; Hestia overwrites them. Only `*_custom` includes and
@@ -240,7 +273,7 @@ pm2 restart merit-web
 
 ---
 
-## 8. Files in this kit
+## 9. Files in this kit
 
 ```text
 deploy/
@@ -251,5 +284,6 @@ deploy/
   hestia/
     merit-node.tpl             HTTP vhost template (proxy to Node)
     merit-node.stpl            HTTPS vhost template (proxy to Node)
-    install-template.sh        copies the templates with the right port
+    install-template.sh        detects proxy/standalone and installs with the right ports
+    v1-redirect.conf_custom    apex snippet: 301 /v1/* -> the new host
 ```
