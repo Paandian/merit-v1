@@ -51,7 +51,7 @@ const content = useSiteContent()
       </ul>
 
       <div class="mt-8">
-        <NuxtLink to="/about#campus" class="text-link">
+        <NuxtLink to="/facilities" class="text-link">
           {{ content.campus.cta }}
           <span aria-hidden="true">→</span>
         </NuxtLink>

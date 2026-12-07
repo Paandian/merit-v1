@@ -17,10 +17,10 @@ useHead({
 <template>
   <div class="error-page">
     <div class="site-container">
-      <NuxtLink to="/" class="brand error-brand" aria-label="Merit Skills Academy home">
-        <span class="brand__mark">MERIT</span>
+      <NuxtLink to="/" class="brand error-brand">
+        <img src="/images/brand/merit-mark-300.png" alt="" class="brand__logo" width="300" height="201" />
         <span class="brand__text">
-          <strong>Skills Academy</strong>
+          <strong>Merit Skills Academy</strong>
           <small>Pusat Bertauliah · L02145</small>
         </span>
       </NuxtLink>
@@ -70,3 +70,4 @@ useHead({
   margin-bottom: 20px;
 }
 </style>
+

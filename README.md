@@ -58,21 +58,33 @@ See `doc/website-audit-2026-12.md` for the full audit and rationale.
 - `/programmes/[slug]` — programme detail
 - `/programmes/rpel-ppt` — PPA-PPT
 - `/about` — about and campus
-- `/accreditation` — accreditation documents
+- `/facilities` — F&B mockup lab, lecture room, computer lab and support spaces
+- `/events` — assessment dates, campus visits and verified milestones
+- `/accreditation` — blurred public previews; verified copies on request
 - `/employers` — employer training
 - `/contact` — contact and enquiry
 - `/privacy` — privacy notice
 
-Legacy pages under `app/pages/events.vue`, `infrastructure/`, `programs/` and `services/` are marked `noindex` until they are rebuilt or removed.
+Legacy pages under `infrastructure/`, `programs/` and `services/` are marked `noindex` until they are rebuilt or removed.
 
 ## Design system
 
+The active system is [`design-system/merit-2026/MASTER.md`](design-system/merit-2026/MASTER.md).
+
 - Display: Fraunces
 - Body/UI: Archivo
-- Palette: paper `#F4EFE6`, ink `#151A1E`, orange `#D9481C` / `#B93A13`, pine `#123D35`, clay `#C9BFB2`
+- Palette: brand orange `#F05822`, action orange `#C2461B`, display orange `#E04E1C`, paper `#F4EFE6`, ink `#151A1E`, pine `#123D35`, clay `#C9BFB2`
 - Tokens and components: `app/assets/css/main.css`
 - No gradients, glows, pulsing rings or nested cards
 - Real brochure photography lives in `public/images/site/`
+
+## Brand, images and profile
+
+- Official logo assets: `public/images/brand/`
+- Facility placeholders and generated/actual images: `public/images/site/facilities/`
+- ComfyUI prompt pack: `resources/design/prompt-templates/MSA-IMAGE-PROMPTS.md`
+- Factual profile: `doc/MSA-Profile-2026.md`
+- Verification log: `doc/MSA-Profile-2026-verification.md`
 
 ## Environment
 
@@ -89,8 +101,8 @@ EMAIL_TO=
 
 ## Next
 
-- Verify fees, intakes, staff and partner claims
-- Replace brochure crops with original campus photography
+- Verify fees, intakes, staff, partner claims, hostel and accreditation validity
+- Replace facility placeholders with generated/actual photographs
 - Add MySQL lead storage and an admin view
 - Rebuild or remove the remaining legacy pages
 - Add route-based EN/BM bilingual pages and hreflang

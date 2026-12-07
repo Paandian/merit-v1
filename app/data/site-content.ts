@@ -13,6 +13,9 @@ export const siteContent = {
       programmes: 'Programmes',
       ppa: 'PPA-PPT',
       about: 'About',
+      facilities: 'Facilities',
+      accreditation: 'Accreditation',
+      events: 'Events & news',
       employers: 'Employers',
       contact: 'Contact',
       cta: 'Check eligibility',
@@ -111,12 +114,12 @@ export const siteContent = {
       title: 'A working campus in Skudai.',
       lede: 'Training rooms, classrooms, a computer room, library and hostel — all in Taman Pulai Utama, Johor.',
       facilities: [
-        'Industry-standard practical room',
-        'Classrooms with learning equipment',
-        'Computer room',
-        'Library and resource centre',
-        'Hostel for out-of-town students',
-        'Surau and public transport nearby',
+        'F&B Mockup Lab with fine-dining setup',
+        'Lecture Room for 25 learners',
+        'Computer Training Lab with 20 Windows 11 PCs',
+        'Resource Room',
+        'Surau',
+        'Discussion Area',
       ],
       captions: {
         classroom: 'Classroom',
@@ -201,7 +204,7 @@ export const siteContent = {
       title: 'Contact',
       lede: 'Visit the campus, call, or send an enquiry. We will point you to the right programme or assessment.',
       addressLabel: 'Address',
-      address: 'No. 36, 36A & 38A, Jalan Pulai 22, Taman Pulai Utama, 81300 Skudai, Johor.',
+      address: 'No. 36A & 38A, Jalan Pulai 22, Taman Pulai Utama, 81300 Skudai, Johor.',
       phoneLabel: 'Phone',
       whatsappLabel: 'WhatsApp',
       emailLabel: 'Email',
@@ -212,6 +215,7 @@ export const siteContent = {
     footer: {
       blurb: 'JPK-accredited training centre L02145 in Skudai, Johor. F&B service, supervision, computer systems and PPA-PPT assessment.',
       programmes: 'Programmes',
+      fbFullTime: 'F&B full-time',
       centre: 'Centre',
       contact: 'Contact',
       legal: 'Legal',
@@ -230,6 +234,9 @@ export const siteContent = {
       programmes: 'Program',
       ppa: 'PPA-PPT',
       about: 'Tentang',
+      facilities: 'Kemudahan',
+      accreditation: 'Pentauliahan',
+      events: 'Acara & berita',
       employers: 'Majikan',
       contact: 'Hubungi',
       cta: 'Semak kelayakan',
@@ -328,12 +335,12 @@ export const siteContent = {
       title: 'Kampus yang beroperasi di Skudai.',
       lede: 'Bilik amali, bilik kuliah, bilik komputer, perpustakaan dan asrama — semuanya di Taman Pulai Utama, Johor.',
       facilities: [
-        'Bilik amali bertaraf industri',
-        'Bilik kuliah dengan peralatan pembelajaran',
-        'Bilik komputer',
-        'Perpustakaan dan pusat sumber',
-        'Asrama untuk pelajar luar bandar',
-        'Surau dan pengangkutan awam berhampiran',
+        'Makmal Mockup F&B dengan persediaan fine-dining',
+        'Bilik Kuliah untuk 25 pelajar',
+        'Makmal Latihan Komputer dengan 20 PC Windows 11',
+        'Bilik Sumber',
+        'Surau',
+        'Ruang Perbincangan',
       ],
       captions: {
         classroom: 'Bilik kuliah',
@@ -418,7 +425,7 @@ export const siteContent = {
       title: 'Hubungi',
       lede: 'Kunjungi kampus, hubungi kami, atau hantar pertanyaan. Kami akan halakan anda ke program atau penilaian yang sesuai.',
       addressLabel: 'Alamat',
-      address: 'No. 36, 36A & 38A, Jalan Pulai 22, Taman Pulai Utama, 81300 Skudai, Johor.',
+      address: 'No. 36A & 38A, Jalan Pulai 22, Taman Pulai Utama, 81300 Skudai, Johor.',
       phoneLabel: 'Telefon',
       whatsappLabel: 'WhatsApp',
       emailLabel: 'E-mel',
@@ -429,6 +436,7 @@ export const siteContent = {
     footer: {
       blurb: 'Pusat latihan bertauliah JPK L02145 di Skudai, Johor. Servis dan penyeliaan F&B, sistem komputer dan penilaian PPA-PPT.',
       programmes: 'Program',
+      fbFullTime: 'F&B sepenuh masa',
       centre: 'Pusat',
       contact: 'Hubungi',
       legal: 'Perundangan',
@@ -437,3 +445,6 @@ export const siteContent = {
     },
   },
 } as const
+
+
+

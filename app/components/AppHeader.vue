@@ -8,6 +8,7 @@ const navItems = computed(() => [
   { label: content.value.nav.programmes, to: '/programmes' },
   { label: content.value.nav.ppa, to: '/programmes/rpel-ppt' },
   { label: content.value.nav.about, to: '/about' },
+  { label: content.value.nav.facilities, to: '/facilities' },
   { label: content.value.nav.employers, to: '/employers' },
   { label: content.value.nav.contact, to: '/contact' },
 ])
@@ -57,9 +58,15 @@ onUnmounted(() => {
   <header class="site-header">
     <div class="site-container site-header__inner">
       <NuxtLink to="/" class="brand" @click="closeMenu">
-        <span class="brand__mark">MERIT</span>
+        <img
+          src="/images/brand/merit-mark-300.png"
+          alt=""
+          class="brand__logo"
+          width="300"
+          height="201"
+        />
         <span class="brand__text">
-          <strong>Skills Academy</strong>
+          <strong>Merit Skills Academy</strong>
           <small>Pusat Bertauliah · L02145</small>
         </span>
       </NuxtLink>
@@ -99,9 +106,15 @@ onUnmounted(() => {
       <div v-if="isOpen" id="mobile-menu" class="mobile-menu" role="dialog" aria-modal="true" :aria-label="content.nav.menu">
       <div class="mobile-menu__head">
         <NuxtLink to="/" class="brand" @click="closeMenu">
-          <span class="brand__mark">MERIT</span>
+          <img
+            src="/images/brand/merit-mark-300.png"
+            alt=""
+            class="brand__logo"
+            width="300"
+            height="201"
+          />
           <span class="brand__text">
-            <strong>Skills Academy</strong>
+            <strong>Merit Skills Academy</strong>
             <small>Pusat Bertauliah · L02145</small>
           </span>
         </NuxtLink>
@@ -132,11 +145,13 @@ onUnmounted(() => {
           <a href="tel:+6075627290">07-562 7290</a>
           <a href="https://wa.me/60125074241" target="_blank" rel="noopener">012-507 4241 · WhatsApp</a>
           <a href="mailto:operation@merit.edu.my">operation@merit.edu.my</a>
-          <span>No. 36, 36A &amp; 38A, Jalan Pulai 22, 81300 Skudai, Johor</span>
+          <span>No. 36A &amp; 38A, Jalan Pulai 22, 81300 Skudai, Johor</span>
         </div>
       </div>
       </div>
     </Teleport>
   </header>
 </template>
+
+
 

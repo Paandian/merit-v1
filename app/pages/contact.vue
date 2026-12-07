@@ -4,7 +4,7 @@ const content = useSiteContent()
 useSeoMeta({
   title: 'Contact | Merit Skills Academy',
   description:
-    'Visit Merit Skills Academy at No. 36, 36A & 38A, Jalan Pulai 22, Taman Pulai Utama, 81300 Skudai, Johor. Call 07-562 7290 or WhatsApp 012-507 4241.',
+    'Visit Merit Skills Academy at No. 36A & 38A, Jalan Pulai 22, Taman Pulai Utama, 81300 Skudai, Johor. Call 07-562 7290 or WhatsApp 012-507 4241.',
   ogTitle: 'Contact | Merit Skills Academy',
   ogDescription:
     'Visit the Skudai campus, call 07-562 7290 or WhatsApp 012-507 4241.',
@@ -44,7 +44,7 @@ useSeoMeta({
           <p class="about-body">{{ content.contactPage.visitNote }}</p>
 
           <a
-            href="https://www.google.com/maps/search/?api=1&query=No.+36,+36A+%26+38A,+Jalan+Pulai+22,+Taman+Pulai+Utama,+81300+Skudai,+Johor"
+            href="https://www.google.com/maps/search/?api=1&query=No.+36A+%26+38A,+Jalan+Pulai+22,+Taman+Pulai+Utama,+81300+Skudai,+Johor"
             target="_blank"
             rel="noopener"
             class="btn btn--ghost mt-6"
@@ -72,3 +72,4 @@ useSeoMeta({
     <AppConsultation />
   </div>
 </template>
+

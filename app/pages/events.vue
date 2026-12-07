@@ -1,65 +1,130 @@
 <script setup>
-const t = inject('t')
+import { milestones } from '~/data/events'
 
-useSeoMeta({ robots: 'noindex, nofollow' })
-const events = [
-  {
-    year: '2025',
-    title: 'JPK Annual Quality Audit',
-    date: 'Jan 2025',
-    desc: 'Maintaining our Center Code L02145 excellence with 5-star management ratings.',
-    image: '[Event_Audit_2025]'
-  },
-  {
-    year: '2010',
-    title: 'Hospitality Diploma Launch',
-    date: 'June 2010',
-    desc: 'Introduction of our advanced diploma program in hospitality management.',
-    image: '[Event_Diploma_Launch]'
-  },
-  {
-    year: '2005',
-    title: 'New Campus Opening',
-    date: 'March 2005',
-    desc: 'Expansion to our current state-of-the-art facility in Johor Bahru.',
-    image: '[Event_Campus_2005]'
-  },
-  {
-    year: '1995',
-    title: 'Academy Foundation',
-    date: '1995',
-    desc: 'Merit Skills Academy founded to provide high-quality F&B vocational education.',
-    image: '[Event_Founding_1995]'
-  }
-]
+const locale = inject('locale', ref('en'))
+const localize = useLocalized()
+
+const copy = computed(() =>
+  locale.value === 'bm'
+    ? {
+        eyebrow: 'Acara & berita',
+        title: 'Apa yang sedang berlaku.',
+        lede: 'Tarikh penilaian, lawatan kampus dan berita pusat. Kami tidak menyiarkan tarikh yang belum disahkan.',
+        assessmentTitle: 'Tarikh penilaian PPA-PPT',
+        assessmentText:
+          'Penilaian PPA-PPT dijadualkan mengikut bidang dan permintaan. Hubungi kami untuk tarikh penilaian seterusnya, dokumen dan yuran semasa.',
+        assessmentCta: 'Tanya tarikh penilaian',
+        visitTitle: 'Lawatan kampus',
+        visitText:
+          'Lawatan ke makmal mockup F&B, bilik kuliah dan makmal komputer boleh diatur. Beritahu kami berapa orang yang akan datang.',
+        visitCta: 'Tempah lawatan',
+        milestonesTitle: 'Perjalanan setakat ini',
+        newsTitle: 'Berita',
+        newsText:
+          'Tiada berita awam yang disiarkan lagi. Ikuti Facebook atau WhatsApp untuk pengumuman penilaian dan acara.',
+        newsCta: 'Ikuti Facebook',
+        note: 'Tarikh yang belum disahkan tidak akan disiarkan. Jika anda melihat tarikh lama di tempat lain, hubungi pusat untuk pengesahan.',
+      }
+    : {
+        eyebrow: 'Events & news',
+        title: 'What is happening.',
+        lede: 'Assessment dates, campus visits and centre news. We do not publish dates that are not confirmed.',
+        assessmentTitle: 'PPA-PPT assessment dates',
+        assessmentText:
+          'PPA-PPT assessments are scheduled by area and demand. Contact us for the next assessment date, documents and current fees.',
+        assessmentCta: 'Ask for an assessment date',
+        visitTitle: 'Campus visits',
+        visitText:
+          'Visits to the F&B mockup lab, lecture room and computer lab can be arranged. Tell us how many people are coming.',
+        visitCta: 'Book a visit',
+        milestonesTitle: 'The journey so far',
+        newsTitle: 'News',
+        newsText:
+          'No public news is published yet. Follow Facebook or WhatsApp for assessment dates and events.',
+        newsCta: 'Follow Facebook',
+        note: 'Unconfirmed dates are not published. If you see an old date elsewhere, contact the centre to verify it.',
+      },
+)
+
+useSeoMeta({
+  title: 'Events & news | Merit Skills Academy',
+  description:
+    'PPA-PPT assessment dates, campus visits and news from Merit Skills Academy, JPK Centre L02145, Skudai, Johor.',
+  ogTitle: 'Events & news | Merit Skills Academy',
+  ogDescription:
+    'Assessment dates, campus visits and verified milestones from Merit Skills Academy in Skudai.',
+})
 </script>
-<template>
-  <div class="py-24 bg-white dark:bg-slate-950 transition-colors duration-300 min-h-[60vh]">
-    <div class="max-w-7xl mx-auto px-4">
-      <div class="text-center mb-16">
-        <h1 class="text-4xl lg:text-6xl font-bold text-merit-blue dark:text-white mb-6">{{ t('events') }}</h1>
-        <div class="h-1.5 w-24 bg-merit-orange mx-auto rounded-full"></div>
-      </div>
 
-      <div class="relative space-y-12 before:absolute before:inset-0 before:ml-5 before:-translate-x-px md:before:mx-auto md:before:translate-x-0 before:h-full before:w-0.5 before:bg-gradient-to-b before:from-transparent before:via-slate-300 dark:before:via-slate-700 before:to-transparent">
-        <div v-for="(event, index) in events" :key="index" class="relative flex items-center justify-between md:justify-normal md:odd:flex-row-reverse group">
-          <div class="flex items-center justify-center w-10 h-10 rounded-full border border-white dark:border-slate-800 bg-slate-200 dark:bg-slate-700 text-merit-blue dark:text-merit-orange shadow shrink-0 md:order-1 md:group-odd:-translate-x-1/2 md:group-even:translate-x-1/2 z-10 transition-colors group-hover:bg-merit-orange group-hover:text-white">
-            <span class="text-[10px] font-bold">{{ event.year }}</span>
+<template>
+  <div>
+    <div class="site-container page-head">
+      <p class="eyebrow">{{ copy.eyebrow }}</p>
+      <h1>{{ copy.title }}</h1>
+      <p>{{ copy.lede }}</p>
+    </div>
+
+    <section class="section section--tight">
+      <div class="site-container">
+        <div class="about-grid">
+          <div>
+            <p class="eyebrow">01 / PPA-PPT</p>
+            <h2 class="section-title">{{ copy.assessmentTitle }}</h2>
+            <p class="about-body">{{ copy.assessmentText }}</p>
+            <a href="https://wa.me/60125074241" target="_blank" rel="noopener" class="btn btn--orange mt-6">
+              {{ copy.assessmentCta }}
+            </a>
           </div>
-          <div class="w-[calc(100%-4rem)] md:w-[45%] p-6 rounded-3xl bg-gray-50 dark:bg-slate-900 border border-gray-100 dark:border-slate-800 shadow-xl">
-            <div class="flex items-center justify-between mb-2">
-              <span class="font-brand text-merit-orange text-xl">{{ event.year }}</span>
-              <time class="text-xs font-bold text-gray-400">{{ event.date }}</time>
-            </div>
-            <h3 class="text-2xl font-bold text-merit-blue dark:text-white mb-4">{{ event.title }}</h3>
-            <div class="aspect-video bg-gray-200 dark:bg-slate-800 rounded-2xl mb-4 flex items-center justify-center text-gray-400 font-bold">
-              {{ event.image }}
-            </div>
-            <p class="text-gray-500 dark:text-gray-400">{{ event.desc }}</p>
+          <div>
+            <p class="eyebrow">02 / Campus</p>
+            <h2 class="section-title">{{ copy.visitTitle }}</h2>
+            <p class="about-body">{{ copy.visitText }}</p>
+            <NuxtLink to="/facilities" class="btn btn--ghost mt-6">
+              {{ copy.visitCta }}
+            </NuxtLink>
           </div>
         </div>
       </div>
-    </div>
+    </section>
+
+    <section class="section section--paper-2">
+      <div class="site-container">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">{{ locale === 'bm' ? 'Perjalanan' : 'Milestones' }}</p>
+            <h2 class="section-title">{{ copy.milestonesTitle }}</h2>
+          </div>
+          <p class="lede">{{ copy.note }}</p>
+        </div>
+
+        <div class="steps">
+          <div v-for="(item, index) in milestones" :key="item.year" class="step">
+            <span class="step__number">{{ item.year }}</span>
+            <div>
+              <h3 class="step__title">{{ localize(item.title) }}</h3>
+              <p class="step__text">{{ localize(item.text) }}</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="site-container about-grid">
+        <div>
+          <p class="eyebrow">{{ locale === 'bm' ? 'Berita' : 'News' }}</p>
+          <h2 class="section-title">{{ copy.newsTitle }}</h2>
+          <p class="about-body">{{ copy.newsText }}</p>
+        </div>
+        <div class="flex flex-col gap-3">
+          <a href="https://www.facebook.com/meritskills" target="_blank" rel="noopener" class="btn btn--primary">
+            {{ copy.newsCta }}
+          </a>
+          <a href="https://wa.me/60125074241" target="_blank" rel="noopener" class="btn btn--ghost">
+            {{ locale === 'bm' ? 'WhatsApp pusat' : 'WhatsApp the centre' }}
+          </a>
+        </div>
+      </div>
+    </section>
   </div>
 </template>
-

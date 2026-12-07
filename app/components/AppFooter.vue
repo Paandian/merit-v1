@@ -8,11 +8,14 @@ const content = useSiteContent()
       <div class="footer-grid">
         <div>
           <NuxtLink to="/" class="footer-brand">
-            <span class="brand__mark">MERIT</span>
-            <span class="brand__text">
-              <strong>Skills Academy</strong>
-              <small>Pusat Bertauliah · L02145</small>
-            </span>
+            <img
+              src="/images/brand/merit-logo-full.svg"
+              alt="Merit Skills Academy"
+              class="footer-logo"
+              width="1863"
+              height="1683"
+            />
+            <span class="footer-logo-note">Pusat Bertauliah · L02145</span>
           </NuxtLink>
           <p class="footer-blurb">{{ content.footer.blurb }}</p>
         </div>
@@ -21,7 +24,7 @@ const content = useSiteContent()
           <h2 class="footer-heading">{{ content.footer.programmes }}</h2>
           <ul class="footer-links">
             <li><NuxtLink to="/programmes">{{ content.nav.programmes }}</NuxtLink></li>
-            <li><NuxtLink to="/programmes?pathway=full-time">F&B full-time</NuxtLink></li>
+            <li><NuxtLink to="/programmes?pathway=full-time">{{ content.footer.fbFullTime }}</NuxtLink></li>
             <li><NuxtLink to="/programmes/rpel-ppt">{{ content.nav.ppa }}</NuxtLink></li>
             <li><NuxtLink to="/employers">{{ content.nav.employers }}</NuxtLink></li>
           </ul>
@@ -31,8 +34,9 @@ const content = useSiteContent()
           <h2 class="footer-heading">{{ content.footer.centre }}</h2>
           <ul class="footer-links">
             <li><NuxtLink to="/about">{{ content.nav.about }}</NuxtLink></li>
-            <li><NuxtLink to="/accreditation">Accreditation</NuxtLink></li>
-            <li><NuxtLink to="/#campus">Campus</NuxtLink></li>
+            <li><NuxtLink to="/accreditation">{{ content.nav.accreditation }}</NuxtLink></li>
+            <li><NuxtLink to="/facilities">{{ content.nav.facilities }}</NuxtLink></li>
+            <li><NuxtLink to="/events">{{ content.nav.events }}</NuxtLink></li>
             <li><NuxtLink to="/contact">{{ content.nav.contact }}</NuxtLink></li>
           </ul>
         </div>

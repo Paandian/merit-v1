@@ -2,6 +2,7 @@
 const t = inject('t')
 const locale = inject('locale')
 const viewer = ref({ open: false, src: '' })
+const asset = useAsset()
 
 useSeoMeta({
   title: 'Accreditation | Merit Skills Academy',
@@ -13,7 +14,7 @@ function openViewer(cert){
   if(cert && cert.img && !cert.noDisplay){
     // open the first-page image (thumbnail full-size) instead of the PDF to avoid exposing the PDF URL
     viewer.value.open = true
-    viewer.value.src = cert.img
+    viewer.value.src = asset(cert.img)
   }
 }
 
@@ -52,7 +53,7 @@ const accreditations = [
     enSummary: 'JPK SLaPB authorisation for delivery and assessment of vocational programmes (T2/T3).',
     bmSummary: 'Pentauliahan JPK SLaPB untuk penyampaian dan penilaian program vokasional (T2/T3).',
     pdf: '/resources/accreditation/01 - JPK - SLaPB/Sijil Pentauliahan MT - T3.pdf',
-    img: '/images/accreditation/thumbs/01 - Sijil Pentauliahan MT - T3.jpg'
+    img: '/images/accreditation/blurred/01 - Sijil Pentauliahan MT - T3.jpg'
   },
   {
     title: 'JPK — PPA / PPT (IT & FNB)',
@@ -67,7 +68,7 @@ const accreditations = [
     bmSummary: 'Surat kelulusan PPA-PPT termasuk pengesahan program IT Tahap 3 dan F&B Tahap 2 & 3.',
     // This is an approval letter (PPA-PPT) — use the provided approval-letter thumbnail
     pdf: '/resources/accreditation/04 - JPK - PPA-PPT/Surat Kelulusan Pentauliahan--PPA-PPT-IT-L3.pdf',
-    img: '/images/accreditation/thumbs/02 - Surat Kelulusan Pentauliahan--PPA-PPT-IT-L3.jpg'
+    img: '/images/accreditation/blurred/02 - Surat Kelulusan Pentauliahan--PPA-PPT-IT-L3.jpg'
   },
   {
     title: 'HRD Corp (TP Certificate)',
@@ -81,7 +82,7 @@ const accreditations = [
     enSummary: 'Registered training provider certificate allowing employers to leverage HRDF claims for eligible training.',
     bmSummary: 'Sijil penyedia latihan berdaftar yang membolehkan majikan menuntut elaun HRDF untuk latihan yang layak.',
     pdf: '/resources/accreditation/02 - HRDCORP/TP_Certificate_613352T(HRDF)-2026.pdf',
-    img: '/images/accreditation/thumbs/02 - TP_Certificate_613352T(HRDF)-2026.jpg'
+    img: '/images/accreditation/blurred/02 - TP_Certificate_613352T(HRDF)-2026.jpg'
   },
   {
     title: 'PTPK Certificate',
@@ -95,7 +96,7 @@ const accreditations = [
     enSummary: 'PTPK registration confirming program support and institutional recognition.',
     bmSummary: 'Pendaftaran PTPK yang mengesahkan sokongan program dan pengiktirafan institusi.',
     pdf: '/resources/accreditation/03 - PTPK/PTPK - 2028.pdf',
-    img: '/images/accreditation/thumbs/03 - PTPK - 2028.jpg'
+    img: '/images/accreditation/blurred/03 - PTPK - 2028.jpg'
   },
   {
     title: 'CompTIA Partner Certificate',
@@ -109,7 +110,7 @@ const accreditations = [
     enSummary: 'Official CompTIA partner certificate acknowledging the centre as a recognised partner for CompTIA certifications.',
     bmSummary: 'Sijil rakan kongsi CompTIA yang mengiktiraf pusat sebagai rakan untuk pensijilan CompTIA.',
     pdf: '/resources/accreditation/05 - CompTIA/CompTIA-PartnerCertificate-2025.pdf',
-    img: '/images/accreditation/thumbs/05 - CompTIA-PartnerCertificate-2025.jpg',
+    img: '/images/accreditation/blurred/05 - CompTIA-PartnerCertificate-2025.jpg',
     imgAlign: 'left'
   },
   {
@@ -124,7 +125,7 @@ const accreditations = [
     enSummary: 'Recognition certificate from FeMAC (industry association endorsement).',
     bmSummary: 'Sijil pengiktirafan daripada FeMAC (pengesahan persatuan industri).',
     pdf: '/resources/accreditation/06 - FeMAC/FeMAC-2025.pdf',
-    img: '/images/accreditation/thumbs/06 - FeMAC-2025.jpg'
+    img: '/images/accreditation/blurred/06 - FeMAC-2025.jpg'
   },
   {
     title: 'SME Corp — PMKS',
@@ -138,7 +139,7 @@ const accreditations = [
     enSummary: 'PMKS certificate ensuring eligibility for SME support programmes and related benefits.',
     bmSummary: 'Sijil PMKS yang memastikan kelayakan untuk program sokongan PKS dan manfaat berkaitan.',
     pdf: '/resources/accreditation/07 - SMECorp/SMECorp-PMKS-Cert-2027.pdf',
-    img: '/images/accreditation/thumbs/07 - SMECorp-PMKS-Cert-2027.jpg'
+    img: '/images/accreditation/blurred/07 - SMECorp-PMKS-Cert-2027.jpg'
   },
   {
     title: 'MSC Status Certificate',
@@ -147,7 +148,7 @@ const accreditations = [
     desc: 'MSC status certificate (digital economy / MSC recognition).',
     pdf: '/resources/accreditation/09 - MSC/MSC-Cert.jpg',
     // this one already has an image file in resources (~images)
-    img: '/images/accreditation/thumbs/09 - MSC-Cert.jpg'
+    img: '/images/accreditation/blurred/09 - MSC-Cert.jpg'
   },
   {
     title: 'Company Registration (SSM) — No Display',
@@ -209,7 +210,7 @@ const accreditations = [
             <div class="credential__image">
               <img
                 v-if="cert.img"
-                :src="cert.img"
+                :src="asset(cert.img)"
                 :alt="cert.title"
                 loading="lazy"
                 width="1000"
@@ -225,12 +226,17 @@ const accreditations = [
                 {{ locale.value === 'bm' ? cert.bmSummary || cert.desc : cert.enSummary || cert.desc }}
               </p>
               <button v-if="cert.img" type="button" class="credential__link" @click="openViewer(cert)">
-                {{ locale.value === 'bm' ? 'Lihat dokumen' : 'View document' }}
+                {{ locale.value === 'bm' ? 'Lihat pratonton kabur' : 'View blurred preview' }}
               </button>
             </div>
           </article>
         </div>
 
+        <p class="programme-note">
+          {{ locale.value === 'bm'
+            ? 'Pratonton halaman pertama dikaburkan untuk privasi. Salinan yang disahkan tersedia atas permintaan untuk pengesahan.'
+            : 'First-page previews are blurred for privacy. A verified copy is available on request for verification.' }}
+        </p>
         <p class="programme-note">
           {{ locale.value === 'bm'
             ? 'Dokumen pendaftaran syarikat (SSM), lesen pihak berkuasa tempatan (MBIP) dan Kementerian Kewangan tersedia atas permintaan untuk pengesahan. Dokumen tersebut tidak diterbitkan di sini.'
@@ -255,10 +261,19 @@ const accreditations = [
           </button>
         </div>
         <div class="credential-modal__body">
-          <img :src="viewer.src" :alt="locale.value === 'bm' ? 'Pratonton dokumen' : 'Document preview'" @contextmenu.prevent />
+          <img :src="viewer.src" :alt="locale.value === 'bm' ? 'Pratonton dokumen kabur' : 'Blurred document preview'" @contextmenu.prevent />
+          <p class="programme-note mt-3">
+            {{ locale.value === 'bm'
+              ? 'Ini pratonton kabur untuk awam. Untuk salinan yang disahkan, hubungi operation@merit.edu.my.'
+              : 'This is a blurred public preview. For a verified copy, contact operation@merit.edu.my.' }}
+          </p>
+          <a href="mailto:operation@merit.edu.my?subject=Accreditation%20verification%20request" class="btn btn--ghost mt-3">
+            {{ locale.value === 'bm' ? 'Minta salinan disahkan' : 'Request a verified copy' }}
+          </a>
         </div>
       </div>
     </div>
   </div>
 </template>
+
 

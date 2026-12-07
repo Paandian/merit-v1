@@ -21,7 +21,8 @@ export default defineNuxtConfig({
         { name: 'twitter:card', content: 'summary_large_image' },
       ],
       link: [
-        { rel: 'icon', type: 'image/png', href: '/v1/images/logo.png' },
+        { rel: 'icon', type: 'image/png', href: '/v1/images/brand/favicon-32.png' },
+        { rel: 'apple-touch-icon', href: '/v1/images/brand/apple-touch-icon.png' },
         { rel: 'preconnect', href: 'https://fonts.googleapis.com' },
         { rel: 'preconnect', href: 'https://fonts.gstatic.com', crossorigin: '' },
         {
@@ -48,14 +49,14 @@ export default defineNuxtConfig({
             pine: '#123D35',
             clay: '#C9BFB2',
             orange: {
-              DEFAULT: '#D9481C',
-              strong: '#B93A13',
+              DEFAULT: '#F05822',
+              strong: '#C2461B',
             },
             merit: {
-              orange: '#D9481C',
+              orange: '#F05822',
               blue: '#151A1E',
               light: '#F4EFE6',
-              accent: '#D9481C',
+              accent: '#F05822',
             },
           },
           fontFamily: {

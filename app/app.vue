@@ -49,13 +49,13 @@ useHead({
         name: 'Merit Skills Academy Sdn Bhd',
         alternateName: 'Pusat Bertauliah JPK L02145',
         url: 'https://merit.edu.my/v1/',
-        logo: 'https://merit.edu.my/v1/images/logo.png',
+        logo: 'https://merit.edu.my/v1/images/brand/merit-logo-full.png',
         foundingDate: '2003',
         telephone: '+6075627290',
         email: 'operation@merit.edu.my',
         address: {
           '@type': 'PostalAddress',
-          streetAddress: 'No. 36, 36A & 38A, Jalan Pulai 22, Taman Pulai Utama',
+          streetAddress: 'No. 36A & 38A, Jalan Pulai 22, Taman Pulai Utama',
           addressLocality: 'Skudai',
           addressRegion: 'Johor',
           postalCode: '81300',
@@ -102,3 +102,4 @@ provide('toggleTheme', toggleTheme)
     <AppScrollTop />
   </div>
 </template>
+

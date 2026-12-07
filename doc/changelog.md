@@ -1,5 +1,36 @@
 # Changelog - Merit Skills Academy
 
+## [2026-12-07] - Brand, design system, facilities and content pass
+
+### Added
+- Official brand assets in `public/images/brand/` from `resources/design/Logo/`: MERIT mark, full lockup, favicon and Apple touch icon.
+- `design-system/merit-2026/MASTER.md` and a root `design-system/README.md` marking the old generated systems as archived.
+- `app/data/facilities.ts` and a rebuilt `/facilities` page with the real room list.
+- Branded facility placeholders in `public/images/site/facilities/`.
+- `resources/design/prompt-templates/MSA-IMAGE-PROMPTS.md` — ComfyUI prompt pack for the facility images.
+- Rebuilt `/events` page: assessment dates, campus visits, verified milestones and a factual news empty state.
+- `doc/MSA-Profile-2026.md` — factual profile rewrite.
+- `doc/MSA-Profile-2026-verification.md` — internal log of confirmed, corrected and pending facts.
+
+### Changed
+- Palette anchored to the corporate orange `#F05822`; action orange `#C2461B` for accessible buttons and small text.
+- Header and footer now use the official MERIT mark and full lockup instead of the typed wordmark.
+- Contact address corrected to **No. 36A & 38A, Jalan Pulai 22, Taman Pulai Utama, 81300 Skudai, Johor.**
+- Campus list now reflects the current rooms: F&B Mockup Lab, Lecture Room, Computer Training Lab, Resource Room, Surau and Discussion Area.
+- Accreditation previews are pre-blurred; public originals were moved out of `public/` to `resources/private/accreditation/`. Public pages show blurred thumbnails only.
+- The facilities page and header/footer/sitemap now link to `/facilities` and `/events`.
+
+### Removed
+- The old typed MERIT brand block from the header/footer.
+- Public access to unblurred certificate images and thumbnails.
+- Placeholder event tokens and the old unverified event timeline.
+
+### Pending
+- Replace facility placeholders with generated/actual images using the prompt pack.
+- Confirm fees, intake dates, staff, partner list, hostel and accreditation validity.
+- Full BM/EN routes.
+- MySQL lead storage and admin.
+
 ## [2026-12-07] - Redesign foundation, content correction and trust fixes
 
 ### Added
