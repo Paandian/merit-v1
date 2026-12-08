@@ -18,7 +18,7 @@
 ## [2026-12-08] - Production release: accreditation samples, footer credit, map modal
 
 ### Deployed
-- Production fast-forwarded from `2fb277e` → `2757fff` → `3228446` with `deploy/deploy.sh`.
+- Production fast-forwarded from `2fb277e` → `2757fff` → `94cb6e5` with `deploy/deploy.sh`.
 - Build completed on the droplet; PM2 `merit-web` reloaded and is online on `127.0.0.1:3001`.
 - Live checks passed:
   - `/`, `/accreditation`, `/contact` → 200
@@ -487,3 +487,4 @@
 
 ### Removed
 - Temporary thumbnail generation scripts and helper packages used during asset processing (cleanup to reduce repo size).
+

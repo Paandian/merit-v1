@@ -59,7 +59,7 @@
 
 ## Done
 
-- [x] **Production synced** to `3228446` — footer credit, map modal, two SKM
+- [x] **Production synced** to `94cb6e5` — footer credit, map modal, two SKM
       samples, listing-only accreditation live. Live `200` checks passed.
 - [x] **Server folder cleanup** — stale `~/web/app` removed; only Hestia
       docroots remain under `~/web`, the app lives in `~/apps/<HOST>`.
@@ -100,3 +100,4 @@
 - [x] **`/v1` retired** — 301 to `https://academy.merit.edu.my/` with paths
       preserved; `merit-v1` deleted from PM2; port 3000 free.
 - [x] `/journal` (OJS) and `/tech` confirmed unaffected on the apex.
+
