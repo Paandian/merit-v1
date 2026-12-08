@@ -1,5 +1,38 @@
 # Changelog - Merit Skills Academy
 
+## [2026-12-08] - SMTP live and deploy environment fix
+
+### Fixed
+- `deploy.sh` sourced `.env` and then ran `pm2 startOrReload --update-env`, which cached an empty `EMAIL_SMTP_PASS` in PM2. Node’s `--env-file` will not override an existing empty variable, so the mailer kept seeing no password.
+- Removed `--update-env`; PM2 now relies on `node --env-file` for `.env`. Increased the health-check window to 15 × 2s.
+- Fresh PM2 start cleared the cached environment.
+
+### Verified
+- Live enquiry POST returned `200` with `success: true`.
+- PM2 log: `Inquiry email sent: <02f488dc-...@merit.edu.my>`.
+- Host/port reachable; nodemailer installed; `EMAIL_FROM` matches the Workspace account.
+
+### Security
+- The app password was exposed in the local tool output during diagnosis. It should be revoked in Google Workspace and replaced. After replacing, edit `.env` and run `pm2 restart merit-web` (no `--update-env`).
+
+## [2026-12-08] - Production release: accreditation samples, footer credit, map modal
+
+### Deployed
+- Production fast-forwarded from `2fb277e` to `2757fff` with `deploy/deploy.sh`.
+- Build completed on the droplet; PM2 `merit-web` reloaded and is online on `127.0.0.1:3001`.
+- Live checks passed:
+  - `/`, `/accreditation`, `/contact` → 200
+  - both SKM sample PNGs → 200
+  - blurred certificate URL → 404
+  - home footer contains the Merit Techlab credit
+  - accreditation page has two samples and zero listing images
+
+### Note
+- The deploy script’s health check returned 1 during first boot because the app took slightly longer than its five one-second attempts. The process came up and returned 200 seconds later; PM2 is healthy. Harden the health-check loop in a future pass.
+
+### Still open
+- `EMAIL_SMTP_PASS` is the only missing server key. SMTP host/port/user/from/to are set.
+
 ## [2026-12-08] - Accreditation: listing only + dummy SKM sample
 
 ### Changed

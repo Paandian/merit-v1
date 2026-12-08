@@ -51,6 +51,23 @@ systemctl is-active nginx apache2
 Ports: pick a free loopback port for this app. Current production uses `3001`;
 check with `ss -ltnp`.
 
+## A0.1 Directory layout on the droplet
+
+Do not confuse the Hestia document root with the running app.
+
+```text
+/home/<USER>/apps/<HOST>/          real app (git clone, .env, .output, PM2 cwd)
+/home/<USER>/web/<HOST>/           Hestia domain folder
+  public_html/                     ACME/placeholder only; nginx proxies to Node
+/home/<USER>/web/<APEX>/           apex docroot; serves /journal and /tech
+/home/<USER>/web/app/              stale clone from the first attempt (root-owned)
+```
+
+- `.env` lives **only** in `/home/<USER>/apps/<HOST>/.env`; it is gitignored.
+- `~/web/app` is not referenced by PM2 or nginx. Remove it only after checking
+  `git status` inside it; never delete the real app directory or the apex docroot.
+- Hestia domain folders are read-only by design.
+
 ## A1. DNS
 
 Add one record at the DNS provider:
@@ -277,9 +294,10 @@ cp -a .env .env.bak.$(date +%F-%H%M)     # keep the last known-good config
 1. `git pull --ff-only origin main`
 2. `npm ci --include=dev`
 3. `npm run build` with the values from `.env`
-4. `pm2 startOrReload deploy/ecosystem.config.cjs --update-env`
+4. `pm2 startOrReload deploy/ecosystem.config.cjs` (no `--update-env`; the
+   process reads `.env` through `node --env-file`)
 5. `pm2 save`
-6. health check on `http://127.0.0.1:<PORT><BASE_URL>`
+6. health check on `http://127.0.0.1:<PORT><BASE_URL>` (up to 30s)
 
 It aborts on a failed build or a health check that is not 200.
 
@@ -319,8 +337,11 @@ needs a branch to pull into).
 
 ```bash
 cp -a .env.bak.<timestamp> .env
-pm2 restart merit-web --update-env
+pm2 restart merit-web
 ```
+PM2 passes `.env` to Node through `--env-file`, so a restart re-reads it. Do not
+add `--update-env`: it copies the shell’s environment into PM2 and can shadow the
+file with stale or empty values.
 
 **Whole-site rollback to the old `/v1` app:** restore the old
 `location ^~ /v1/` proxy block in the apex `nginx.ssl.conf_custom`, reload
@@ -331,7 +352,7 @@ nginx, then start the old PM2 app from
 
 | Change | Action |
 |---|---|
-| `.env` values (SMTP, port, host) | edit, then `pm2 restart merit-web --update-env` |
+| `.env` values (SMTP, port, host) | edit, then `pm2 restart merit-web` (no `--update-env`) |
 | `NUXT_PUBLIC_SITE_URL` / `NUXT_APP_BASE_URL` | edit `.env`, then `./deploy/deploy.sh` (build-time) |
 | nginx template (`deploy/hestia/*`) | re-run `install-template.sh`, then Save the template in Hestia (or `v-rebuild-web-domain <USER> <HOST>`) |
 | app port | update `.env` `PORT`, re-run `install-template.sh <HOST> <newport>`, Save/rebuild the domain, restart PM2 |

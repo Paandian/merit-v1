@@ -44,16 +44,18 @@ npm run build
 
 say "Reload PM2"
 mkdir -p logs
-pm2 startOrReload deploy/ecosystem.config.cjs --update-env
+# Do not use --update-env here. deploy.sh has sourced .env, and PM2 would cache
+# EMAIL_SMTP_PASS (including an empty value), shadowing Node's --env-file.
+pm2 startOrReload deploy/ecosystem.config.cjs
 pm2 save
 
 say "Health check"
 URL="http://127.0.0.1:${PORT:-3001}${NUXT_APP_BASE_URL:-/v1/}"
 code=""
-for _ in 1 2 3 4 5; do
+for _ in $(seq 1 15); do
   code="$(curl -sS -o /dev/null -w '%{http_code}' "$URL" || true)"
   [ "$code" = "200" ] && break
-  sleep 1
+  sleep 2
 done
 printf '%s -> HTTP %s\n' "$URL" "${code:-no response}"
 [ "$code" = "200" ] || { echo "WARNING: expected 200. Check: pm2 logs ${PM2_APP_NAME:-merit-web}" >&2; exit 1; }

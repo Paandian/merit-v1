@@ -190,8 +190,9 @@ and the accreditation request flow.
 `167.99.71.136` (HestiaCP 1.10.10, user `servai`, PM2 `merit-web` on
 `127.0.0.1:3001`). The old `merit.edu.my/v1` 301-redirects to it.
 
-The Aboard redesign, hero loop, Merit Techlab footer credit and contact map
-modal are complete. The accreditation page is now listing-only, with a dummy
-SKM sample and no certificate files published. Next work: SMTP/enquiry test,
-full live smoke test, then MySQL/admin and route-based BM/EN. See
-`doc/TASKS.md` and `doc/HANDOFF-2026-12-08.md`.
+The Aboard redesign, hero loop, Merit Techlab footer credit, contact map modal
+and listing-only accreditation page with two dummy SKM samples are live at
+`2757fff`. SMTP is working and the enquiry form sent a live test. The server
+`.env` is not in git. **Rotate the exposed app password** (it appeared in local
+tool output), then run the full live smoke test, MySQL/admin and route-based
+BM/EN. See `doc/TASKS.md` and `doc/HANDOFF-2026-12-08.md`.

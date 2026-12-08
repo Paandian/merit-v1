@@ -7,13 +7,12 @@
 
 ## Now
 
-- [~] **SMTP + enquiry form (next session, first job).**
-  - [x] create a Google Workspace app password for the sending account
-  - [ ] set `EMAIL_SMTP_USER`, `EMAIL_SMTP_PASS`, `EMAIL_FROM`, `EMAIL_TO`
-        in `/home/servai/apps/academy.merit.edu.my/.env` (replace `<APP PASSWORD>`)
-  - [ ] `su - servai` → `pm2 restart merit-web --update-env`
-  - [ ] submit the live form and confirm mail at `operation@merit.edu.my`
-  - [ ] check `pm2 logs merit-web --lines 50` if it fails (nodemailer error)
+- [x] **SMTP + enquiry form — live and working.**
+  - [x] Google Workspace app password created
+  - [x] `EMAIL_SMTP_HOST/PORT/USER/PASS/FROM/TO` set on the droplet
+  - [x] PM2 restarted with a clean environment
+  - [x] live form POST → 200, `Inquiry email sent` in `pm2 logs`
+  - [ ] rotate the app password (it appeared in local tool output) and update `.env`
 - [ ] **Reboot test.** `systemctl is-enabled pm2-servai` is done; confirm after an
       actual reboot that `merit-web` restores (`pm2 list`) and the site answers.
 - [ ] **Full live smoke test** on `https://academy.merit.edu.my/`:
@@ -60,6 +59,8 @@
 
 ## Done
 
+- [x] **Production synced** to `2757fff` — footer credit, map modal, two SKM
+      samples, listing-only accreditation live. Live `200` checks passed.
 - [x] Full visual audit and AI-slop review (`doc/website-audit-2026-12.md`).
 - [x] Rebuilt home, programmes, PPA-PPT, about, facilities, events, employers,
       contact, privacy, accreditation, 404.
