@@ -150,8 +150,11 @@ Address everywhere:
 - The site reads **WebP**. Never point a template at a PNG master.
 - Home hero slides: `home-hero-service|network|assessment.webp`.
 - Prompt pack: `resources/design/prompt-templates/MSA-IMAGE-PROMPTS.md`.
-- Accreditation originals: `resources/private/accreditation/`. Public previews
-  must stay blurred and single-page.
+- Accreditation certificates: **never publish, preview or link the files**.
+  The accreditation page is a listing only; verification is by JPK or at the
+  office. The only public certificate images are the clearly labelled
+  `sample-skm-certificate.png` and `sample-skm-ppt-certificate.png`, both with
+  dummy data.
 
 ---
 
@@ -187,6 +190,8 @@ and the accreditation request flow.
 `167.99.71.136` (HestiaCP 1.10.10, user `servai`, PM2 `merit-web` on
 `127.0.0.1:3001`). The old `merit.edu.my/v1` 301-redirects to it.
 
-The Aboard redesign and hero loop are committed. Next work: SMTP/enquiry test,
+The Aboard redesign, hero loop, Merit Techlab footer credit and contact map
+modal are complete. The accreditation page is now listing-only, with a dummy
+SKM sample and no certificate files published. Next work: SMTP/enquiry test,
 full live smoke test, then MySQL/admin and route-based BM/EN. See
 `doc/TASKS.md` and `doc/HANDOFF-2026-12-08.md`.

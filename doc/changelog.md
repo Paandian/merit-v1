@@ -1,5 +1,46 @@
 # Changelog - Merit Skills Academy
 
+## [2026-12-08] - Accreditation: listing only + dummy SKM sample
+
+### Changed
+- Accreditation page is now a **listing only**. Certificate images, blurred previews, PDFs and download links are removed.
+- Verification is by JPK with centre code `L02145`, or by viewing originals at the MSA office.
+- Blurred previews moved from `public/images/accreditation/blurred/` to `resources/private/accreditation/blurred/`; direct public URLs now return 404.
+- All `pdf`/`img` paths removed from the accreditation data.
+
+### Added
+- Prominent **dummy SKM samples**: “The SKM is issued by JPK”, with full-time
+  and PPT examples, `SAMPLE — DUMMY DATA` badges, explanatory bullets and a
+  click-to-view full dialog over a blurred backdrop.
+- Sample assets: `public/images/accreditation/sample-skm-certificate.png` and
+  `sample-skm-ppt-certificate.png`.
+
+### Updated
+- `doc/accreditation-page-advice.md` rewritten as the final policy.
+- `doc/TASKS.md` — accreditation done; follow-ups are the JPK link, validity wording and future sample refresh.
+
+### Verified
+- `/v1/accreditation` renders with zero certificate images in the listing.
+- Sample opens in the dialog; backdrop blur and scroll lock work.
+- Certificate preview URL returns 404.
+- Build passes.
+
+## [2026-12-08] - Merit Techlab credit, map modal and accreditation advice
+
+### Added
+- `AppBrandCredit.vue` — approved Version 3 Contour/Ember “Built by Merit Techlab” credit in the footer. No link, 18px desktop / 16px mobile, ember contour preserved.
+- Contact map is now a button: opens a full-view dialog with a blurred backdrop, close button, Escape/outside-click handling, body scroll lock and “Open in Google Maps”.
+- `doc/accreditation-page-advice.md` — recommended accreditation page structure, blurring policy and sample-SKM guidance.
+
+### Updated
+- `doc/TASKS.md` — footer/map done; accreditation redesign added to Next.
+
+### Verified
+- Build passes.
+- Footer credit renders on light and dark surfaces, no link and no hover.
+- Map dialog opens, blurs the backdrop, locks scroll and focuses the close button.
+- 390px contact/footer: no horizontal overflow.
+
 ## [2026-12-08] - Deployment runbook completed: fresh + release
 
 ### Changed

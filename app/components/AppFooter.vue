@@ -54,8 +54,11 @@ const content = useSiteContent()
       </div>
 
       <div class="footer-bottom">
-        <span>{{ content.footer.copyright }}</span>
-        <NuxtLink to="/privacy">{{ content.footer.privacy }}</NuxtLink>
+        <div class="footer-bottom__meta">
+          <span>{{ content.footer.copyright }}</span>
+          <NuxtLink to="/privacy">{{ content.footer.privacy }}</NuxtLink>
+        </div>
+        <AppBrandCredit tone="light" class="footer-credit" />
       </div>
     </div>
   </footer>

@@ -70,7 +70,7 @@ See `doc/website-audit-2026-12.md` for the full audit and rationale.
 - `/about` — about and campus
 - `/facilities` — F&B mockup lab, lecture room, computer lab and support spaces
 - `/events` — assessment dates, campus visits and verified milestones
-- `/accreditation` — blurred public previews; verified copies on request
+- `/accreditation` — listing only; no public certificate files, plus a dummy SKM sample and verification route
 - `/employers` — employer training
 - `/contact` — contact and enquiry
 - `/privacy` — privacy notice

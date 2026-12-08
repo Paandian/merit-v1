@@ -7,13 +7,13 @@
 
 ## Now
 
-- [ ] **SMTP + enquiry form (next session, first job).**
-  - `[ ]` create a Google Workspace app password for the sending account
-  - `[ ]` set `EMAIL_SMTP_USER`, `EMAIL_SMTP_PASS`, `EMAIL_FROM`, `EMAIL_TO`
+- [~] **SMTP + enquiry form (next session, first job).**
+  - [x] create a Google Workspace app password for the sending account
+  - [ ] set `EMAIL_SMTP_USER`, `EMAIL_SMTP_PASS`, `EMAIL_FROM`, `EMAIL_TO`
         in `/home/servai/apps/academy.merit.edu.my/.env` (replace `<APP PASSWORD>`)
-  - `[ ]` `su - servai` → `pm2 restart merit-web --update-env`
-  - `[ ]` submit the live form and confirm mail at `operation@merit.edu.my`
-  - `[ ]` check `pm2 logs merit-web --lines 50` if it fails (nodemailer error)
+  - [ ] `su - servai` → `pm2 restart merit-web --update-env`
+  - [ ] submit the live form and confirm mail at `operation@merit.edu.my`
+  - [ ] check `pm2 logs merit-web --lines 50` if it fails (nodemailer error)
 - [ ] **Reboot test.** `systemctl is-enabled pm2-servai` is done; confirm after an
       actual reboot that `merit-web` restores (`pm2 list`) and the site answers.
 - [ ] **Full live smoke test** on `https://academy.merit.edu.my/`:
@@ -29,6 +29,10 @@
 
 ## Next
 
+- [ ] **Accreditation follow-up** per `doc/accreditation-page-advice.md`:
+  - `[ ]` confirm whether a direct JPK/DSD verification link should be added
+  - `[ ]` confirm if the SLaPB validity should ever be stated publicly
+  - `[ ]` refresh the dummy SKM sample if JPK changes the certificate format
 - [ ] **MySQL + admin**
   - `[ ]` schema: programmes, events, enquiries, accreditation requests
   - `[ ]` wire `/api/consultation` to store leads as well as send mail
@@ -62,13 +66,23 @@
 - [x] Official logo, corporate orange and corrected address.
 - [x] Factual profile rewrite and verification log.
 - [x] Generated facility/page-hero images and PNG → WebP pipeline.
-- [x] Accreditation documents blurred; originals private.
+- [x] **Accreditation page final policy:** listing only — no certificate
+      images, previews, PDFs or download links. Verification is by JPK or at the
+      office.
+- [x] **Dummy SKM samples** added — full-time and PPT — with a clear
+      `SAMPLE — DUMMY DATA` badge and a full-view dialog; dummy data only.
+- [x] Blurred certificate previews moved out of `public/` to
+      `resources/private/accreditation/blurred/`; direct public URLs now 404.
 - [x] Aboard adaptation approved and made default.
 - [x] Full-bleed home hero and vertical section labels.
 - [x] Three-image hero crossfade loop (6s hold, 2s dissolve).
 - [x] Header rest/scroll transition staged and slowed.
 - [x] PPA-PPT bright-mode visibility fix.
 - [x] 100/100/100 Lighthouse on home and core pages; 390px overflow check.
+- [x] **Merit Techlab credit** added to the footer (`AppBrandCredit.vue`), 18px
+      desktop / 16px mobile, no link, ember contour preserved.
+- [x] **Contact map** clickable, opens a full-view modal with a blurred backdrop,
+      Escape/close/outside-click handling and body scroll lock.
 - [x] Dark/bright toggle working — `html.dark .theme-aboard` token override,
       `color-scheme` follows the theme.
 - [x] Deployment kit (`deploy/`) with env-driven base URL, PM2 config,

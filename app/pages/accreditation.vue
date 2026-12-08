@@ -1,45 +1,65 @@
 <script setup>
 const t = inject('t')
 const locale = inject('locale')
-const viewer = ref({ open: false, src: '' })
-const asset = useAsset()
+
+const samples = [
+  {
+    key: 'full-time',
+    src: '/images/accreditation/sample-skm-certificate.png',
+    titleEn: 'Full-time programme',
+    titleBm: 'Program sepenuh masa',
+    noteEn: 'SKM sample for a full-time programme',
+    noteBm: 'Sampel SKM program sepenuh masa',
+  },
+  {
+    key: 'ppt',
+    src: '/images/accreditation/sample-skm-ppt-certificate.png',
+    titleEn: 'PPT — prior experience',
+    titleBm: 'PPT — pengalaman terdahulu',
+    noteEn: 'SKM sample for the PPT assessment route',
+    noteBm: 'Sampel SKM laluan penilaian PPT',
+  },
+]
+
+const activeSample = ref(null)
+const sampleOpen = ref(false)
+const sampleClose = ref(null)
+
+const openSample = async (sample) => {
+  activeSample.value = sample
+  sampleOpen.value = true
+  await nextTick()
+  sampleClose.value?.focus()
+}
+
+const closeSample = () => {
+  sampleOpen.value = false
+  activeSample.value = null
+}
+
+const onKeydown = (event) => {
+  if (event.key === 'Escape' && sampleOpen.value) closeSample()
+}
+
+onMounted(() => window.addEventListener('keydown', onKeydown))
+onUnmounted(() => {
+  window.removeEventListener('keydown', onKeydown)
+  if (process.client) document.body.style.overflow = ''
+})
+
+watch(sampleOpen, (open) => {
+  if (process.client) {
+    document.body.style.overflow = open ? 'hidden' : ''
+  }
+})
 
 useSeoMeta({
   title: 'Accreditation | Merit Skills Academy',
   description:
-    'JPK, HRD Corp, PTPK and partner accreditation documents for Merit Skills Academy, JPK Centre L02145, Skudai, Johor.',
+    'JPK, HRD Corp, PTPK and partner accreditation for Merit Skills Academy, JPK Centre L02145, Skudai, Johor. Certificates are verified with JPK or at our office.',
 })
 
-function openViewer(cert){
-  if(cert && cert.img && !cert.noDisplay){
-    // open the first-page image (thumbnail full-size) instead of the PDF to avoid exposing the PDF URL
-    viewer.value.open = true
-    viewer.value.src = asset(cert.img)
-  }
-}
-
-function closeViewer(){
-  viewer.value.open = false
-  viewer.value.src = ''
-}
-
 const publicAccreditations = computed(() => accreditations.filter((cert) => !cert.noDisplay))
-
-const onKeydown = (event) => {
-  if (event.key === 'Escape') closeViewer()
-}
-
-onMounted(() => window.addEventListener('keydown', onKeydown))
-onUnmounted(() => window.removeEventListener('keydown', onKeydown))
-
-watch(
-  () => viewer.value.open,
-  (open) => {
-    if (process.client) {
-      document.body.style.overflow = open ? 'hidden' : ''
-    }
-  },
-)
 const accreditations = [
   {
     title: 'JPK — SLaPB (Sijil Pentauliahan)',
@@ -52,8 +72,6 @@ const accreditations = [
     validity: '',
     enSummary: 'JPK SLaPB authorisation for delivery and assessment of vocational programmes (T2/T3).',
     bmSummary: 'Pentauliahan JPK SLaPB untuk penyampaian dan penilaian program vokasional (T2/T3).',
-    pdf: '/resources/accreditation/01 - JPK - SLaPB/Sijil Pentauliahan MT - T3.pdf',
-    img: '/images/accreditation/blurred/01 - Sijil Pentauliahan MT - T3.jpg'
   },
   {
     title: 'JPK — PPA / PPT (IT & FNB)',
@@ -66,9 +84,6 @@ const accreditations = [
     validity: '',
     enSummary: 'Letters of approval for PPA-PPT programmes; includes IT Level 3 and F&B program approvals.',
     bmSummary: 'Surat kelulusan PPA-PPT termasuk pengesahan program IT Tahap 3 dan F&B Tahap 2 & 3.',
-    // This is an approval letter (PPA-PPT) — use the provided approval-letter thumbnail
-    pdf: '/resources/accreditation/04 - JPK - PPA-PPT/Surat Kelulusan Pentauliahan--PPA-PPT-IT-L3.pdf',
-    img: '/images/accreditation/blurred/02 - Surat Kelulusan Pentauliahan--PPA-PPT-IT-L3.jpg'
   },
   {
     title: 'HRD Corp (TP Certificate)',
@@ -81,8 +96,6 @@ const accreditations = [
     validity: '',
     enSummary: 'Registered training provider certificate allowing employers to leverage HRDF claims for eligible training.',
     bmSummary: 'Sijil penyedia latihan berdaftar yang membolehkan majikan menuntut elaun HRDF untuk latihan yang layak.',
-    pdf: '/resources/accreditation/02 - HRDCORP/TP_Certificate_613352T(HRDF)-2026.pdf',
-    img: '/images/accreditation/blurred/02 - TP_Certificate_613352T(HRDF)-2026.jpg'
   },
   {
     title: 'PTPK Certificate',
@@ -95,8 +108,6 @@ const accreditations = [
     validity: '',
     enSummary: 'PTPK registration confirming program support and institutional recognition.',
     bmSummary: 'Pendaftaran PTPK yang mengesahkan sokongan program dan pengiktirafan institusi.',
-    pdf: '/resources/accreditation/03 - PTPK/PTPK - 2028.pdf',
-    img: '/images/accreditation/blurred/03 - PTPK - 2028.jpg'
   },
   {
     title: 'CompTIA Partner Certificate',
@@ -109,9 +120,6 @@ const accreditations = [
     validity: '',
     enSummary: 'Official CompTIA partner certificate acknowledging the centre as a recognised partner for CompTIA certifications.',
     bmSummary: 'Sijil rakan kongsi CompTIA yang mengiktiraf pusat sebagai rakan untuk pensijilan CompTIA.',
-    pdf: '/resources/accreditation/05 - CompTIA/CompTIA-PartnerCertificate-2025.pdf',
-    img: '/images/accreditation/blurred/05 - CompTIA-PartnerCertificate-2025.jpg',
-    imgAlign: 'left'
   },
   {
     title: 'FeMAC',
@@ -124,8 +132,6 @@ const accreditations = [
     validity: '',
     enSummary: 'Recognition certificate from FeMAC (industry association endorsement).',
     bmSummary: 'Sijil pengiktirafan daripada FeMAC (pengesahan persatuan industri).',
-    pdf: '/resources/accreditation/06 - FeMAC/FeMAC-2025.pdf',
-    img: '/images/accreditation/blurred/06 - FeMAC-2025.jpg'
   },
   {
     title: 'SME Corp — PMKS',
@@ -138,17 +144,13 @@ const accreditations = [
     validity: '',
     enSummary: 'PMKS certificate ensuring eligibility for SME support programmes and related benefits.',
     bmSummary: 'Sijil PMKS yang memastikan kelayakan untuk program sokongan PKS dan manfaat berkaitan.',
-    pdf: '/resources/accreditation/07 - SMECorp/SMECorp-PMKS-Cert-2027.pdf',
-    img: '/images/accreditation/blurred/07 - SMECorp-PMKS-Cert-2027.jpg'
   },
   {
     title: 'MSC Status Certificate',
     subtitle: 'Malaysia Digital Economy Corporation (MSC)',
     code: '',
     desc: 'MSC status certificate (digital economy / MSC recognition).',
-    pdf: '/resources/accreditation/09 - MSC/MSC-Cert.jpg',
     // this one already has an image file in resources (~images)
-    img: '/images/accreditation/blurred/09 - MSC-Cert.jpg'
   },
   {
     title: 'Company Registration (SSM) — No Display',
@@ -157,7 +159,6 @@ const accreditations = [
     desc: 'Company registration document. Marked as No Display per privacy/operational policy.',
     noDisplay: true,
     restrictionLabel: 'P&C',
-    img: '/images/accreditation/00 - SSM.png'
   },
   {
     title: 'Local Licences (MBIP)',
@@ -166,7 +167,6 @@ const accreditations = [
     desc: 'Local council / licence documents (not for public display).',
     noDisplay: true,
     restrictionLabel: 'No preview',
-    img: '/images/accreditation/08 - MBIP - 2026.jpg'
   },
   {
     title: 'Ministry of Finance Document (MOF) — No Display',
@@ -175,7 +175,6 @@ const accreditations = [
     desc: 'Finance ministry document; marked No Display per policy.',
     noDisplay: true,
     restrictionLabel: 'No preview',
-    img: '/images/accreditation/08 - MOF - 2028.png'
   }
 ]
 </script>
@@ -185,13 +184,64 @@ const accreditations = [
       :eyebrow="t('accreditation')"
       :title="locale.value === 'bm' ? 'Diiktiraf. Boleh disahkan.' : 'Recognised. Verifiable.'"
       :lede="locale.value === 'bm'
-        ? 'Merit Skills Academy ialah Pusat Bertauliah JPK L02145. Dokumen di bawah menunjukkan skop pentauliahan dan pengiktirafan rakan kongsi kami.'
-        : 'Merit Skills Academy is JPK Accredited Centre L02145. The documents below show our accreditation scope and partner recognitions.'"
+        ? 'Merit Skills Academy ialah Pusat Bertauliah JPK L02145. Senarai di bawah menunjukkan skop pentauliahan dan pengiktirafan rakan kongsi kami. Sijil disahkan dengan JPK atau di pejabat kami.'
+        : 'Merit Skills Academy is JPK Accredited Centre L02145. The list below sets out our accreditation scope and partner recognitions. Certificates are verified with JPK or at our office.'"
       image="/images/site/heroes/accreditation.webp"
       :image-alt="locale.value === 'bm' ? 'Bilik sumber dengan rak buku dan meja belajar' : 'A resource room with bookshelves and study tables'"
-      :cta-label="locale.value === 'bm' ? 'Minta salinan disahkan' : 'Request a verified copy'"
+      :cta-label="locale.value === 'bm' ? 'Sahkan dengan kami' : 'Verify with us'"
       cta-href="mailto:operation@merit.edu.my?subject=Accreditation%20verification%20request"
     />
+
+    <section class="section section--paper-2">
+      <div class="site-container">
+        <div class="sample-skm__intro">
+          <p class="eyebrow">{{ locale.value === 'bm' ? 'Sijil pelajar' : 'Student certification' }}</p>
+          <h2 class="section-title">
+            {{ locale.value === 'bm' ? 'SKM dikeluarkan oleh JPK.' : 'The SKM is issued by JPK.' }}
+          </h2>
+          <p class="lede">
+            {{ locale.value === 'bm'
+              ? 'Pelajar yang lulus penilaian JPK menerima Sijil Kemahiran Malaysia (SKM). Sijil ini dikeluarkan oleh Jabatan Pembangunan Kemahiran (JPK), Kerajaan Malaysia. Merit menyampaikan latihan dan penilaian; Merit tidak mengeluarkan SKM.'
+              : 'Students who pass the JPK assessment receive a Sijil Kemahiran Malaysia (SKM). It is issued by the Department of Skills Development (JPK), Government of Malaysia. Merit delivers the training and assessment; Merit does not issue the SKM.' }}
+          </p>
+          <ul class="sample-skm__points">
+            <li>{{ locale.value === 'bm' ? 'Dikeluarkan oleh JPK, bukan Merit' : 'Issued by JPK, not by Merit' }}</li>
+            <li>{{ locale.value === 'bm' ? 'Sampel dengan data dummy — tiada rekod pelajar sebenar' : 'Sample with dummy data — no real student record' }}</li>
+            <li>{{ locale.value === 'bm' ? 'Pentauliahan pusat disahkan dengan JPK atau di pejabat kami' : 'Centre accreditation is verified with JPK or at our office' }}</li>
+          </ul>
+        </div>
+
+        <div class="sample-skm__samples">
+          <figure v-for="sample in samples" :key="sample.key" class="sample-skm__frame">
+            <button
+              type="button"
+              class="sample-skm__button"
+              :aria-label="locale.value === 'bm'
+                ? `Sampel — data dummy — lihat ${sample.titleBm}`
+                : `Sample — dummy data — view ${sample.titleEn}`"
+              @click="openSample(sample)"
+            >
+              <img
+                :src="sample.src"
+                :alt="locale.value === 'bm'
+                  ? `Sampel sijil SKM ${sample.titleBm} dengan data dummy`
+                  : `Sample SKM certificate for ${sample.titleEn} with dummy data`"
+                width="1176"
+                height="888"
+                loading="lazy"
+                draggable="false"
+                @contextmenu.prevent
+              />
+              <span class="sample-skm__badge">{{ locale.value === 'bm' ? 'Sampel — data dummy' : 'Sample — dummy data' }}</span>
+            </button>
+            <figcaption>
+              <strong>{{ locale.value === 'bm' ? sample.titleBm : sample.titleEn }}</strong>
+              <span>{{ locale.value === 'bm' ? sample.noteBm : sample.noteEn }}</span>
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
 
     <section class="section section--tight">
       <div class="site-container">
@@ -202,24 +252,13 @@ const accreditations = [
           </div>
           <p class="lede">
             {{ locale.value === 'bm'
-              ? 'Pratonton menunjukkan halaman pertama dokumen. Salinan penuh tersedia atas permintaan untuk pengesahan.'
-              : 'Previews show the first page of each document. Full copies are available on request for verification.' }}
+              ? 'Ini senarai sahaja. Imej sijil tidak diterbitkan atau boleh dimuat turun. Sahkan pentauliahan kami dengan JPK, atau lihat dokumen asal di pejabat kami.'
+              : 'This is a listing only. Certificate images are not published or downloadable. Verify our accreditation with JPK, or view the originals at our office.' }}
           </p>
         </div>
 
         <div class="credential-grid">
-          <article v-for="cert in publicAccreditations" :key="cert.title" class="credential">
-            <div class="credential__image">
-              <img
-                v-if="cert.img"
-                :src="asset(cert.img)"
-                :alt="cert.title"
-                loading="lazy"
-                width="1000"
-                height="1415"
-                @contextmenu.prevent
-              />
-            </div>
+          <article v-for="cert in publicAccreditations" :key="cert.title" class="credential credential--listing">
             <div>
               <p class="credential__issuer">{{ cert.subtitle }}</p>
               <h3 class="credential__title">{{ cert.title }}</h3>
@@ -227,17 +266,17 @@ const accreditations = [
               <p class="credential__summary">
                 {{ locale.value === 'bm' ? cert.bmSummary || cert.desc : cert.enSummary || cert.desc }}
               </p>
-              <button v-if="cert.img" type="button" class="credential__link" @click="openViewer(cert)">
-                {{ locale.value === 'bm' ? 'Lihat pratonton kabur' : 'View blurred preview' }}
-              </button>
+              <p class="credential__note">
+                {{ locale.value === 'bm' ? 'Dokumen asal tersedia untuk pengesahan di pejabat.' : 'Original available for verification at the office.' }}
+              </p>
             </div>
           </article>
         </div>
 
         <p class="programme-note">
           {{ locale.value === 'bm'
-            ? 'Pratonton halaman pertama dikaburkan untuk privasi. Salinan yang disahkan tersedia atas permintaan untuk pengesahan.'
-            : 'First-page previews are blurred for privacy. A verified copy is available on request for verification.' }}
+            ? 'Kami tidak menerbitkan imej sijil. Untuk pengesahan, hubungi JPK dengan kod pusat L02145, atau datang ke pejabat kami untuk melihat dokumen asal.'
+            : 'We do not publish certificate images. To verify, contact JPK with centre code L02145, or visit our office to view the original documents.' }}
         </p>
         <p class="programme-note">
           {{ locale.value === 'bm'
@@ -248,30 +287,40 @@ const accreditations = [
     </section>
 
     <div
-      v-if="viewer.open"
-      class="credential-modal"
+      v-if="sampleOpen && activeSample"
+      class="credential-modal sample-modal"
       role="dialog"
       aria-modal="true"
-      aria-label="Document preview"
-      @click.self="closeViewer"
+      :aria-label="locale.value === 'bm' ? 'Sampel sijil SKM' : 'Sample SKM certificate'"
+      @click.self="closeSample"
     >
       <div class="credential-modal__panel">
         <div class="credential-modal__head">
-          <span>{{ locale.value === 'bm' ? 'Pratonton dokumen' : 'Document preview' }}</span>
-          <button type="button" class="btn btn--ghost" @click="closeViewer">
+          <span>
+            {{ locale.value === 'bm'
+              ? `Sampel sijil SKM — ${activeSample.titleBm} — data dummy`
+              : `Sample SKM certificate — ${activeSample.titleEn} — dummy data` }}
+          </span>
+          <button ref="sampleClose" type="button" class="btn btn--ghost" @click="closeSample">
             {{ locale.value === 'bm' ? 'Tutup' : 'Close' }}
           </button>
         </div>
         <div class="credential-modal__body">
-          <img :src="viewer.src" :alt="locale.value === 'bm' ? 'Pratonton dokumen kabur' : 'Blurred document preview'" @contextmenu.prevent />
+          <img
+            :src="activeSample.src"
+            :alt="locale.value === 'bm'
+              ? `Sampel sijil SKM ${activeSample.titleBm} dengan data dummy`
+              : `Sample SKM certificate for ${activeSample.titleEn} with dummy data`"
+            width="1176"
+            height="888"
+            draggable="false"
+            @contextmenu.prevent
+          />
           <p class="programme-note mt-3">
             {{ locale.value === 'bm'
-              ? 'Ini pratonton kabur untuk awam. Untuk salinan yang disahkan, hubungi operation@merit.edu.my.'
-              : 'This is a blurred public preview. For a verified copy, contact operation@merit.edu.my.' }}
+              ? 'Ini sampel dengan data dummy untuk rujukan. Ia bukan sijil pelajar sebenar. Untuk pengesahan, hubungi JPK dengan kod pusat L02145 atau datang ke pejabat kami.'
+              : 'This is a sample with dummy data for reference. It is not a real student certificate. To verify, contact JPK with centre code L02145 or visit our office.' }}
           </p>
-          <a href="mailto:operation@merit.edu.my?subject=Accreditation%20verification%20request" class="btn btn--ghost mt-3">
-            {{ locale.value === 'bm' ? 'Minta salinan disahkan' : 'Request a verified copy' }}
-          </a>
         </div>
       </div>
     </div>
