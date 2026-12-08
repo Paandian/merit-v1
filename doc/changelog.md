@@ -13,7 +13,7 @@
 - Host/port reachable; nodemailer installed; `EMAIL_FROM` matches the Workspace account.
 
 ### Security
-- The app password was exposed in the local tool output during diagnosis. It should be revoked in Google Workspace and replaced. After replacing, edit `.env` and run `pm2 restart merit-web` (no `--update-env`).
+- The exposed app password was revoked and replaced. Final live test after rotation returned `200`; PM2 logged `Inquiry email sent: <bbd6d127-...@merit.edu.my>`.
 
 ## [2026-12-08] - Production release: accreditation samples, footer credit, map modal
 

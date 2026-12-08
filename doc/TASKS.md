@@ -12,7 +12,8 @@
   - [x] `EMAIL_SMTP_HOST/PORT/USER/PASS/FROM/TO` set on the droplet
   - [x] PM2 restarted with a clean environment
   - [x] live form POST → 200, `Inquiry email sent` in `pm2 logs`
-  - [ ] rotate the app password (it appeared in local tool output) and update `.env`
+  - [x] rotate the app password and re-test after rotation
+  - [x] final live test: `200`, `Inquiry email sent` in PM2 log
 - [ ] **Reboot test.** `systemctl is-enabled pm2-servai` is done; confirm after an
       actual reboot that `merit-web` restores (`pm2 list`) and the site answers.
 - [ ] **Full live smoke test** on `https://academy.merit.edu.my/`:
