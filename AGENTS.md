@@ -192,7 +192,8 @@ and the accreditation request flow.
 
 The Aboard redesign, hero loop, Merit Techlab footer credit, contact map modal
 and listing-only accreditation page with two dummy SKM samples are live at
-`2757fff`. SMTP is working and the enquiry form sent a live test. The server
-`.env` is not in git. **Rotate the exposed app password** (it appeared in local
-tool output), then run the full live smoke test, MySQL/admin and route-based
-BM/EN. See `doc/TASKS.md` and `doc/HANDOFF-2026-12-08.md`.
+`3228446`. SMTP is working and the enquiry form sent live tests. The server
+`.env` is not in git; the real app is `~/apps/academy.merit.edu.my` (not
+`~/web`). **Rotate the exposed app password** (it appeared in local tool
+output), then run the full live smoke test, MySQL/admin and route-based BM/EN.
+See `doc/TASKS.md` and `doc/HANDOFF-2026-12-08.md`.

@@ -18,7 +18,7 @@
 ## [2026-12-08] - Production release: accreditation samples, footer credit, map modal
 
 ### Deployed
-- Production fast-forwarded from `2fb277e` to `2757fff` with `deploy/deploy.sh`.
+- Production fast-forwarded from `2fb277e` → `2757fff` → `3228446` with `deploy/deploy.sh`.
 - Build completed on the droplet; PM2 `merit-web` reloaded and is online on `127.0.0.1:3001`.
 - Live checks passed:
   - `/`, `/accreditation`, `/contact` → 200
@@ -26,12 +26,14 @@
   - blurred certificate URL → 404
   - home footer contains the Merit Techlab credit
   - accreditation page has two samples and zero listing images
+  - live enquiry POST → 200 after the deploy-script fix
 
 ### Note
-- The deploy script’s health check returned 1 during first boot because the app took slightly longer than its five one-second attempts. The process came up and returned 200 seconds later; PM2 is healthy. Harden the health-check loop in a future pass.
+- The original deploy health check was too short; it now allows 30 seconds. The first-run false alarm is resolved.
+- The stale root-owned `~/web/app` clone was removed; the real app is `~/apps/academy.merit.edu.my`.
 
 ### Still open
-- `EMAIL_SMTP_PASS` is the only missing server key. SMTP host/port/user/from/to are set.
+- Rotate the SMTP app password that appeared in local tool output, then re-test.
 
 ## [2026-12-08] - Accreditation: listing only + dummy SKM sample
 

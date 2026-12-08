@@ -59,8 +59,10 @@
 
 ## Done
 
-- [x] **Production synced** to `2757fff` — footer credit, map modal, two SKM
+- [x] **Production synced** to `3228446` — footer credit, map modal, two SKM
       samples, listing-only accreditation live. Live `200` checks passed.
+- [x] **Server folder cleanup** — stale `~/web/app` removed; only Hestia
+      docroots remain under `~/web`, the app lives in `~/apps/<HOST>`.
 - [x] Full visual audit and AI-slop review (`doc/website-audit-2026-12.md`).
 - [x] Rebuilt home, programmes, PPA-PPT, about, facilities, events, employers,
       contact, privacy, accreditation, 404.
