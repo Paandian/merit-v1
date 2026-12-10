@@ -1,0 +1,711 @@
+<!doctype html>
+<html lang="en" class="scroll-smooth h-full dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Merit Skills Academy | Gateway</title>
+    <meta
+      name="description"
+      content="Merit Skills Academy Sdn Bhd - Your gateway to TVET, Technology, Education, and Research."
+    />
+    <link rel="icon" type="image/png" href="assets/logo.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              brand: {
+                deep: "#020617",
+                tvet: "#22D3EE",
+                "tvet-light": "#0E7490",
+                mantap: "#7DD3FC",
+                "mantap-light": "#0369A1",
+                tech: "#2DD4BF",
+                "tech-light": "#0F766E",
+                journal: "#BAE6FD",
+                "journal-light": "#1D4ED8",
+              },
+              merit: {
+                blue: "#1E3A8A",
+                orange: "#F05822",
+              },
+            },
+            fontFamily: {
+              sans: ["Inter", "sans-serif"],
+            },
+            letterSpacing: {
+              refined: "0.15em",
+              "ultra-wide": "0.3em",
+            },
+          },
+        },
+      };
+    </script>
+    <style>
+      /* Coming Soon animation for Technovation */
+      .technovation-card .coming-soon-anim {
+        display: flex;
+        align-items: center;
+        gap: 0.5em;
+        position: absolute;
+        left: 50%;
+        top: 50%;
+        transform: translate(-50%, -50%) scale(0.9);
+        opacity: 0;
+        pointer-events: none;
+        transition: opacity 0.3s;
+        z-index: 20;
+      }
+      .technovation-card:hover .coming-soon-anim,
+      .technovation-card:focus .coming-soon-anim {
+        opacity: 1;
+        animation: fadeIn 0.4s;
+        pointer-events: auto;
+      }
+      .technovation-card .coming-soon-anim .dot {
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        background: #0f766e;
+        margin-right: 2px;
+        animation: bounce 1s infinite alternate;
+        display: inline-block;
+      }
+      .technovation-card .coming-soon-anim .dot:nth-child(2) {
+        animation-delay: 0.2s;
+        background: #2dd4bf;
+      }
+      .technovation-card .coming-soon-anim .dot:nth-child(3) {
+        animation-delay: 0.4s;
+        background: #5eead4;
+      }
+      .technovation-card .coming-soon-anim .soon-text {
+        font-size: 0.85em;
+        color: #0f766e;
+        font-weight: 600;
+        letter-spacing: 0.12em;
+        text-shadow: 0 1px 4px rgba(0, 0, 0, 0.08);
+        margin-left: 0.5em;
+        white-space: nowrap;
+      }
+      .dark .technovation-card .coming-soon-anim .dot {
+        background: #2dd4bf;
+      }
+      .dark .technovation-card .coming-soon-anim .dot:nth-child(2) {
+        background: #5eead4;
+      }
+      .dark .technovation-card .coming-soon-anim .dot:nth-child(3) {
+        background: #99f6e4;
+      }
+      .dark .technovation-card .coming-soon-anim .soon-text {
+        color: #5eead4;
+        text-shadow: 0 1px 4px rgba(0, 0, 0, 0.18);
+      }
+      @keyframes bounce {
+        0% {
+          transform: translateY(0);
+        }
+        100% {
+          transform: translateY(-10px);
+        }
+      }
+      .technovation-card:hover .relative.z-10 > :not(.coming-soon-anim),
+      .technovation-card:focus .relative.z-10 > :not(.coming-soon-anim) {
+        opacity: 0.18;
+        filter: blur(1.5px);
+        transition:
+          opacity 0.2s,
+          filter 0.2s;
+      }
+
+      /* Full page background image */
+      body {
+        background: #020617;
+        position: relative;
+      }
+      .bg-layer {
+        position: fixed;
+        inset: 0;
+        z-index: 0;
+        background: url("assets/hero-bg.png") center/cover no-repeat #020617;
+      }
+      /* Light mode BG overlay: frosted white */
+      .bg-layer::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: rgba(248, 250, 252, 0.82);
+        backdrop-filter: blur(2px);
+      }
+      /* Dark mode BG overlay: deep navy */
+      .dark .bg-layer::after {
+        background: rgba(2, 6, 23, 0.78);
+        backdrop-filter: blur(2px);
+      }
+
+      /* Glossy glass card */
+      .glass-card {
+        position: relative;
+        overflow: hidden;
+        border-radius: 20px;
+        transition:
+          opacity 0.5s ease,
+          filter 0.5s ease,
+          transform 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94),
+          box-shadow 0.4s ease;
+      }
+      /* Light mode glass */
+      .glass-card {
+        background: rgba(255, 255, 255, 0.55);
+        backdrop-filter: blur(24px) saturate(180%);
+        -webkit-backdrop-filter: blur(24px) saturate(180%);
+        border: 1px solid rgba(255, 255, 255, 0.6);
+        box-shadow:
+          0 1px 2px rgba(0, 0, 0, 0.04),
+          inset 0 1px 0 rgba(255, 255, 255, 0.8);
+      }
+      .glass-card:hover {
+        transform: translateY(-4px);
+        box-shadow:
+          0 20px 60px rgba(0, 0, 0, 0.1),
+          inset 0 1px 0 rgba(255, 255, 255, 0.9);
+      }
+      /* Dark mode glass */
+      .dark .glass-card {
+        background: rgba(255, 255, 255, 0.05);
+        backdrop-filter: blur(24px) saturate(150%);
+        -webkit-backdrop-filter: blur(24px) saturate(150%);
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        box-shadow:
+          0 1px 2px rgba(0, 0, 0, 0.2),
+          inset 0 1px 0 rgba(255, 255, 255, 0.06);
+      }
+      .dark .glass-card:hover {
+        background: rgba(255, 255, 255, 0.08);
+        border-color: rgba(255, 255, 255, 0.12);
+        box-shadow:
+          0 20px 60px rgba(0, 0, 0, 0.35),
+          inset 0 1px 0 rgba(255, 255, 255, 0.1);
+      }
+
+      /* Glossy shine stripe */
+      .glass-card::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: -50%;
+        width: 200%;
+        height: 50%;
+        background: linear-gradient(
+          180deg,
+          rgba(255, 255, 255, 0.15) 0%,
+          transparent 100%
+        );
+        pointer-events: none;
+        border-radius: inherit;
+      }
+      .dark .glass-card::before {
+        background: linear-gradient(
+          180deg,
+          rgba(255, 255, 255, 0.05) 0%,
+          transparent 100%
+        );
+      }
+
+      /* Hero glass — larger, more prominent */
+      .hero-glass {
+        position: relative;
+        overflow: hidden;
+        border-radius: 28px;
+      }
+      .hero-glass {
+        background: rgba(255, 255, 255, 0.45);
+        backdrop-filter: blur(32px) saturate(200%);
+        -webkit-backdrop-filter: blur(32px) saturate(200%);
+        border: 1px solid rgba(255, 255, 255, 0.5);
+        box-shadow:
+          0 4px 12px rgba(0, 0, 0, 0.04),
+          inset 0 2px 0 rgba(255, 255, 255, 0.7);
+      }
+      .dark .hero-glass {
+        background: rgba(255, 255, 255, 0.04);
+        backdrop-filter: blur(32px) saturate(150%);
+        -webkit-backdrop-filter: blur(32px) saturate(150%);
+        border: 1px solid rgba(255, 255, 255, 0.06);
+        box-shadow:
+          0 4px 12px rgba(0, 0, 0, 0.3),
+          inset 0 2px 0 rgba(255, 255, 255, 0.04);
+      }
+      .hero-glass::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: -25%;
+        width: 150%;
+        height: 45%;
+        background: linear-gradient(
+          180deg,
+          rgba(255, 255, 255, 0.2) 0%,
+          transparent 100%
+        );
+        pointer-events: none;
+        border-radius: inherit;
+      }
+      .dark .hero-glass::before {
+        background: linear-gradient(
+          180deg,
+          rgba(255, 255, 255, 0.04) 0%,
+          transparent 100%
+        );
+      }
+
+      /* Underline reveal */
+      .pathway-link::after {
+        content: "";
+        position: absolute;
+        bottom: -4px;
+        left: 0;
+        width: 0;
+        height: 1px;
+        background-color: currentColor;
+        transition: width 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+      }
+      .glass-card:hover .pathway-link::after,
+      a:hover .pathway-link::after {
+        width: 100%;
+      }
+
+      /* Spotlight blur */
+      .spotlight-grid:hover .glass-card:not(:hover) {
+        opacity: 0.35;
+        filter: blur(1px);
+      }
+
+      /* Entrance animations */
+      @keyframes fadeUp {
+        from {
+          opacity: 0;
+          transform: translateY(28px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+      @keyframes fadeIn {
+        from {
+          opacity: 0;
+        }
+        to {
+          opacity: 1;
+        }
+      }
+      .animate-fade-up {
+        opacity: 0;
+        animation: fadeUp 0.7s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
+      }
+      .animate-fade-in {
+        opacity: 0;
+        animation: fadeIn 0.8s ease-out forwards;
+      }
+      .delay-1 {
+        animation-delay: 0.1s;
+      }
+      .delay-2 {
+        animation-delay: 0.25s;
+      }
+      .delay-3 {
+        animation-delay: 0.4s;
+      }
+      .delay-4 {
+        animation-delay: 0.55s;
+      }
+      .delay-5 {
+        animation-delay: 0.7s;
+      }
+      .delay-6 {
+        animation-delay: 0.85s;
+      }
+      .delay-7 {
+        animation-delay: 1s;
+      }
+
+      /* Theme toggle */
+      .theme-btn {
+        width: 36px;
+        height: 36px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        border: none;
+        transition:
+          background 0.2s ease,
+          box-shadow 0.2s ease;
+      }
+      .theme-btn {
+        background: rgba(255, 255, 255, 0.5);
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
+        border: 1px solid rgba(255, 255, 255, 0.4);
+        box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.6);
+      }
+      .theme-btn:hover {
+        background: rgba(255, 255, 255, 0.7);
+      }
+      .dark .theme-btn {
+        background: rgba(255, 255, 255, 0.06);
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04);
+      }
+      .dark .theme-btn:hover {
+        background: rgba(255, 255, 255, 0.1);
+      }
+
+      /* Reduced motion */
+      @media (prefers-reduced-motion: reduce) {
+        .animate-fade-up,
+        .animate-fade-in {
+          opacity: 1;
+          animation: none;
+        }
+        .glass-card:hover {
+          transform: none;
+        }
+        .spotlight-grid:hover .glass-card:not(:hover) {
+          opacity: 1;
+          filter: none;
+        }
+      }
+    </style>
+    <script>
+      const prefersDark = window.matchMedia("(prefers-color-scheme: dark)");
+      const stored = localStorage.getItem("merit-stitch-theme");
+
+      function applyTheme(dark) {
+        document.documentElement.classList.toggle("dark", dark);
+      }
+
+      // Always default to dark mode unless user has set preference
+      if (stored === "dark" || (!stored && !stored !== false)) applyTheme(true);
+      else if (stored === "light") applyTheme(false);
+      else applyTheme(true);
+
+      prefersDark.addEventListener("change", (e) => {
+        if (!localStorage.getItem("merit-stitch-theme")) applyTheme(true);
+      });
+      // Show Coming Soon animation on hover/focus
+      document.addEventListener("DOMContentLoaded", function () {
+        var techno = document.querySelector(".technovation-card");
+        if (techno) {
+          var anim = techno.querySelector(".coming-soon-anim");
+          techno.addEventListener("mouseenter", function () {
+            if (anim) anim.style.display = "flex";
+          });
+          techno.addEventListener("mouseleave", function () {
+            if (anim) anim.style.display = "none";
+          });
+          techno.addEventListener("focus", function () {
+            if (anim) anim.style.display = "flex";
+          });
+          techno.addEventListener("blur", function () {
+            if (anim) anim.style.display = "none";
+          });
+        }
+      });
+    </script>
+  </head>
+  <body
+    class="min-h-full font-sans antialiased bg-slate-50 dark:bg-brand-deep text-slate-900 dark:text-slate-100"
+  >
+    <!-- Full-page background image layer -->
+    <div class="bg-layer"></div>
+
+    <div
+      class="relative z-10 min-h-screen flex flex-col px-5 sm:px-8 lg:px-12 py-8 sm:py-10 max-w-6xl mx-auto"
+    >
+      <!-- Header -->
+      <header
+        class="animate-fade-in delay-1 flex items-center justify-between mb-12 sm:mb-16"
+      >
+        <div class="flex items-center gap-3">
+          <img
+            src="assets/logo.png"
+            alt="Merit Skills Academy"
+            class="h-10 sm:h-11 w-auto drop-shadow-md"
+          />
+          <div>
+            <h1
+              class="text-base sm:text-lg font-light tracking-tight text-slate-900 dark:text-white"
+            >
+              Merit Skills Academy
+              <!-- <span class="italic text-brand-tvet-light dark:text-brand-tvet"> -->
+              Sdn Bhd
+              <!-- </span> -->
+            </h1>
+            <p
+              class="text-[9px] tracking-ultra-wide font-medium text-brand-tvet-light dark:text-brand-tvet uppercase"
+            >
+              JPK Center L02145
+            </p>
+          </div>
+        </div>
+        <button
+          onclick="toggleTheme()"
+          class="theme-btn"
+          aria-label="Toggle theme"
+        >
+          <svg
+            class="hidden dark:block w-4 h-4 text-slate-400"
+            fill="none"
+            stroke="currentColor"
+            viewBox="0 0 24 24"
+            stroke-width="1.5"
+          >
+            <path
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              d="M12 3v2.25m6.364.386-1.591 1.591M21 12h-2.25m-.386 6.364-1.591-1.591M12 18.75V21m-4.773-4.227-1.591 1.591M5.25 12H3m4.227-4.773L5.636 5.636M15.75 12a3.75 3.75 0 1 1-7.5 0 3.75 3.75 0 0 1 7.5 0Z"
+            />
+          </svg>
+          <svg
+            class="block dark:hidden w-4 h-4 text-slate-600"
+            fill="none"
+            stroke="currentColor"
+            viewBox="0 0 24 24"
+            stroke-width="1.5"
+          >
+            <path
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              d="M21.752 15.002A9.72 9.72 0 0 1 18 15.75c-5.385 0-9.75-4.365-9.75-9.75 0-1.33.266-2.597.748-3.752A9.753 9.753 0 0 0 3 11.25C3 16.635 7.365 21 12.75 21a9.753 9.753 0 0 0 9.002-5.998Z"
+            />
+          </svg>
+        </button>
+      </header>
+
+      <!-- Hero: TVET Flagship — glossy glass panel -->
+      <section
+        class="animate-fade-up delay-2 hero-glass px-6 sm:px-10 py-14 sm:py-20 mb-10 sm:mb-14 text-center"
+      >
+        <div class="relative z-10">
+          <div class="flex items-center justify-center gap-4 mb-6 opacity-80">
+            <span
+              class="h-px w-12 sm:w-16 bg-brand-tvet-light dark:bg-brand-tvet"
+            ></span>
+            <span
+              class="text-[10px] tracking-ultra-wide font-medium text-brand-tvet-light dark:text-brand-tvet uppercase"
+              >Flagship Pathway</span
+            >
+            <span
+              class="h-px w-12 sm:w-16 bg-brand-tvet-light dark:bg-brand-tvet"
+            ></span>
+          </div>
+
+          <a href="/v1" class="group inline-block cursor-pointer">
+            <h2
+              class="text-5xl sm:text-7xl lg:text-8xl font-light tracking-tighter text-slate-900 dark:text-white group-hover:text-brand-tvet-light dark:group-hover:text-brand-tvet transition-colors duration-500 leading-[1.05]"
+            >
+              TVET Training
+            </h2>
+            <p
+              class="max-w-xl mx-auto text-slate-600 dark:text-slate-300 text-sm sm:text-base leading-relaxed font-light mt-5"
+            >
+              Empowering careers in Culinary Arts, Food &amp; Beverage, and
+              Hospitality Management through SKM certification, SLaPB, Short
+              Courses, and PPT/RPEL pathways.
+            </p>
+            <div
+              class="relative inline-block pathway-link text-brand-tvet-light dark:text-brand-tvet text-xs tracking-refined font-medium uppercase mt-6"
+            >
+              Explore Accredited Programs
+            </div>
+          </a>
+        </div>
+      </section>
+
+      <!-- Satellite Cards — glossy glass -->
+      <div
+        class="animate-fade-up delay-4 spotlight-grid grid grid-cols-1 sm:grid-cols-3 gap-4 sm:gap-5 flex-1"
+      >
+        <!-- mantap.work -->
+        <a
+          href="https://www.mantap.work"
+          class="glass-card cursor-pointer block p-6 sm:p-7 group"
+        >
+          <div class="relative z-10">
+            <div class="mb-4">
+              <svg
+                class="w-6 h-6 text-brand-mantap-light dark:text-brand-mantap"
+                fill="none"
+                stroke="currentColor"
+                viewBox="0 0 24 24"
+                stroke-width="1.5"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  d="M18 18.72a9.094 9.094 0 0 0 3.741-.479 3 3 0 0 0-4.682-2.72m.94 3.198.001.031c0 .225-.012.447-.037.666A11.944 11.944 0 0 1 12 21c-2.17 0-4.207-.576-5.963-1.584A6.062 6.062 0 0 1 6 18.719m12 0a5.971 5.971 0 0 0-.941-3.197m0 0A5.995 5.995 0 0 0 12 12.75a5.995 5.995 0 0 0-5.058 2.772m0 0a3 3 0 0 0-4.681 2.72 8.986 8.986 0 0 0 3.74.477m.94-3.197a5.971 5.971 0 0 0-.94 3.197M15 6.75a3 3 0 1 1-6 0 3 3 0 0 1 6 0Zm6 3a2.25 2.25 0 1 1-4.5 0 2.25 2.25 0 0 1 4.5 0Zm-13.5 0a2.25 2.25 0 1 1-4.5 0 2.25 2.25 0 0 1 4.5 0Z"
+                />
+              </svg>
+            </div>
+            <p
+              class="text-[10px] tracking-ultra-wide font-medium text-brand-mantap-light dark:text-brand-mantap uppercase mb-2"
+            >
+              SaaS Platform
+            </p>
+            <h3
+              class="text-xl font-light tracking-wide text-slate-900 dark:text-white mb-2"
+            >
+              mantap.work
+            </h3>
+            <p
+              class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed font-light mb-5"
+            >
+              Online tuition tutor directory with free educational tools for
+              students and educators.
+            </p>
+            <div
+              class="relative pathway-link text-[10px] tracking-refined font-semibold text-brand-mantap-light dark:text-brand-mantap uppercase"
+            >
+              Launch Portal
+            </div>
+          </div>
+        </a>
+
+        <!-- Technovation -->
+        <a
+          href="#"
+          class="glass-card cursor-pointer block p-6 sm:p-7 group technovation-card"
+          tabindex="0"
+        >
+          <div class="relative z-10">
+            <div class="mb-4">
+              <svg
+                class="w-6 h-6 text-brand-tech-light dark:text-brand-tech"
+                fill="none"
+                stroke="currentColor"
+                viewBox="0 0 24 24"
+                stroke-width="1.5"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  d="M9.813 15.904 9 18.75l-.813-2.846a4.5 4.5 0 0 0-3.09-3.09L2.25 12l2.846-.813a4.5 4.5 0 0 0 3.09-3.09L9 5.25l.813 2.846a4.5 4.5 0 0 0 3.09 3.09L15.75 12l-2.846.813a4.5 4.5 0 0 0-3.09 3.09ZM18.259 8.715 18 9.75l-.259-1.035a3.375 3.375 0 0 0-2.455-2.456L14.25 6l1.036-.259a3.375 3.375 0 0 0 2.455-2.456L18 2.25l.259 1.035a3.375 3.375 0 0 0 2.455 2.456L21.75 6l-1.036.259a3.375 3.375 0 0 0-2.455 2.456ZM16.894 20.567 16.5 21.75l-.394-1.183a2.25 2.25 0 0 0-1.423-1.423L13.5 18.75l1.183-.394a2.25 2.25 0 0 0 1.423-1.423l.394-1.183.394 1.183a2.25 2.25 0 0 0 1.423 1.423l1.183.394-1.183.394a2.25 2.25 0 0 0-1.423 1.423Z"
+                />
+              </svg>
+            </div>
+            <p
+              class="text-[10px] tracking-ultra-wide font-medium text-brand-tech-light dark:text-brand-tech uppercase mb-2"
+            >
+              Technology Solutions
+            </p>
+            <h3
+              class="text-xl font-light tracking-wide text-slate-900 dark:text-white mb-2"
+            >
+              Technovation
+            </h3>
+            <p
+              class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed font-light mb-5"
+            >
+              Web development, hosting, networking, server infrastructure, and
+              CCTV deployment.
+            </p>
+            <div
+              class="relative pathway-link text-[10px] tracking-refined font-semibold text-brand-tech-light dark:text-brand-tech uppercase"
+            >
+              Digital Solutions
+            </div>
+            <div
+              class="coming-soon-anim"
+              aria-hidden="true"
+              style="display: none"
+            >
+              <span class="dot"></span>
+              <span class="dot"></span>
+              <span class="dot"></span>
+              <span class="soon-text">Coming Soon</span>
+            </div>
+          </div>
+        </a>
+
+        <!-- Academic Journals -->
+        <a
+          href="/journal"
+          class="glass-card cursor-pointer block p-6 sm:p-7 group"
+        >
+          <div class="relative z-10">
+            <div class="mb-4">
+              <svg
+                class="w-6 h-6 text-brand-journal-light dark:text-brand-journal"
+                fill="none"
+                stroke="currentColor"
+                viewBox="0 0 24 24"
+                stroke-width="1.5"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  d="M12 6.042A8.967 8.967 0 0 0 6 3.75c-1.052 0-2.062.18-3 .512v14.25A8.987 8.987 0 0 1 6 18c2.305 0 4.408.867 6 2.292m0-14.25a8.966 8.966 0 0 1 6-2.292c1.052 0 2.062.18 3 .512v14.25A8.987 8.987 0 0 0 18 18a8.967 8.967 0 0 0-6 2.292m0-14.25v14.25"
+                />
+              </svg>
+            </div>
+            <p
+              class="text-[10px] tracking-ultra-wide font-medium text-brand-journal-light dark:text-brand-journal uppercase mb-2"
+            >
+              OJS Publishing
+            </p>
+            <h3
+              class="text-xl font-light tracking-wide text-slate-900 dark:text-white mb-2"
+            >
+              Academic Journals
+            </h3>
+            <p
+              class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed font-light mb-5"
+            >
+              Peer-reviewed open-access journals in TVET, multidisciplinary
+              research, and skills development.
+            </p>
+            <div
+              class="relative pathway-link text-[10px] tracking-refined font-semibold text-brand-journal-light dark:text-brand-journal uppercase"
+            >
+              Browse Research
+            </div>
+          </div>
+        </a>
+      </div>
+
+      <!-- Footer -->
+      <footer class="animate-fade-up delay-7 mt-14 sm:mt-20">
+        <div
+          class="border-t border-slate-300/50 dark:border-slate-700/50 pt-6 flex flex-col sm:flex-row justify-between items-center text-[10px] tracking-ultra-wide font-medium text-slate-400 dark:text-slate-500 uppercase"
+        >
+          <div class="flex items-center gap-6 sm:gap-10">
+            <span>&copy; 2026 Merit Skills Academy Sdn Bhd</span>
+            <span class="hidden sm:inline">Skudai, Johor</span>
+          </div>
+          <p class="mt-3 sm:mt-0 text-slate-300 dark:text-slate-600">
+            JPK Center L02145
+          </p>
+        </div>
+      </footer>
+    </div>
+
+    <script>
+      function toggleTheme() {
+        const isDark = document.documentElement.classList.contains("dark");
+        localStorage.setItem("merit-stitch-theme", isDark ? "light" : "dark");
+        document.documentElement.classList.toggle("dark", !isDark);
+      }
+    </script>
+  </body>
+</html>
