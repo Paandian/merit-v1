@@ -18,10 +18,6 @@
       health check 200; live `/`, `/programmes`, `/accreditation`, `/contact` 200;
       footer credit and two SKM samples present. ACME Hestia templates patched
       and live vhosts verified.
-- [ ] **Splash `20261209` destination:** `splash/20261209/{pre,post}` is in the
-      repo from `14bd4d0` but `deploy.sh` does not publish it. Decide whether
-      and where to publish it (apex `public_html` hosts `/journal` and `/tech`
-      — never overwrite blindly).
 - [ ] **Reboot test.** `systemctl is-enabled pm2-servai` is done; confirm after an
       actual reboot that `merit-web` restores (`pm2 list`) and the site answers.
 - [ ] **Full live smoke test** on `https://academy.merit.edu.my/`:
@@ -68,6 +64,13 @@
 
 ## Done
 
+- [x] **Apex splash workflow fixed:** canonical source is `splash/current/`
+      (promoted from `20261209/post`); `20261209/pre` moved to
+      `splash/variants/`; legacy splash variants archived under `variants/`.
+- [x] **`deploy-splash.sh` added and tested on production:**
+      `https://merit.edu.my/` still 200; index `d89c7170…` matches source;
+      backup saved at `~/backups/splash/20261219T142323Z/`; `/journal` and
+      `/tech` untouched.
 - [x] **Production runtime synced** to `0aa1917` (previously `94cb6e5`):
       footer credit, map modal, two SKM samples, listing-only accreditation,
       Hestia ACME fix live. Live checks passed 2026-12-19.

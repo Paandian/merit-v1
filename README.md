@@ -37,6 +37,15 @@ NUXT_APP_BASE_URL=/ NUXT_PUBLIC_SITE_URL=https://academy.merit.edu.my npm run bu
 
 Updates and first-time setup: [`deploy/README.md`](deploy/README.md).
 
+The apex gateway/splash at `https://merit.edu.my/` is a separate static
+deployable. Edit `splash/current/` only and deploy it separately:
+
+```bash
+cd ~/apps/academy.merit.edu.my && ./deploy/deploy-splash.sh
+```
+
+See [`splash/README.md`](splash/README.md). `deploy.sh` does not publish the splash.
+
 ```bash
 cd ~/apps/academy.merit.edu.my && ./deploy/deploy.sh
 ```

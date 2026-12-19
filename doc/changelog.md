@@ -1,5 +1,32 @@
 # Changelog - Merit Skills Academy
 
+## [2026-12-19] - Splash made a proper deployable
+
+### Changed
+- `splash/current/` is now the single canonical source for the apex gateway
+  (`https://merit.edu.my/`), promoted from `splash/20261209/post` which matched
+  the live index exactly.
+- `splash/20261209/pre` moved to `splash/variants/20261209-pre/`; older splash
+  files moved to `splash/variants/legacy/`.
+- Added `splash/README.md` and `deploy/README.md` §B6 documenting the separate
+  deploy flow.
+
+### Added
+- `deploy/deploy-splash.sh` — validates asset references, backs up the previous
+  apex `index.html` + `assets/` under `~/backups/splash/<UTC timestamp>/`,
+  copies `splash/current` to the Hestia apex docroot, verifies files on disk,
+  and curls `https://merit.edu.my/` for HTTP 200. Never touches `/journal`,
+  `/tech`, or other apex paths.
+- Production run result: backup at
+  `/home/servai/backups/splash/20261219T142323Z/`; live index sha256
+  `d89c7170…` matches source; `https://merit.edu.my/` → 200; `/journal/`
+  untouched; `/tech` still responds.
+
+### Rule
+- Splash content is edited only in `splash/current/` in the repo, committed and
+  pushed, then deployed with `./deploy/deploy-splash.sh`. `deploy.sh` does not
+  publish the splash.
+
 ## [2026-12-19] - Production sync to 0aa1917 and ACME template fix
 
 ### Deployed

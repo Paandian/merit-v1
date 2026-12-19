@@ -46,14 +46,24 @@ Convert new PNG masters to WebP:
 powershell -ExecutionPolicy Bypass -File public\images\site\heroes\convert-generated.ps1
 ```
 
-Deploy (on the droplet, as `servai`):
+Deploy the **academy app** (on the droplet, as `servai`):
 
 ```bash
 cd ~/apps/<HOST> && ./deploy/deploy.sh
 ```
 
-The mount point and public origin are build-time: `NUXT_APP_BASE_URL` (default
-`/v1/`) and `NUXT_PUBLIC_SITE_URL`. See `deploy/README.md`.
+Deploy the **apex splash** (`https://merit.edu.my/` root index; only when
+`splash/current/` changes):
+
+```bash
+cd ~/apps/<HOST> && ./deploy/deploy-splash.sh
+```
+
+`deploy.sh` does not publish the splash; `deploy-splash.sh` does not touch the
+academy app. Edit splash content only under `splash/current/` (never FTP the
+live file). The mount point and public origin are build-time:
+`NUXT_APP_BASE_URL` (default `/v1/`) and `NUXT_PUBLIC_SITE_URL`. See
+`deploy/README.md` and `splash/README.md`.
 
 ---
 
@@ -69,7 +79,9 @@ The mount point and public origin are build-time: `NUXT_APP_BASE_URL` (default
 - `app/composables/useSiteMeta.ts` — absolute canonical/OG URLs for the deploy target.
 - `app/pages/` — routes.
 - `server/api/consultation.post.ts` — enquiry endpoint.
-- `deploy/` — production kit: PM2, Hestia nginx templates, update script.
+- `deploy/` — production kit: PM2, Hestia nginx templates, `deploy.sh` (app), `deploy-splash.sh` (apex splash).
+- `splash/current/` — the only published apex splash (`index.html` + `assets/`); `splash/variants/` is reference only.
+- `splash/README.md` — splash source and deploy/backup rules.
 - `resources/private/accreditation/` — originals; never publish.
 - `archive/` — rollback copies; gitignored.
 
@@ -192,13 +204,15 @@ and the accreditation request flow.
 `127.0.0.1:3001`). The old `merit.edu.my/v1` 301-redirects to it.
 
 The Aboard redesign, hero loop, Merit Techlab footer credit, contact map modal
-and listing-only accreditation page with two dummy SKM samples are live at
-`0aa1917`. SMTP works; the password was rotated and the final live test passed.
-The Hestia ACME template fix is live and the server templates are patched.
-The server `.env` is not in git; the real app is `~/apps/academy.merit.edu.my`
-(not `~/web`). `merit-pos` is a separate PM2 app — do not touch it from this
-repo. `splash/20261209` is in the repo but not published by `deploy.sh`.
+and listing-only accreditation page with two dummy SKM samples are live
+(`0aa1917`, server repo pulled to `9dd04c9` for the splash workflow). SMTP
+works; the password was rotated and the final live test passed. The Hestia
+ACME template fix is live and the server templates are patched. The server
+`.env` is not in git; the real app is `~/apps/academy.merit.edu.my` (not
+`~/web`). `merit-pos` is a separate PM2 app — do not touch it from this repo.
+The apex splash is `splash/current/`, deployed via `./deploy/deploy-splash.sh`
+(backup at `~/backups/splash/`); `splash/variants/` is never deployed.
 
-Next: decide the splash destination, full live smoke test, reboot test, MySQL/admin
-and route-based BM/EN. See `doc/TASKS.md` and `doc/HANDOFF-2026-12-19.md`.
+Next: full live smoke test, reboot test, MySQL/admin and route-based BM/EN.
+See `doc/TASKS.md` and `doc/HANDOFF-2026-12-19.md`.
 
