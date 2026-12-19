@@ -6,11 +6,15 @@ Two complete procedures:
   scratch. Start at [A0](#a0-prerequisites).
 - **B. Release update** — every normal code change after the site is live.
   Start at [B1](#b1-before-you-touch-the-server).
+- **B6. Apex splash** — the static gateway at `https://merit.edu.my/` (the
+  splash). It is **not** part of the Nuxt app and is not touched by
+  `deploy.sh`; update it with `deploy/deploy-splash.sh`.
 
-**Current production** (2026-12-08):
+**Current production** (2026-12-19):
 
 ```text
 Site            https://academy.merit.edu.my/
+Apex gateway    https://merit.edu.my/  (static splash at public_html root)
 Droplet         167.99.71.136  (HestiaCP 1.10.10)
 Hestia user     servai
 App             /home/servai/apps/academy.merit.edu.my
@@ -358,6 +362,38 @@ nginx, then start the old PM2 app from
 | app port | update `.env` `PORT`, re-run `install-template.sh <HOST> <newport>`, Save/rebuild the domain, restart PM2 |
 | new domain | repeat [A1](#a1-dns)–[A5](#a5-point-nginx-at-the-app); one PM2 app can serve several hosts only if their vhosts both proxy to it |
 
+## B6. Apex splash (`https://merit.edu.my/`)
+
+The splash/gateway is a **separate static deployable** at the Hestia apex
+docroot. `deploy.sh` never touches it.
+
+```text
+Source (repo):  ~/apps/academy.merit.edu.my/splash/current/{index.html,assets/}
+Live target:    /home/servai/web/merit.edu.my/public_html/{index.html,assets/}
+Backup target:  /home/servai/backups/splash/<UTC timestamp>/
+```
+
+Update flow (as `servai`):
+
+```bash
+cd ~/apps/academy.merit.edu.my
+git pull --ff-only origin main
+./deploy/deploy-splash.sh --dry-run   # optional preview
+./deploy/deploy-splash.sh
+```
+
+- Edit only `splash/current/` in the repo. `splash/variants/` is never deployed.
+- The script verifies every `assets/...` reference exists, backs up the previous
+  `index.html` + `assets/`, copies both, compares files on disk, and checks
+  `https://merit.edu.my/` returns 200.
+- It never touches `/journal`, `/tech`, `/v1_app_folder` or other apex content.
+- Run as `servai`, never root (ownership). Do not edit `public_html/index.html`
+  directly by FTP; if you must patch on the server, copy the change back to
+  `splash/current/` and commit it.
+- Rollback: copy the previous `index.html` and `assets/` from the timestamped
+  backup folder back to `public_html/`.
+- Detail: `splash/README.md`.
+
 ---
 
 # C. Troubleshooting
@@ -409,8 +445,9 @@ nginx, then start the old PM2 app from
 
 ```text
 deploy/
-  README.md                    this runbook (fresh + release)
+  README.md                    this runbook (fresh + release + splash)
   deploy.sh                    pull → install → build → PM2 reload → health check
+  deploy-splash.sh             deploy splash/current → apex public_html + backup + verify
   ecosystem.config.cjs         PM2 app "merit-web", port from .env
   env.production.example       .env template
   hestia/
@@ -419,3 +456,6 @@ deploy/
     install-template.sh        detects proxy/standalone, installs with the right ports
     v1-redirect.conf_custom    apex snippet: 301 /v1/* -> the new host
 ```
+
+App source lives in the repo; the apex splash source is `splash/current/` (see
+`splash/README.md`).
