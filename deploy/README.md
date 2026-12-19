@@ -369,6 +369,7 @@ nginx, then start the old PM2 app from
 | `nginx: [emerg] duplicate location "/"` | a `location /` was added to `*_custom`; use the template instead. |
 | `_nuxt` assets 404 | build used a different base path than the vhost. Rebuild with `NUXT_APP_BASE_URL=/` and make sure `proxy_pass` has no trailing slash. |
 | Let's Encrypt: `DNS record for … doesn't exist` | alias without DNS. Clear the alias or add the record, then retry. |
+| Let's Encrypt: HTTP 404 on `/.well-known/acme-challenge/...` | Check `merit-node.tpl/.stpl` for a `location ^~ /.well-known/acme-challenge/` block — it overrides Hestia's regex challenge include. Remove it from the templates, reinstall, rebuild the domain (`v-rebuild-web-domain <USER> <HOST>`), and retry. |
 | `Permission denied (publickey)` | you nested `ssh root@…` inside an existing shell. |
 | `Permission denied` when creating files under `web/<HOST>` | Hestia domain dir is read-only; use `~/apps/<HOST>`. |
 | Commands after `su - <USER>` vanish | the password prompt consumed the pasted lines. Run commands one block at a time, or already be that user. |
@@ -383,8 +384,13 @@ nginx, then start the old PM2 app from
 
 - **Never edit generated** `conf/web/<HOST>/nginx.conf` or `nginx.ssl.conf`;
   Hestia overwrites them. Only `*_custom` and templates persist.
-- **ACME** is served from `public_html` by both template files, so renewals
-  survive the proxy.
+- **ACME / Let's Encrypt:** Hestia answers HTTP-01 challenges with its regex
+  include (`nginx.conf_letsencrypt` / `nginx.ssl.conf_letsencrypt`). Never add a
+  `location ^~ /.well-known/acme-challenge/` block to `merit-node.tpl/.stpl` —
+  a `^~` prefix location overrides that regex include and returns 404, breaking
+  certificate issuance and renewal. (Fixed 2026-12-19: the buggy block that had
+  been in both templates was removed; the live server copy was patched and
+  `academy.merit.edu.my` rebuilt/verified.)
 - **Nitro does not read `.env` in production**; PM2 passes `--env-file`.
 - **Do not run `npm`/`pm2` as root**; use the site user. Root only for templates
   and systemd.

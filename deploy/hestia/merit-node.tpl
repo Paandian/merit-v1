@@ -19,11 +19,10 @@ server {
         return 404;
     }
 
-    # Keep certificate issuance/renewal on disk, never through Node.
-    location ^~ /.well-known/acme-challenge/ {
-        root %docroot%;
-        try_files $uri =404;
-    }
+    # Certificate challenges are answered by Hestia's regex include at the bottom of this
+    # server block (nginx.conf_letsencrypt -> return 200 "<token>..."). Do NOT add a
+    # `location ^~ /.well-known/acme-challenge/` block here: a `^~` prefix location overrides
+    # the regex include and makes Let's Encrypt issuance/renewal fail with 404.
 
     location / {
         proxy_pass http://127.0.0.1:__APP_PORT__;
