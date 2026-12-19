@@ -1,6 +1,6 @@
-# Task board — Merit Skills Academy
+# Task board - Merit Skills Academy
 
-**Updated:** 2026-12-08
+**Updated:** 2026-12-19
 **Legend:** `[ ]` open · `[~]` in progress · `[x]` done
 
 ---
@@ -14,6 +14,14 @@
   - [x] live form POST → 200, `Inquiry email sent` in `pm2 logs`
   - [x] rotate the app password and re-test after rotation
   - [x] final live test: `200`, `Inquiry email sent` in PM2 log
+- [x] **Production synced to `0aa1917` (2026-12-19)** — build, PM2 reload and
+      health check 200; live `/`, `/programmes`, `/accreditation`, `/contact` 200;
+      footer credit and two SKM samples present. ACME Hestia templates patched
+      and live vhosts verified.
+- [ ] **Splash `20261209` destination:** `splash/20261209/{pre,post}` is in the
+      repo from `14bd4d0` but `deploy.sh` does not publish it. Decide whether
+      and where to publish it (apex `public_html` hosts `/journal` and `/tech`
+      — never overwrite blindly).
 - [ ] **Reboot test.** `systemctl is-enabled pm2-servai` is done; confirm after an
       actual reboot that `merit-web` restores (`pm2 list`) and the site answers.
 - [ ] **Full live smoke test** on `https://academy.merit.edu.my/`:
@@ -60,8 +68,15 @@
 
 ## Done
 
-- [x] **Production synced** to `94cb6e5` — footer credit, map modal, two SKM
-      samples, listing-only accreditation live. Live `200` checks passed.
+- [x] **Production runtime synced** to `0aa1917` (previously `94cb6e5`):
+      footer credit, map modal, two SKM samples, listing-only accreditation,
+      Hestia ACME fix live. Live checks passed 2026-12-19.
+- [x] **ACME template fix:** removed `^~ /.well-known/acme-challenge/` from
+      `merit-node.tpl/.stpl`; live templates patched and Hestia vhosts rebuilt.
+- [x] **SMTP/enquiry form** verified live; exposed app password rotated and
+      final test returned 200 with `Inquiry email sent` in PM2 log.
+- [x] **Earlier production synced** to `94cb6e5` — footer credit, map modal,
+      two SKM samples, listing-only accreditation live. Live `200` checks passed.
 - [x] **Server folder cleanup** — stale `~/web/app` removed; only Hestia
       docroots remain under `~/web`, the app lives in `~/apps/<HOST>`.
 - [x] Full visual audit and AI-slop review (`doc/website-audit-2026-12.md`).

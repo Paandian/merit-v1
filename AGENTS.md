@@ -3,10 +3,11 @@
 Instructions for coding agents working in this repo. Read this before changing
 the site.
 
-**Start here:** [`doc/HANDOFF-2026-12-08.md`](doc/HANDOFF-2026-12-08.md) ·
+**Start here:** [`doc/HANDOFF-2026-12-19.md`](doc/HANDOFF-2026-12-19.md) ·
 **Backlog:** [`doc/TASKS.md`](doc/TASKS.md) · **Architecture:** [`doc/architecture.md`](doc/architecture.md)
 
-Previous handoff: [`doc/HANDOFF-2026-12-07.md`](doc/HANDOFF-2026-12-07.md).
+Previous handoffs: [`doc/HANDOFF-2026-12-08.md`](doc/HANDOFF-2026-12-08.md),
+[`doc/HANDOFF-2026-12-07.md`](doc/HANDOFF-2026-12-07.md).
 
 ---
 
@@ -192,9 +193,12 @@ and the accreditation request flow.
 
 The Aboard redesign, hero loop, Merit Techlab footer credit, contact map modal
 and listing-only accreditation page with two dummy SKM samples are live at
-`94cb6e5`. SMTP is working; the exposed password was rotated and the final live
-test passed. The server `.env` is not in git; the real app is
-`~/apps/academy.merit.edu.my` (not `~/web`). Next: full live smoke test,
-MySQL/admin and route-based BM/EN. See `doc/TASKS.md` and
-`doc/HANDOFF-2026-12-08.md`.
+`0aa1917`. SMTP works; the password was rotated and the final live test passed.
+The Hestia ACME template fix is live and the server templates are patched.
+The server `.env` is not in git; the real app is `~/apps/academy.merit.edu.my`
+(not `~/web`). `merit-pos` is a separate PM2 app — do not touch it from this
+repo. `splash/20261209` is in the repo but not published by `deploy.sh`.
+
+Next: decide the splash destination, full live smoke test, reboot test, MySQL/admin
+and route-based BM/EN. See `doc/TASKS.md` and `doc/HANDOFF-2026-12-19.md`.
 

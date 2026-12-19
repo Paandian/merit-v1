@@ -92,7 +92,8 @@ Aboard is the default theme at `http://localhost:3000/v1/`, including the full-b
 
 ## Documentation
 
-- [`doc/HANDOFF-2026-12-07.md`](doc/HANDOFF-2026-12-07.md) — full state, decisions, pending facts, commands
+- [`doc/HANDOFF-2026-12-19.md`](doc/HANDOFF-2026-12-19.md) - current handoff: deployment, state, pending facts, commands
+- [`doc/HANDOFF-2026-12-08.md`](doc/HANDOFF-2026-12-08.md) - previous handoff (history)
 - [`doc/TASKS.md`](doc/TASKS.md) — living task board
 - [`AGENTS.md`](AGENTS.md) — instructions and guardrails for future agents
 - [`doc/changelog.md`](doc/changelog.md) — change history
@@ -131,7 +132,7 @@ EMAIL_TO=
 - Rebuild or remove the remaining legacy pages
 - Deploy to DigitalOcean and smoke-test the enquiry form
 
-See `doc/TASKS.md` for the current board and `doc/HANDOFF-2026-12-07.md` for the full state.
+See `doc/TASKS.md` for the current board and `doc/HANDOFF-2026-12-19.md` for the latest state.
 
 
 

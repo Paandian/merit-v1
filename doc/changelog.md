@@ -1,5 +1,27 @@
 # Changelog - Merit Skills Academy
 
+## [2026-12-19] - Production sync to 0aa1917 and ACME template fix
+
+### Deployed
+- `./deploy/deploy.sh` fast-forwarded production from `94cb6e5` to
+  `0aa1917` (`14bd4d0 splash-screen-update`, docs and Hestia template fix).
+- Build completed, PM2 `merit-web` reloaded, health check returned HTTP 200.
+- Live checks: `/`, `/programmes`, `/accreditation`, `/contact` → 200; footer
+  Merit Techlab credit and both SKM samples present.
+- `merit-pos` is a separate PM2 app and was not touched.
+
+### Fixed
+- Removed `location ^~ /.well-known/acme-challenge/` from
+  `deploy/hestia/merit-node.tpl` and `.stpl`; Hestia's regex include answers
+  ACME challenges. Live templates were already patched and vhosts rebuilt.
+- `deploy/README.md` now documents the ACME override trap and a Let's Encrypt
+  404 troubleshooting row.
+
+### Note
+- `splash/20261209/{pre,post}` is in the repo but not served by `deploy.sh`;
+  static publishing destination is an open task.
+- Closeout handoff: `doc/HANDOFF-2026-12-19.md`.
+
 ## [2026-12-08] - SMTP live and deploy environment fix
 
 ### Fixed
